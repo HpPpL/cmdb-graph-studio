@@ -1,0 +1,323 @@
+{
+  "types": [
+    {
+      "name": "Cluster",
+      "attributes": {
+        "name": "",
+        "totem_version": "",
+        "node_count": "",
+        "quorum": "",
+        "status": "",
+        "describe": "Кластер в Corosync — это группа узлов, объединенных для обеспечения высокой доступности и коммуникации."
+      },
+      "relationships": [
+        {
+          "target": "Node",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "ConfigFile",
+          "label": "configured_by",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_cluster_1a2b3c4d-5e6f-4g78-9h0i-1j2k3l4m5n6o"
+      ]
+    },
+    {
+      "name": "Node",
+      "attributes": {
+        "node_id": "",
+        "name": "",
+        "ip_address": "",
+        "status": "",
+        "votes": "",
+        "describe": "Узел в кластере Corosync, участвующий в коммуникации и поддержании кворума."
+      },
+      "relationships": [
+        {
+          "target": "Cluster",
+          "label": "part_of",
+          "attributes": {}
+        },
+        {
+          "target": "Ring",
+          "label": "connected_to",
+          "attributes": {
+            "ring_id": ""
+          }
+        }
+      ],
+      "instances": [
+        "object_node_7p8q9r0s-1t2u-4v56-w7x8-9y0z1a2b3c4d",
+        "object_node_5e6f7g8h-9i0j-4k12-l3m4-5n6o7p8q9r0s"
+      ]
+    },
+    {
+      "name": "Ring",
+      "attributes": {
+        "ring_id": "",
+        "interface": "",
+        "multicast_address": "",
+        "status": "",
+        "describe": "Кольцо в Corosync, представляющее сетевой канал для обмена сообщениями между узлами."
+      },
+      "relationships": [
+        {
+          "target": "Node",
+          "label": "connects",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_ring_1t2u3v4w-5x6y-4z78-a9b0-1c2d3e4f5g6h"
+      ]
+    },
+    {
+      "name": "ConfigFile",
+      "attributes": {
+        "name": "",
+        "path": "",
+        "parameters": "",
+        "describe": "Конфигурационный файл Corosync (обычно corosync.conf), определяющий настройки кластера."
+      },
+      "relationships": [
+        {
+          "target": "Cluster",
+          "label": "configures",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_conf_9i0j1k2l-3m4n-4o56-p7q8-9r0s1t2u3v4w"
+      ]
+    },
+    {
+      "name": "Quorum",
+      "attributes": {
+        "expected_votes": "",
+        "total_votes": "",
+        "quorum_value": "",
+        "status": "",
+        "describe": "Кворум в Corosync, определяющий минимальное число узлов для работы кластера."
+      },
+      "relationships": [
+        {
+          "target": "Cluster",
+          "label": "defines",
+          "attributes": {}
+        },
+        {
+          "target": "Node",
+          "label": "contributes_to",
+          "attributes": {
+            "votes": ""
+          }
+        }
+      ],
+      "instances": [
+        "object_quorum_5x6y7z8a-9b0c-4d12-e3f4-5g6h7i8j9k0l"
+      ]
+    },
+    {
+      "name": "ServiceEngine",
+      "attributes": {
+        "name": "",
+        "type": "cpg/sam/confdb/quorum",
+        "version": "",
+        "describe": "Сервисный движок в Corosync, предоставляющий функциональность через API (например, CPG, SAM, Quorum)."
+      },
+      "relationships": [
+        {
+          "target": "Cluster",
+          "label": "runs_in",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_se_3m4n5o6p-7q8r-4s90-t1u2-3v4w5x6y7z8a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "object_cluster_1a2b3c4d-5e6f-4g78-9h0i-1j2k3l4m5n6o",
+      "type": "Cluster",
+      "name": "ha_cluster",
+      "attributes": {
+        "name": "ha_cluster",
+        "totem_version": "2",
+        "node_count": "2",
+        "quorum": "2",
+        "status": "Quorate",
+        "describe": "Кластер в Corosync — это группа узлов, объединенных для обеспечения высокой доступности и коммуникации."
+      },
+      "relationships": [
+        {
+          "target": "object_node_7p8q9r0s-1t2u-4v56-w7x8-9y0z1a2b3c4d",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "object_node_5e6f7g8h-9i0j-4k12-l3m4-5n6o7p8q9r0s",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "object_conf_9i0j1k2l-3m4n-4o56-p7q8-9r0s1t2u3v4w",
+          "label": "configured_by",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_node_7p8q9r0s-1t2u-4v56-w7x8-9y0z1a2b3c4d",
+      "type": "Node",
+      "name": "node1",
+      "attributes": {
+        "node_id": "1",
+        "name": "node1",
+        "ip_address": "192.168.1.101",
+        "status": "Online",
+        "votes": "1",
+        "describe": "Узел в кластере Corosync, участвующий в коммуникации и поддержании кворума."
+      },
+      "relationships": [
+        {
+          "target": "object_cluster_1a2b3c4d-5e6f-4g78-9h0i-1j2k3l4m5n6o",
+          "label": "part_of",
+          "attributes": {}
+        },
+        {
+          "target": "object_ring_1t2u3v4w-5x6y-4z78-a9b0-1c2d3e4f5g6h",
+          "label": "connected_to",
+          "attributes": {
+            "ring_id": "0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "object_node_5e6f7g8h-9i0j-4k12-l3m4-5n6o7p8q9r0s",
+      "type": "Node",
+      "name": "node2",
+      "attributes": {
+        "node_id": "2",
+        "name": "node2",
+        "ip_address": "192.168.1.102",
+        "status": "Online",
+        "votes": "1",
+        "describe": "Узел в кластере Corosync, участвующий в коммуникации и поддержании кворума."
+      },
+      "relationships": [
+        {
+          "target": "object_cluster_1a2b3c4d-5e6f-4g78-9h0i-1j2k3l4m5n6o",
+          "label": "part_of",
+          "attributes": {}
+        },
+        {
+          "target": "object_ring_1t2u3v4w-5x6y-4z78-a9b0-1c2d3e4f5g6h",
+          "label": "connected_to",
+          "attributes": {
+            "ring_id": "0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "object_ring_1t2u3v4w-5x6y-4z78-a9b0-1c2d3e4f5g6h",
+      "type": "Ring",
+      "name": "ring0",
+      "attributes": {
+        "ring_id": "0",
+        "interface": "eth0",
+        "multicast_address": "239.255.1.1",
+        "status": "Active",
+        "describe": "Кольцо в Corosync, представляющее сетевой канал для обмена сообщениями между узлами."
+      },
+      "relationships": [
+        {
+          "target": "object_node_7p8q9r0s-1t2u-4v56-w7x8-9y0z1a2b3c4d",
+          "label": "connects",
+          "attributes": {}
+        },
+        {
+          "target": "object_node_5e6f7g8h-9i0j-4k12-l3m4-5n6o7p8q9r0s",
+          "label": "connects",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_conf_9i0j1k2l-3m4n-4o56-p7q8-9r0s1t2u3v4w",
+      "type": "ConfigFile",
+      "name": "corosync.conf",
+      "attributes": {
+        "name": "corosync.conf",
+        "path": "/etc/corosync/corosync.conf",
+        "parameters": "totem { version: 2; token: 3000; }",
+        "describe": "Конфигурационный файл Corosync (обычно corosync.conf), определяющий настройки кластера."
+      },
+      "relationships": [
+        {
+          "target": "object_cluster_1a2b3c4d-5e6f-4g78-9h0i-1j2k3l4m5n6o",
+          "label": "configures",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_quorum_5x6y7z8a-9b0c-4d12-e3f4-5g6h7i8j9k0l",
+      "type": "Quorum",
+      "name": "ha_cluster_quorum",
+      "attributes": {
+        "expected_votes": "2",
+        "total_votes": "2",
+        "quorum_value": "2",
+        "status": "Achieved",
+        "describe": "Кворум в Corosync, определяющий минимальное число узлов для работы кластера."
+      },
+      "relationships": [
+        {
+          "target": "object_cluster_1a2b3c4d-5e6f-4g78-9h0i-1j2k3l4m5n6o",
+          "label": "defines",
+          "attributes": {}
+        },
+        {
+          "target": "object_node_7p8q9r0s-1t2u-4v56-w7x8-9y0z1a2b3c4d",
+          "label": "contributes_to",
+          "attributes": {
+            "votes": "1"
+          }
+        },
+        {
+          "target": "object_node_5e6f7g8h-9i0j-4k12-l3m4-5n6o7p8q9r0s",
+          "label": "contributes_to",
+          "attributes": {
+            "votes": "1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "object_se_3m4n5o6p-7q8r-4s90-t1u2-3v4w5x6y7z8a",
+      "type": "ServiceEngine",
+      "name": "quorum_service",
+      "attributes": {
+        "name": "quorum_service",
+        "type": "quorum",
+        "version": "2.0",
+        "describe": "Сервисный движок в Corosync, предоставляющий функциональность через API (например, CPG, SAM, Quorum)."
+      },
+      "relationships": [
+        {
+          "target": "object_cluster_1a2b3c4d-5e6f-4g78-9h0i-1j2k3l4m5n6o",
+          "label": "runs_in",
+          "attributes": {}
+        }
+      ]
+    }
+  ]
+}

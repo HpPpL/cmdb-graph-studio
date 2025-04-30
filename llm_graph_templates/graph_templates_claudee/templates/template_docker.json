@@ -1,0 +1,481 @@
+{
+  "types": [
+    {
+      "name": "Container",
+      "attributes": {
+        "container_id": "",
+        "name": "",
+        "image_id": "",
+        "command": "",
+        "created_at": "",
+        "status": "",
+        "restart_policy": "",
+        "ports": "",
+        "network_mode": "",
+        "cpu_limit": "",
+        "memory_limit": "",
+        "environment_variables": ""
+      },
+      "relationships": [
+        {
+          "target": "Image",
+          "label": "uses",
+          "attributes": {
+            "mounted_at": ""
+          }
+        },
+        {
+          "target": "Volume",
+          "label": "mounts",
+          "attributes": {
+            "mount_path": "",
+            "mount_type": "",
+            "read_only": ""
+          }
+        },
+        {
+          "target": "Network",
+          "label": "connects_to",
+          "attributes": {
+            "ip_address": "",
+            "aliases": ""
+          }
+        }
+      ],
+      "instances": [
+        "object_c7839af1-9f6e-4b2d-8f5c-98e4b6b3f722",
+        "object_d9572e31-2f5a-4e67-b4d1-a91f823468c5"
+      ]
+    },
+    {
+      "name": "Image",
+      "attributes": {
+        "image_id": "",
+        "repository": "",
+        "tag": "",
+        "digest": "",
+        "created_at": "",
+        "size": "",
+        "architecture": "",
+        "os": "",
+        "author": "",
+        "dockerfile_path": ""
+      },
+      "relationships": [
+        {
+          "target": "Layer",
+          "label": "contains",
+          "attributes": {
+            "order": ""
+          }
+        },
+        {
+          "target": "Registry",
+          "label": "stored_in",
+          "attributes": {
+            "push_date": ""
+          }
+        }
+      ],
+      "instances": [
+        "object_b7a46c12-4e68-47d9-bdaf-8c34a5e67890",
+        "object_f5a28d4c-e127-4731-9865-3a5cf78a2de4"
+      ]
+    },
+    {
+      "name": "Volume",
+      "attributes": {
+        "volume_id": "",
+        "name": "",
+        "driver": "",
+        "mountpoint": "",
+        "created_at": "",
+        "labels": "",
+        "size": "",
+        "scope": ""
+      },
+      "relationships": [
+        {
+          "target": "Host",
+          "label": "located_on",
+          "attributes": {
+            "path": ""
+          }
+        }
+      ],
+      "instances": [
+        "object_a5c72d91-b362-4fa8-9e10-5d71f8e64b23"
+      ]
+    },
+    {
+      "name": "Network",
+      "attributes": {
+        "network_id": "",
+        "name": "",
+        "driver": "",
+        "subnet": "",
+        "gateway": "",
+        "ipv6_enabled": "",
+        "internal": "",
+        "attachable": "",
+        "created_at": ""
+      },
+      "relationships": [
+        {
+          "target": "Host",
+          "label": "configured_on",
+          "attributes": {
+            "interface": ""
+          }
+        }
+      ],
+      "instances": [
+        "object_e1b72a89-7d54-45c1-aef3-9ca86b4d3f12"
+      ]
+    },
+    {
+      "name": "Layer",
+      "attributes": {
+        "layer_id": "",
+        "diff_id": "",
+        "created_at": "",
+        "created_by": "",
+        "size": "",
+        "empty": ""
+      },
+      "relationships": [],
+      "instances": [
+        "object_c45e9287-5f17-498d-a651-82c7d8a9f356"
+      ]
+    },
+    {
+      "name": "Registry",
+      "attributes": {
+        "url": "",
+        "name": "",
+        "is_secure": "",
+        "is_official": ""
+      },
+      "relationships": [],
+      "instances": [
+        "object_f1d48e36-2c7b-42a9-8534-6a9d83b47e59"
+      ]
+    },
+    {
+      "name": "Host",
+      "attributes": {
+        "hostname": "",
+        "os": "",
+        "kernel_version": "",
+        "docker_version": "",
+        "cpu_count": "",
+        "memory_total": "",
+        "storage_driver": "",
+        "logging_driver": ""
+      },
+      "relationships": [],
+      "instances": [
+        "object_e2592819-67d8-4d62-bec2-5c6bccb2d52b"
+      ]
+    },
+    {
+      "name": "Compose",
+      "attributes": {
+        "project_name": "",
+        "file_path": "",
+        "version": ""
+      },
+      "relationships": [
+        {
+          "target": "Container",
+          "label": "defines",
+          "attributes": {
+            "service_name": ""
+          }
+        },
+        {
+          "target": "Network",
+          "label": "creates",
+          "attributes": {}
+        },
+        {
+          "target": "Volume",
+          "label": "provisions",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_b3e47f28-5a91-4c06-b8d2-7e4f3c5a8d61"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "object_c7839af1-9f6e-4b2d-8f5c-98e4b6b3f722",
+      "type": "Container",
+      "name": "web_server",
+      "attributes": {
+        "container_id": "7d5c3c8a6a9b4f2e1d0a3b5c7d9e1f3a",
+        "name": "web_server",
+        "image_id": "b7a46c124e6847d9bdaf8c34a5e67890",
+        "command": "nginx -g 'daemon off;'",
+        "created_at": "2025-02-20T14:30:45Z",
+        "status": "running",
+        "restart_policy": "unless-stopped",
+        "ports": "80:80/tcp, 443:443/tcp",
+        "network_mode": "bridge",
+        "cpu_limit": "2",
+        "memory_limit": "512MB",
+        "environment_variables": "NGINX_HOST=example.com,NGINX_PORT=80"
+      },
+      "relationships": [
+        {
+          "target": "object_b7a46c12-4e68-47d9-bdaf-8c34a5e67890",
+          "label": "uses",
+          "attributes": {
+            "mounted_at": "2025-02-20T14:30:45Z"
+          }
+        },
+        {
+          "target": "object_a5c72d91-b362-4fa8-9e10-5d71f8e64b23",
+          "label": "mounts",
+          "attributes": {
+            "mount_path": "/etc/nginx/conf.d",
+            "mount_type": "bind",
+            "read_only": "false"
+          }
+        },
+        {
+          "target": "object_e1b72a89-7d54-45c1-aef3-9ca86b4d3f12",
+          "label": "connects_to",
+          "attributes": {
+            "ip_address": "172.17.0.2",
+            "aliases": "web"
+          }
+        }
+      ]
+    },
+    {
+      "id": "object_d9572e31-2f5a-4e67-b4d1-a91f823468c5",
+      "type": "Container",
+      "name": "database",
+      "attributes": {
+        "container_id": "3a5c7d9e1f3a7d5c3c8a6a9b4f2e1d0a",
+        "name": "database",
+        "image_id": "f5a28d4ce12747319865a5cf78a2de4",
+        "command": "postgres",
+        "created_at": "2025-02-20T14:31:15Z",
+        "status": "running",
+        "restart_policy": "always",
+        "ports": "5432:5432/tcp",
+        "network_mode": "bridge",
+        "cpu_limit": "1",
+        "memory_limit": "1GB",
+        "environment_variables": "POSTGRES_PASSWORD=example,POSTGRES_USER=postgres"
+      },
+      "relationships": [
+        {
+          "target": "object_f5a28d4c-e127-4731-9865-3a5cf78a2de4",
+          "label": "uses",
+          "attributes": {
+            "mounted_at": "2025-02-20T14:31:15Z"
+          }
+        },
+        {
+          "target": "object_e1b72a89-7d54-45c1-aef3-9ca86b4d3f12",
+          "label": "connects_to",
+          "attributes": {
+            "ip_address": "172.17.0.3",
+            "aliases": "db"
+          }
+        }
+      ]
+    },
+    {
+      "id": "object_b7a46c12-4e68-47d9-bdaf-8c34a5e67890",
+      "type": "Image",
+      "name": "nginx:latest",
+      "attributes": {
+        "image_id": "b7a46c124e6847d9bdaf8c34a5e67890",
+        "repository": "nginx",
+        "tag": "latest",
+        "digest": "sha256:2a52731fc30ea783c0d1c5a4c3f84c81dd47c43f3886e6a29a4b27443518a7f9",
+        "created_at": "2025-01-15T10:25:30Z",
+        "size": "135MB",
+        "architecture": "amd64",
+        "os": "linux",
+        "author": "NGINX Docker Maintainers",
+        "dockerfile_path": "/usr/src/docker/nginx/Dockerfile"
+      },
+      "relationships": [
+        {
+          "target": "object_c45e9287-5f17-498d-a651-82c7d8a9f356",
+          "label": "contains",
+          "attributes": {
+            "order": "1"
+          }
+        },
+        {
+          "target": "object_f1d48e36-2c7b-42a9-8534-6a9d83b47e59",
+          "label": "stored_in",
+          "attributes": {
+            "push_date": "2025-01-15T10:30:15Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "object_f5a28d4c-e127-4731-9865-3a5cf78a2de4",
+      "type": "Image",
+      "name": "postgres:14",
+      "attributes": {
+        "image_id": "f5a28d4ce12747319865a5cf78a2de4",
+        "repository": "postgres",
+        "tag": "14",
+        "digest": "sha256:7d9e1f3a7d5c3c8a6a9b4f2e1d0a3b5c7d9e1f3a7d5c3c8a6a9b4f2e1d0a3b5c7",
+        "created_at": "2025-01-20T09:15:10Z",
+        "size": "314MB",
+        "architecture": "amd64",
+        "os": "linux",
+        "author": "PostgreSQL Docker Maintainers",
+        "dockerfile_path": "/usr/src/docker/postgres/Dockerfile"
+      },
+      "relationships": [
+        {
+          "target": "object_f1d48e36-2c7b-42a9-8534-6a9d83b47e59",
+          "label": "stored_in",
+          "attributes": {
+            "push_date": "2025-01-20T09:20:45Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "object_a5c72d91-b362-4fa8-9e10-5d71f8e64b23",
+      "type": "Volume",
+      "name": "nginx_config",
+      "attributes": {
+        "volume_id": "a5c72d91b3624fa89e105d71f8e64b23",
+        "name": "nginx_config",
+        "driver": "local",
+        "mountpoint": "/var/lib/docker/volumes/nginx_config/_data",
+        "created_at": "2025-02-20T14:29:30Z",
+        "labels": "environment=production,service=web",
+        "size": "24MB",
+        "scope": "local"
+      },
+      "relationships": [
+        {
+          "target": "object_e2592819-67d8-4d62-bec2-5c6bccb2d52b",
+          "label": "located_on",
+          "attributes": {
+            "path": "/var/lib/docker/volumes/nginx_config"
+          }
+        }
+      ]
+    },
+    {
+      "id": "object_e1b72a89-7d54-45c1-aef3-9ca86b4d3f12",
+      "type": "Network",
+      "name": "app_network",
+      "attributes": {
+        "network_id": "e1b72a897d5445c1aef39ca86b4d3f12",
+        "name": "app_network",
+        "driver": "bridge",
+        "subnet": "172.17.0.0/16",
+        "gateway": "172.17.0.1",
+        "ipv6_enabled": "false",
+        "internal": "false",
+        "attachable": "true",
+        "created_at": "2025-02-20T14:28:15Z"
+      },
+      "relationships": [
+        {
+          "target": "object_e2592819-67d8-4d62-bec2-5c6bccb2d52b",
+          "label": "configured_on",
+          "attributes": {
+            "interface": "docker0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "object_c45e9287-5f17-498d-a651-82c7d8a9f356",
+      "type": "Layer",
+      "name": "nginx_base_layer",
+      "attributes": {
+        "layer_id": "c45e92875f17498da65182c7d8a9f356",
+        "diff_id": "sha256:9b4e1c2d3a4b5c6d7e8f9a0b1c2d3a4b5c6d7e8f9a0b1c2d3a4b5c6d7e8f9a0b1",
+        "created_at": "2025-01-15T10:20:15Z",
+        "created_by": "/bin/sh -c #(nop) COPY file:a7042f8c6fd5c71ad5f6a016dfbfa21de5d3a493e169bd5cb5734dab3a3a710e in / ",
+        "size": "45MB",
+        "empty": "false"
+      },
+      "relationships": []
+    },
+    {
+      "id": "object_f1d48e36-2c7b-42a9-8534-6a9d83b47e59",
+      "type": "Registry",
+      "name": "Docker Hub",
+      "attributes": {
+        "url": "https://hub.docker.com",
+        "name": "Docker Hub",
+        "is_secure": "true",
+        "is_official": "true"
+      },
+      "relationships": []
+    },
+    {
+      "id": "object_e2592819-67d8-4d62-bec2-5c6bccb2d52b",
+      "type": "Host",
+      "name": "docker_host_1",
+      "attributes": {
+        "hostname": "docker_host_1",
+        "os": "Ubuntu 24.04",
+        "kernel_version": "6.2.0-36-generic",
+        "docker_version": "25.0.3",
+        "cpu_count": "8",
+        "memory_total": "16GB",
+        "storage_driver": "overlay2",
+        "logging_driver": "json-file"
+      },
+      "relationships": []
+    },
+    {
+      "id": "object_b3e47f28-5a91-4c06-b8d2-7e4f3c5a8d61",
+      "type": "Compose",
+      "name": "app_stack",
+      "attributes": {
+        "project_name": "app_stack",
+        "file_path": "/opt/docker/docker-compose.yml",
+        "version": "3.8"
+      },
+      "relationships": [
+        {
+          "target": "object_c7839af1-9f6e-4b2d-8f5c-98e4b6b3f722",
+          "label": "defines",
+          "attributes": {
+            "service_name": "web"
+          }
+        },
+        {
+          "target": "object_d9572e31-2f5a-4e67-b4d1-a91f823468c5",
+          "label": "defines",
+          "attributes": {
+            "service_name": "db"
+          }
+        },
+        {
+          "target": "object_e1b72a89-7d54-45c1-aef3-9ca86b4d3f12",
+          "label": "creates",
+          "attributes": {}
+        },
+        {
+          "target": "object_a5c72d91-b362-4fa8-9e10-5d71f8e64b23",
+          "label": "provisions",
+          "attributes": {}
+        }
+      ]
+    }
+  ]
+}

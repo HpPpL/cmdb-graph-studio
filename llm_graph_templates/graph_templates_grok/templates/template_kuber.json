@@ -1,0 +1,816 @@
+{
+  "types": [
+    {
+      "name": "Pod",
+      "attributes": {
+        "name": "",
+        "namespace": "",
+        "containers": "",
+        "volumes": "",
+        "node_selector": "",
+        "affinity": "",
+        "status": "",
+        "created_at": "",
+        "describe": "Пода - это основная единица развертывания в Kubernetes. Может содержать один или несколько контейнеров и использовать общие ресурсы."
+      },
+      "relationships": [
+        {
+          "target": "Service",
+          "label": "accessed_by",
+          "attributes": {
+            "selector": ""
+          }
+        },
+        {
+          "target": "Node",
+          "label": "runs_on",
+          "attributes": {}
+        },
+        {
+          "target": "Deployment",
+          "label": "managed_by",
+          "attributes": {}
+        },
+        {
+          "target": "ReplicaSet",
+          "label": "managed_by",
+          "attributes": {}
+        },
+        {
+          "target": "StatefulSet",
+          "label": "managed_by",
+          "attributes": {}
+        },
+        {
+          "target": "DaemonSet",
+          "label": "deployed_by",
+          "attributes": {}
+        },
+        {
+          "target": "Job",
+          "label": "executed_by",
+          "attributes": {}
+        },
+        {
+          "target": "ConfigMap",
+          "label": "uses",
+          "attributes": {
+            "mount_path": ""
+          }
+        },
+        {
+          "target": "Secret",
+          "label": "uses",
+          "attributes": {
+            "mount_path": ""
+          }
+        },
+        {
+          "target": "Namespace",
+          "label": "contained_in",
+          "attributes": {}
+        },
+        {
+          "target": "HorizontalPodAutoscaler",
+          "label": "scaled_by",
+          "attributes": {}
+        },
+        {
+          "target": "ResourceQuota",
+          "label": "restricted_by",
+          "attributes": {}
+        },
+        {
+          "target": "NetworkPolicy",
+          "label": "controlled_by",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_pod_1a2b3c4d-5e6f-4g78-9h0i-1j2k3l4m5n6o"
+      ]
+    },
+    {
+      "name": "Node",
+      "attributes": {
+        "name": "",
+        "status": "",
+        "cpu": "",
+        "memory": "",
+        "role": "",
+        "describe": "Узел - это рабочий сервер в кластере Kubernetes, на котором развертываются поды."
+      },
+      "relationships": [
+        {
+          "target": "Pod",
+          "label": "hosts",
+          "attributes": {}
+        },
+        {
+          "target": "DaemonSet",
+          "label": "hosts",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_node_7p8q9r0s-1t2u-4v56-w7x8-9y0z1a2b3c4d"
+      ]
+    },
+    {
+      "name": "Deployment",
+      "attributes": {
+        "name": "",
+        "namespace": "",
+        "replicas": "",
+        "strategy": "",
+        "describe": "Развертывание управляет созданием и обновлением реплик подов в Kubernetes."
+      },
+      "relationships": [
+        {
+          "target": "Pod",
+          "label": "controls",
+          "attributes": {}
+        },
+        {
+          "target": "ReplicaSet",
+          "label": "creates",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_dep_5e6f7g8h-9i0j-4k12-l3m4-5n6o7p8q9r0s"
+      ]
+    },
+    {
+      "name": "ReplicaSet",
+      "attributes": {
+        "name": "",
+        "namespace": "",
+        "replicas": "",
+        "selector": "",
+        "describe": "Реплика-сет управляет количеством реплик подов, гарантируя, что заданное количество реплик всегда запущено."
+      },
+      "relationships": [
+        {
+          "target": "Pod",
+          "label": "controls",
+          "attributes": {}
+        },
+        {
+          "target": "Deployment",
+          "label": "owned_by",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_rs_1t2u3v4w-5x6y-4z78-a9b0-1c2d3e4f5g6h"
+      ]
+    },
+    {
+      "name": "Service",
+      "attributes": {
+        "name": "",
+        "namespace": "",
+        "type": "ClusterIP/NodePort/LoadBalancer",
+        "ports": "",
+        "selector": "",
+        "describe": "Сервис в Kubernetes служит для абстракции доступа к одному или нескольким подам."
+      },
+      "relationships": [
+        {
+          "target": "Pod",
+          "label": "routes_to",
+          "attributes": {
+            "selector": ""
+          }
+        },
+        {
+          "target": "Ingress",
+          "label": "exposed_by",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_svc_9i0j1k2l-3m4n-4o56-p7q8-9r0s1t2u3v4w"
+      ]
+    },
+    {
+      "name": "Ingress",
+      "attributes": {
+        "name": "",
+        "namespace": "",
+        "rules": "",
+        "describe": "Ingress управляет внешним доступом к сервисам в кластере, обычно используется для маршрутизации HTTP и HTTPS трафика."
+      },
+      "relationships": [
+        {
+          "target": "Service",
+          "label": "routes_to",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_ing_5x6y7z8a-9b0c-4d12-e3f4-5g6h7i8j9k0l"
+      ]
+    },
+    {
+      "name": "ConfigMap",
+      "attributes": {
+        "name": "",
+        "namespace": "",
+        "data": "",
+        "describe": "ConfigMap используется для хранения конфигурационных данных, которые могут быть использованы в подах."
+      },
+      "relationships": [
+        {
+          "target": "Pod",
+          "label": "used_by",
+          "attributes": {
+            "mount_path": ""
+          }
+        }
+      ],
+      "instances": [
+        "object_cm_3m4n5o6p-7q8r-4s90-t1u2-3v4w5x6y7z8a"
+      ]
+    },
+    {
+      "name": "Secret",
+      "attributes": {
+        "name": "",
+        "namespace": "",
+        "data": "",
+        "describe": "Secret хранит чувствительные данные, такие как пароли, токены или ключи."
+      },
+      "relationships": [
+        {
+          "target": "Pod",
+          "label": "used_by",
+          "attributes": {
+            "mount_path": ""
+          }
+        }
+      ],
+      "instances": [
+        "object_sec_9b0c1d2e-3f4g-4h56-i7j8-9k0l1m2n3o4p"
+      ]
+    },
+    {
+      "name": "Namespace",
+      "attributes": {
+        "name": "",
+        "created_at": "",
+        "describe": "Пространство имен используется для изоляции ресурсов внутри кластера Kubernetes."
+      },
+      "relationships": [
+        {
+          "target": "Pod",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "Deployment",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "Service",
+          "label": "contains",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_ns_7q8r9s0t-1u2v-4w56-x7y8-9z0a1b2c3d4e"
+      ]
+    },
+    {
+      "name": "StatefulSet",
+      "attributes": {
+        "name": "",
+        "namespace": "",
+        "replicas": "",
+        "describe": "StatefulSet управляет развертыванием и масштабированием подов с состоянием. Он сохраняет уникальные идентификаторы и постоянные данные."
+      },
+      "relationships": [
+        {
+          "target": "Pod",
+          "label": "controls",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_ss_5t6u7v8w-9x0y-4z12-a3b4-5c6d7e8f9g0h"
+      ]
+    },
+    {
+      "name": "DaemonSet",
+      "attributes": {
+        "name": "",
+        "namespace": "",
+        "describe": "DaemonSet гарантирует, что поды будут запущены на каждом узле в кластере."
+      },
+      "relationships": [
+        {
+          "target": "Node",
+          "label": "deploys_to",
+          "attributes": {}
+        },
+        {
+          "target": "Pod",
+          "label": "controls",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_ds_1w2x3y4z-5a6b-4c78-d9e0-1f2g3h4i5j6k"
+      ]
+    },
+    {
+      "name": "Job",
+      "attributes": {
+        "name": "",
+        "namespace": "",
+        "completions": "",
+        "parallelism": "",
+        "describe": "Job управляет выполнением одноразовых задач, которые должны быть выполнены до завершения."
+      },
+      "relationships": [
+        {
+          "target": "Pod",
+          "label": "controls",
+          "attributes": {}
+        },
+        {
+          "target": "CronJob",
+          "label": "triggered_by",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_job_9y0z1a2b-3c4d-4e56-f7g8-9h0i1j2k3l4m"
+      ]
+    },
+    {
+      "name": "CronJob",
+      "attributes": {
+        "name": "",
+        "namespace": "",
+        "schedule": "",
+        "describe": "CronJob управляет периодическим запуском задач на основе расписания, аналогично cron в Unix."
+      },
+      "relationships": [
+        {
+          "target": "Job",
+          "label": "triggers",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_cj_5a6b7c8d-9e0f-4g12-h3i4-5j6k7l8m9n0o"
+      ]
+    },
+    {
+      "name": "HorizontalPodAutoscaler",
+      "attributes": {
+        "name": "",
+        "namespace": "",
+        "min_replicas": "",
+        "max_replicas": "",
+        "metrics": "",
+        "describe": "HPA управляет автоматическим масштабированием подов в зависимости от нагрузки, например, загрузки CPU."
+      },
+      "relationships": [
+        {
+          "target": "Pod",
+          "label": "scales",
+          "attributes": {}
+        },
+        {
+          "target": "Deployment",
+          "label": "targets",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_hpa_3c4d5e6f-7g8h-4i90-j1k2-3l4m5n6o7p8q"
+      ]
+    },
+    {
+      "name": "ResourceQuota",
+      "attributes": {
+        "name": "",
+        "namespace": "",
+        "limits": "",
+        "describe": "ResourceQuota ограничивает использование ресурсов в пространстве имен Kubernetes."
+      },
+      "relationships": [
+        {
+          "target": "Pod",
+          "label": "restricts",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_rq_1e2f3g4h-5i6j-4k78-l9m0-1n2o3p4q5r6s"
+      ]
+    },
+    {
+      "name": "NetworkPolicy",
+      "attributes": {
+        "name": "",
+        "namespace": "",
+        "policy_types": "",
+        "describe": "NetworkPolicy управляет доступом между подами и другими ресурсами в сети."
+      },
+      "relationships": [
+        {
+          "target": "Pod",
+          "label": "controls",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_np_9g0h1i2j-3k4l-4m56-n7o8-9p0q1r2s3t4u"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "object_pod_1a2b3c4d-5e6f-4g78-9h0i-1j2k3l4m5n6o",
+      "type": "Pod",
+      "name": "nginx-pod",
+      "attributes": {
+        "name": "nginx-pod",
+        "namespace": "default",
+        "containers": "nginx-container",
+        "volumes": "nginx-volume",
+        "node_selector": "disktype=ssd",
+        "affinity": "preferred",
+        "status": "Running",
+        "created_at": "2025-02-25T10:00:00Z",
+        "describe": "Пода - это основная единица развертывания в Kubernetes. Может содержать один или несколько контейнеров и использовать общие ресурсы."
+      },
+      "relationships": [
+        {
+          "target": "object_svc_9i0j1k2l-3m4n-4o56-p7q8-9r0s1t2u3v4w",
+          "label": "accessed_by",
+          "attributes": {
+            "selector": "app=nginx"
+          }
+        },
+        {
+          "target": "object_node_7p8q9r0s-1t2u-4v56-w7x8-9y0z1a2b3c4d",
+          "label": "runs_on",
+          "attributes": {}
+        },
+        {
+          "target": "object_dep_5e6f7g8h-9i0j-4k12-l3m4-5n6o7p8q9r0s",
+          "label": "managed_by",
+          "attributes": {}
+        },
+        {
+          "target": "object_cm_3m4n5o6p-7q8r-4s90-t1u2-3v4w5x6y7z8a",
+          "label": "uses",
+          "attributes": {
+            "mount_path": "/etc/nginx/nginx.conf"
+          }
+        },
+        {
+          "target": "object_sec_9b0c1d2e-3f4g-4h56-i7j8-9k0l1m2n3o4p",
+          "label": "uses",
+          "attributes": {
+            "mount_path": "/run/secrets/password"
+          }
+        },
+        {
+          "target": "object_ns_7q8r9s0t-1u2v-4w56-x7y8-9z0a1b2c3d4e",
+          "label": "contained_in",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_node_7p8q9r0s-1t2u-4v56-w7x8-9y0z1a2b3c4d",
+      "type": "Node",
+      "name": "worker-node-1",
+      "attributes": {
+        "name": "worker-node-1",
+        "status": "Ready",
+        "cpu": "8 cores",
+        "memory": "16GB",
+        "role": "worker",
+        "describe": "Узел - это рабочий сервер в кластере Kubernetes, на котором развертываются поды."
+      },
+      "relationships": [
+        {
+          "target": "object_pod_1a2b3c4d-5e6f-4g78-9h0i-1j2k3l4m5n6o",
+          "label": "hosts",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_dep_5e6f7g8h-9i0j-4k12-l3m4-5n6o7p8q9r0s",
+      "type": "Deployment",
+      "name": "nginx-deployment",
+      "attributes": {
+        "name": "nginx-deployment",
+        "namespace": "default",
+        "replicas": "3",
+        "strategy": "RollingUpdate",
+        "describe": "Развертывание управляет созданием и обновлением реплик подов в Kubernetes."
+      },
+      "relationships": [
+        {
+          "target": "object_pod_1a2b3c4d-5e6f-4g78-9h0i-1j2k3l4m5n6o",
+          "label": "controls",
+          "attributes": {}
+        },
+        {
+          "target": "object_rs_1t2u3v4w-5x6y-4z78-a9b0-1c2d3e4f5g6h",
+          "label": "creates",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_rs_1t2u3v4w-5x6y-4z78-a9b0-1c2d3e4f5g6h",
+      "type": "ReplicaSet",
+      "name": "nginx-replicaset",
+      "attributes": {
+        "name": "nginx-replicaset",
+        "namespace": "default",
+        "replicas": "3",
+        "selector": "app=nginx",
+        "describe": "Реплика-сет управляет количеством реплик подов, гарантируя, что заданное количество реплик всегда запущено."
+      },
+      "relationships": [
+        {
+          "target": "object_pod_1a2b3c4d-5e6f-4g78-9h0i-1j2k3l4m5n6o",
+          "label": "controls",
+          "attributes": {}
+        },
+        {
+          "target": "object_dep_5e6f7g8h-9i0j-4k12-l3m4-5n6o7p8q9r0s",
+          "label": "owned_by",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_svc_9i0j1k2l-3m4n-4o56-p7q8-9r0s1t2u3v4w",
+      "type": "Service",
+      "name": "nginx-service",
+      "attributes": {
+        "name": "nginx-service",
+        "namespace": "default",
+        "type": "ClusterIP",
+        "ports": "80",
+        "selector": "app=nginx",
+        "describe": "Сервис в Kubernetes служит для абстракции доступа к одному или нескольким подам."
+      },
+      "relationships": [
+        {
+          "target": "object_pod_1a2b3c4d-5e6f-4g78-9h0i-1j2k3l4m5n6o",
+          "label": "routes_to",
+          "attributes": {
+            "selector": "app=nginx"
+          }
+        },
+        {
+          "target": "object_ing_5x6y7z8a-9b0c-4d12-e3f4-5g6h7i8j9k0l",
+          "label": "exposed_by",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_ing_5x6y7z8a-9b0c-4d12-e3f4-5g6h7i8j9k0l",
+      "type": "Ingress",
+      "name": "nginx-ingress",
+      "attributes": {
+        "name": "nginx-ingress",
+        "namespace": "default",
+        "rules": "nginx.local",
+        "describe": "Ingress управляет внешним доступом к сервисам в кластере, обычно используется для маршрутизации HTTP и HTTPS трафика."
+      },
+      "relationships": [
+        {
+          "target": "object_svc_9i0j1k2l-3m4n-4o56-p7q8-9r0s1t2u3v4w",
+          "label": "routes_to",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_cm_3m4n5o6p-7q8r-4s90-t1u2-3v4w5x6y7z8a",
+      "type": "ConfigMap",
+      "name": "nginx-config",
+      "attributes": {
+        "name": "nginx-config",
+        "namespace": "default",
+        "data": "{\"nginx.conf\": \"server { listen 80; }\"}",
+        "describe": "ConfigMap используется для хранения конфигурационных данных, которые могут быть использованы в подах."
+      },
+      "relationships": [
+        {
+          "target": "object_pod_1a2b3c4d-5e6f-4g78-9h0i-1j2k3l4m5n6o",
+          "label": "used_by",
+          "attributes": {
+            "mount_path": "/etc/nginx/nginx.conf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "object_sec_9b0c1d2e-3f4g-4h56-i7j8-9k0l1m2n3o4p",
+      "type": "Secret",
+      "name": "nginx-secret",
+      "attributes": {
+        "name": "nginx-secret",
+        "namespace": "default",
+        "data": "{\"password\": \"base64_encoded_value\"}",
+        "describe": "Secret хранит чувствительные данные, такие как пароли, токены или ключи."
+      },
+      "relationships": [
+        {
+          "target": "object_pod_1a2b3c4d-5e6f-4g78-9h0i-1j2k3l4m5n6o",
+          "label": "used_by",
+          "attributes": {
+            "mount_path": "/run/secrets/password"
+          }
+        }
+      ]
+    },
+    {
+      "id": "object_ns_7q8r9s0t-1u2v-4w56-x7y8-9z0a1b2c3d4e",
+      "type": "Namespace",
+      "name": "default",
+      "attributes": {
+        "name": "default",
+        "created_at": "2025-02-25T09:00:00Z",
+        "describe": "Пространство имен используется для изоляции ресурсов внутри кластера Kubernetes."
+      },
+      "relationships": [
+        {
+          "target": "object_pod_1a2b3c4d-5e6f-4g78-9h0i-1j2k3l4m5n6o",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "object_dep_5e6f7g8h-9i0j-4k12-l3m4-5n6o7p8q9r0s",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "object_svc_9i0j1k2l-3m4n-4o56-p7q8-9r0s1t2u3v4w",
+          "label": "contains",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_ss_5t6u7v8w-9x0y-4z12-a3b4-5c6d7e8f9g0h",
+      "type": "StatefulSet",
+      "name": "mysql-statefulset",
+      "attributes": {
+        "name": "mysql-statefulset",
+        "namespace": "default",
+        "replicas": "3",
+        "describe": "StatefulSet управляет развертыванием и масштабированием подов с состоянием. Он сохраняет уникальные идентификаторы и постоянные данные."
+      },
+      "relationships": [
+        {
+          "target": "object_pod_1a2b3c4d-5e6f-4g78-9h0i-1j2k3l4m5n6o",
+          "label": "controls",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_ds_1w2x3y4z-5a6b-4c78-d9e0-1f2g3h4i5j6k",
+      "type": "DaemonSet",
+      "name": "fluentd-daemonset",
+      "attributes": {
+        "name": "fluentd-daemonset",
+        "namespace": "default",
+        "describe": "DaemonSet гарантирует, что поды будут запущены на каждом узле в кластере."
+      },
+      "relationships": [
+        {
+          "target": "object_node_7p8q9r0s-1t2u-4v56-w7x8-9y0z1a2b3c4d",
+          "label": "deploys_to",
+          "attributes": {}
+        },
+        {
+          "target": "object_pod_1a2b3c4d-5e6f-4g78-9h0i-1j2k3l4m5n6o",
+          "label": "controls",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_job_9y0z1a2b-3c4d-4e56-f7g8-9h0i1j2k3l4m",
+      "type": "Job",
+      "name": "backup-job",
+      "attributes": {
+        "name": "backup-job",
+        "namespace": "default",
+        "completions": "1",
+        "parallelism": "1",
+        "describe": "Job управляет выполнением одноразовых задач, которые должны быть выполнены до завершения."
+      },
+      "relationships": [
+        {
+          "target": "object_pod_1a2b3c4d-5e6f-4g78-9h0i-1j2k3l4m5n6o",
+          "label": "controls",
+          "attributes": {}
+        },
+        {
+          "target": "object_cj_5a6b7c8d-9e0f-4g12-h3i4-5j6k7l8m9n0o",
+          "label": "triggered_by",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_cj_5a6b7c8d-9e0f-4g12-h3i4-5j6k7l8m9n0o",
+      "type": "CronJob",
+      "name": "backup-cronjob",
+      "attributes": {
+        "name": "backup-cronjob",
+        "namespace": "default",
+        "schedule": "0 0 * * *",
+        "describe": "CronJob управляет периодическим запуском задач на основе расписания, аналогично cron в Unix."
+      },
+      "relationships": [
+        {
+          "target": "object_job_9y0z1a2b-3c4d-4e56-f7g8-9h0i1j2k3l4m",
+          "label": "triggers",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_hpa_3c4d5e6f-7g8h-4i90-j1k2-3l4m5n6o7p8q",
+      "type": "HorizontalPodAutoscaler",
+      "name": "nginx-hpa",
+      "attributes": {
+        "name": "nginx-hpa",
+        "namespace": "default",
+        "min_replicas": "1",
+        "max_replicas": "10",
+        "metrics": "cpu",
+        "describe": "HPA управляет автоматическим масштабированием подов в зависимости от нагрузки, например, загрузки CPU."
+      },
+      "relationships": [
+        {
+          "target": "object_pod_1a2b3c4d-5e6f-4g78-9h0i-1j2k3l4m5n6o",
+          "label": "scales",
+          "attributes": {}
+        },
+        {
+          "target": "object_dep_5e6f7g8h-9i0j-4k12-l3m4-5n6o7p8q9r0s",
+          "label": "targets",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_rq_1e2f3g4h-5i6j-4k78-l9m0-1n2o3p4q5r6s",
+      "type": "ResourceQuota",
+      "name": "nginx-quota",
+      "attributes": {
+        "name": "nginx-quota",
+        "namespace": "default",
+        "limits": "cpu: 2, memory: 4Gi",
+        "describe": "ResourceQuota ограничивает использование ресурсов в пространстве имен Kubernetes."
+      },
+      "relationships": [
+        {
+          "target": "object_pod_1a2b3c4d-5e6f-4g78-9h0i-1j2k3l4m5n6o",
+          "label": "restricts",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_np_9g0h1i2j-3k4l-4m56-n7o8-9p0q1r2s3t4u",
+      "type": "NetworkPolicy",
+      "name": "nginx-networkpolicy",
+      "attributes": {
+        "name": "nginx-networkpolicy",
+        "namespace": "default",
+        "policy_types": "Ingress",
+        "describe": "NetworkPolicy управляет доступом между подами и другими ресурсами в сети."
+      },
+      "relationships": [
+        {
+          "target": "object_pod_1a2b3c4d-5e6f-4g78-9h0i-1j2k3l4m5n6o",
+          "label": "controls",
+          "attributes": {}
+        }
+      ]
+    }
+  ]
+}

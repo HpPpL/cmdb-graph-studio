@@ -1,0 +1,386 @@
+{
+  "types": [
+    {
+      "name": "system",
+      "attributes": {
+        "id": "",
+        "status": "",
+        "description": "",
+        "hardware_type": "",
+        "os": "",
+        "describe": "Система — это сервер или вычислительная платформа, включающая процессоры, память, хранилища и другие компоненты."
+      },
+      "relationships": [
+        {
+          "target": "chassis",
+          "label": "enclosed_in",
+          "attributes": {}
+        },
+        {
+          "target": "power_supply",
+          "label": "powered_by",
+          "attributes": {}
+        },
+        {
+          "target": "manager",
+          "label": "managed_by",
+          "attributes": {}
+        }
+      ],
+      "instances": []
+    },
+    {
+      "name": "chassis",
+      "attributes": {
+        "id": "",
+        "type": "",
+        "status": "",
+        "describe": "Корпус — это физическая оболочка, в которой размещены компоненты системы."
+      },
+      "relationships": [
+        {
+          "target": "system",
+          "label": "encloses",
+          "attributes": {}
+        },
+        {
+          "target": "thermal",
+          "label": "monitors",
+          "attributes": {}
+        }
+      ],
+      "instances": []
+    },
+    {
+      "name": "manager",
+      "attributes": {
+        "id": "",
+        "type": "",
+        "status": "",
+        "interface": "",
+        "describe": "Менеджер — это контроллер для удаленного управления системой и компонентами."
+      },
+      "relationships": [
+        {
+          "target": "system",
+          "label": "manages",
+          "attributes": {}
+        }
+      ],
+      "instances": []
+    },
+    {
+      "name": "power_supply",
+      "attributes": {
+        "id": "",
+        "type": "",
+        "status": "",
+        "capacity": "",
+        "describe": "Источник питания для системы, обеспечивает питание для всех компонентов."
+      },
+      "relationships": [
+        {
+          "target": "system",
+          "label": "powers",
+          "attributes": {}
+        }
+      ],
+      "instances": []
+    },
+    {
+      "name": "thermal",
+      "attributes": {
+        "id": "",
+        "type": "",
+        "status": "",
+        "temperature": "",
+        "describe": "Термальное управление системы, включая датчики температуры и управление вентиляторами."
+      },
+      "relationships": [
+        {
+          "target": "system",
+          "label": "monitors",
+          "attributes": {}
+        }
+      ],
+      "instances": []
+    },
+    {
+      "name": "drive",
+      "attributes": {
+        "id": "",
+        "type": "",
+        "size": "",
+        "status": "",
+        "describe": "Диск (HDD/SSD) в системе для хранения данных."
+      },
+      "relationships": [
+        {
+          "target": "system",
+          "label": "stores_data_on",
+          "attributes": {}
+        }
+      ],
+      "instances": []
+    },
+    {
+      "name": "memory",
+      "attributes": {
+        "id": "",
+        "type": "",
+        "size": "",
+        "status": "",
+        "describe": "Память системы, включая модули RAM."
+      },
+      "relationships": [
+        {
+          "target": "system",
+          "label": "uses",
+          "attributes": {}
+        }
+      ],
+      "instances": []
+    },
+    {
+      "name": "network_interface",
+      "attributes": {
+        "id": "",
+        "type": "",
+        "status": "",
+        "ip_address": "",
+        "describe": "Сетевой интерфейс системы для связи с сетью."
+      },
+      "relationships": [
+        {
+          "target": "system",
+          "label": "connects_to",
+          "attributes": {}
+        }
+      ],
+      "instances": []
+    },
+    {
+      "name": "firmware",
+      "attributes": {
+        "id": "",
+        "version": "",
+        "status": "",
+        "release_date": "",
+        "describe": "Прошивка системы, включая BIOS/UEFI."
+      },
+      "relationships": [
+        {
+          "target": "system",
+          "label": "runs_on",
+          "attributes": {}
+        }
+      ],
+      "instances": []
+    },
+    {
+      "name": "event",
+      "attributes": {
+        "id": "",
+        "event_type": "",
+        "severity": "",
+        "message": "",
+        "timestamp": "",
+        "describe": "Событие, которое произошло в системе, например, ошибка или предупреждение."
+      },
+      "relationships": [],
+      "instances": []
+    },
+    {
+      "name": "redundancy",
+      "attributes": {
+        "id": "",
+        "type": "",
+        "status": "",
+        "describe": "Резервирование компонентов, таких как источники питания и вентиляторы, для обеспечения отказоустойчивости."
+      },
+      "relationships": [],
+      "instances": []
+    },
+    {
+      "name": "log",
+      "attributes": {
+        "id": "",
+        "event_type": "",
+        "message": "",
+        "timestamp": "",
+        "describe": "Журнал системы для отслеживания событий и операций."
+      },
+      "relationships": [],
+      "instances": []
+    }
+  ],
+  "objects": [
+    {
+      "id": "object_system_1",
+      "type": "system",
+      "name": "Server-1",
+      "attributes": {
+        "id": "Server-1",
+        "status": "Running",
+        "description": "Основной сервер для обработки данных.",
+        "hardware_type": "Dell PowerEdge R740",
+        "os": "Linux",
+        "describe": "Система для вычислений и хранения данных."
+      },
+      "relationships": [
+        {
+          "target": "object_chassis_1",
+          "label": "enclosed_in",
+          "attributes": {}
+        },
+        {
+          "target": "object_manager_1",
+          "label": "managed_by",
+          "attributes": {}
+        },
+        {
+          "target": "object_power_supply_1",
+          "label": "powered_by",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_chassis_1",
+      "type": "chassis",
+      "name": "Chassis-1",
+      "attributes": {
+        "id": "Chassis-1",
+        "type": "Rackmount",
+        "status": "Active",
+        "describe": "Корпус для размещения серверов."
+      },
+      "relationships": [
+        {
+          "target": "object_system_1",
+          "label": "encloses",
+          "attributes": {}
+        },
+        {
+          "target": "object_thermal_1",
+          "label": "monitors",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_manager_1",
+      "type": "manager",
+      "name": "BMC-1",
+      "attributes": {
+        "id": "BMC-1",
+        "type": "Baseboard Management Controller",
+        "status": "Active",
+        "interface": "Redfish",
+        "describe": "Менеджер для удаленного управления сервером."
+      },
+      "relationships": [
+        {
+          "target": "object_system_1",
+          "label": "manages",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_power_supply_1",
+      "type": "power_supply",
+      "name": "PowerSupply-1",
+      "attributes": {
+        "id": "PowerSupply-1",
+        "type": "AC",
+        "status": "Active",
+        "capacity": "800W",
+        "describe": "Источник питания для сервера."
+      },
+      "relationships": [
+        {
+          "target": "object_system_1",
+          "label": "powers",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_thermal_1",
+      "type": "thermal",
+      "name": "Thermal-1",
+      "attributes": {
+        "id": "Thermal-1",
+        "type": "Temperature",
+        "status": "Normal",
+        "temperature": "30C",
+        "describe": "Датчик температуры для системы."
+      },
+      "relationships": [
+        {
+          "target": "object_chassis_1",
+          "label": "monitors",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_drive_1",
+      "type": "drive",
+      "name": "Drive-1",
+      "attributes": {
+        "id": "Drive-1",
+        "type": "SSD",
+        "size": "1TB",
+        "status": "Healthy",
+        "describe": "Твердотельный накопитель для хранения данных."
+      },
+      "relationships": [
+        {
+          "target": "object_system_1",
+          "label": "stores_data_on",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_memory_1",
+      "type": "memory",
+      "name": "Memory-1",
+      "attributes": {
+        "id": "Memory-1",
+        "type": "DDR4",
+        "size": "16GB",
+        "status": "Healthy",
+        "describe": "Модуль памяти для системы."
+      },
+      "relationships": [
+        {
+          "target": "object_system_1",
+          "label": "uses",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_network_interface_1",
+      "type": "network_interface",
+      "name": "NIC-1",
+      "attributes": {
+        "id": "NIC-1",
+        "type": "Ethernet",
+        "status": "Active",
+        "ip_address": "192.168.1.100",
+        "describe": "Сетевой интерфейс для подключения к сети."
+      },
+      "relationships": [
+        {
+          "target": "object_system_1",
+          "label": "connects_to",
+          "attributes": {}
+        }
+      ]
+    }
+  ]
+}

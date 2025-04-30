@@ -1,0 +1,533 @@
+{
+  "types": [
+    {
+      "name": "container",
+      "describe": "Запущенный экземпляр Docker-образа. Контейнеры изолированы и содержат всё необходимое для выполнения приложения.",
+      "attributes": {
+        "id": "",
+        "name": "",
+        "image": "",
+        "status": "",
+        "ports": "",
+        "command": "",
+        "created": "",
+        "environment_variables": ""
+      },
+      "relationships": [
+        {
+          "target": "image",
+          "label": "uses",
+          "attributes": {
+            "version": ""
+          }
+        },
+        {
+          "target": "volume",
+          "label": "mounts",
+          "attributes": {
+            "path": ""
+          }
+        },
+        {
+          "target": "network",
+          "label": "connects_to",
+          "attributes": {
+            "ip_address": ""
+          }
+        }
+      ],
+      "instances": [
+        "object_container_1"
+      ]
+    },
+    {
+      "name": "image",
+      "describe": "Шаблон для создания контейнеров. Образ содержит всё необходимое для запуска приложения: код, библиотеки, зависимости и конфигурации.",
+      "attributes": {
+        "id": "",
+        "name": "",
+        "tag": "",
+        "size": "",
+        "created": "",
+        "layers": ""
+      },
+      "relationships": [
+        {
+          "target": "registry",
+          "label": "stored_in",
+          "attributes": {
+            "url": ""
+          }
+        }
+      ],
+      "instances": [
+        "object_image_1"
+      ]
+    },
+    {
+      "name": "volume",
+      "describe": "Механизм для хранения данных, независимый от контейнеров. Тома используются для сохранения данных даже после удаления контейнера.",
+      "attributes": {
+        "name": "",
+        "driver": "",
+        "mountpoint": "",
+        "size": ""
+      },
+      "relationships": [],
+      "instances": [
+        "object_volume_1"
+      ]
+    },
+    {
+      "name": "network",
+      "describe": "Механизм для организации взаимодействия между контейнерами. Docker поддерживает различные типы сетей (bridge, host, overlay и т.д.).",
+      "attributes": {
+        "id": "",
+        "name": "",
+        "driver": "",
+        "subnet": "",
+        "gateway": ""
+      },
+      "relationships": [],
+      "instances": [
+        "object_network_1"
+      ]
+    },
+    {
+      "name": "registry",
+      "describe": "Хранилище Docker-образов. Например, Docker Hub или приватный реестр.",
+      "attributes": {
+        "url": "",
+        "username": "",
+        "password": ""
+      },
+      "relationships": [],
+      "instances": [
+        "object_registry_1"
+      ]
+    },
+    {
+      "name": "node",
+      "describe": "Физическая или виртуальная машина, на которой запущены Docker-контейнеры. Актуально для Docker Swarm или Kubernetes.",
+      "attributes": {
+        "id": "",
+        "hostname": "",
+        "status": "",
+        "role": ""
+      },
+      "relationships": [
+        {
+          "target": "container",
+          "label": "runs",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_node_1"
+      ]
+    },
+    {
+      "name": "service",
+      "describe": "Масштабируемый набор контейнеров, управляемый Docker Swarm или Kubernetes.",
+      "attributes": {
+        "id": "",
+        "name": "",
+        "replicas": "",
+        "image": "",
+        "ports": ""
+      },
+      "relationships": [
+        {
+          "target": "container",
+          "label": "manages",
+          "attributes": {}
+        },
+        {
+          "target": "network",
+          "label": "uses",
+          "attributes": {}
+        },
+        {
+          "target": "volume",
+          "label": "uses",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_service_1"
+      ]
+    },
+    {
+      "name": "secret",
+      "describe": "Механизм для безопасного хранения конфиденциальных данных, таких как пароли, токены и ключи.",
+      "attributes": {
+        "id": "",
+        "name": "",
+        "data": ""
+      },
+      "relationships": [
+        {
+          "target": "container",
+          "label": "used_by",
+          "attributes": {}
+        },
+        {
+          "target": "service",
+          "label": "used_by",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_secret_1"
+      ]
+    },
+    {
+      "name": "config",
+      "describe": "Механизм для хранения конфигурационных файлов, которые могут быть подключены к контейнерам.",
+      "attributes": {
+        "id": "",
+        "name": "",
+        "data": ""
+      },
+      "relationships": [
+        {
+          "target": "container",
+          "label": "used_by",
+          "attributes": {}
+        },
+        {
+          "target": "service",
+          "label": "used_by",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_config_1"
+      ]
+    },
+    {
+      "name": "plugin",
+      "describe": "Дополнительные компоненты, расширяющие функциональность Docker (например, плагины для сетей или томов).",
+      "attributes": {
+        "id": "",
+        "name": "",
+        "type": "",
+        "enabled": ""
+      },
+      "relationships": [
+        {
+          "target": "network",
+          "label": "extends",
+          "attributes": {}
+        },
+        {
+          "target": "volume",
+          "label": "extends",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_plugin_1"
+      ]
+    },
+    {
+      "name": "stack",
+      "describe": "Набор сервисов, определённых в файле `docker-compose.yml` и развёрнутых в Docker Swarm.",
+      "attributes": {
+        "id": "",
+        "name": "",
+        "services": ""
+      },
+      "relationships": [
+        {
+          "target": "service",
+          "label": "includes",
+          "attributes": {}
+        },
+        {
+          "target": "network",
+          "label": "uses",
+          "attributes": {}
+        },
+        {
+          "target": "volume",
+          "label": "uses",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_stack_1"
+      ]
+    },
+    {
+      "name": "task",
+      "describe": "Единица работы в Docker Swarm, представляющая собой контейнер, запущенный на определённом узле.",
+      "attributes": {
+        "id": "",
+        "status": "",
+        "container_id": ""
+      },
+      "relationships": [
+        {
+          "target": "service",
+          "label": "part_of",
+          "attributes": {}
+        },
+        {
+          "target": "node",
+          "label": "runs_on",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_task_1"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "object_container_1",
+      "type": "container",
+      "name": "web_app_container",
+      "attributes": {
+        "id": "abc123",
+        "name": "web_app",
+        "image": "web_app_image:latest",
+        "status": "running",
+        "ports": "80:80",
+        "command": "nginx -g 'daemon off;'",
+        "created": "2023-10-01T12:00:00Z",
+        "environment_variables": "ENV=production"
+      },
+      "relationships": [
+        {
+          "target": "object_image_1",
+          "label": "uses",
+          "attributes": {
+            "version": "latest"
+          }
+        },
+        {
+          "target": "object_volume_1",
+          "label": "mounts",
+          "attributes": {
+            "path": "/var/www/html"
+          }
+        },
+        {
+          "target": "object_network_1",
+          "label": "connects_to",
+          "attributes": {
+            "ip_address": "172.17.0.2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "object_image_1",
+      "type": "image",
+      "name": "web_app_image",
+      "attributes": {
+        "id": "def456",
+        "name": "web_app_image",
+        "tag": "latest",
+        "size": "120MB",
+        "created": "2023-09-30T10:00:00Z",
+        "layers": "5"
+      },
+      "relationships": [
+        {
+          "target": "object_registry_1",
+          "label": "stored_in",
+          "attributes": {
+            "url": "https://registry.example.com"
+          }
+        }
+      ]
+    },
+    {
+      "id": "object_volume_1",
+      "type": "volume",
+      "name": "web_app_data",
+      "attributes": {
+        "name": "web_app_data",
+        "driver": "local",
+        "mountpoint": "/var/lib/docker/volumes/web_app_data/_data",
+        "size": "10GB"
+      },
+      "relationships": []
+    },
+    {
+      "id": "object_network_1",
+      "type": "network",
+      "name": "web_app_network",
+      "attributes": {
+        "id": "ghi789",
+        "name": "web_app_network",
+        "driver": "bridge",
+        "subnet": "172.17.0.0/16",
+        "gateway": "172.17.0.1"
+      },
+      "relationships": []
+    },
+    {
+      "id": "object_registry_1",
+      "type": "registry",
+      "name": "docker_registry",
+      "attributes": {
+        "url": "https://registry.example.com",
+        "username": "user",
+        "password": "password"
+      },
+      "relationships": []
+    },
+    {
+      "id": "object_node_1",
+      "type": "node",
+      "name": "node_1",
+      "attributes": {
+        "id": "jkl012",
+        "hostname": "node1.example.com",
+        "status": "ready",
+        "role": "manager"
+      },
+      "relationships": [
+        {
+          "target": "object_container_1",
+          "label": "runs",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_service_1",
+      "type": "service",
+      "name": "web_app_service",
+      "attributes": {
+        "id": "mno345",
+        "name": "web_app_service",
+        "replicas": "3",
+        "image": "web_app_image:latest",
+        "ports": "80:80"
+      },
+      "relationships": [
+        {
+          "target": "object_container_1",
+          "label": "manages",
+          "attributes": {}
+        },
+        {
+          "target": "object_network_1",
+          "label": "uses",
+          "attributes": {}
+        },
+        {
+          "target": "object_volume_1",
+          "label": "uses",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_secret_1",
+      "type": "secret",
+      "name": "db_password",
+      "attributes": {
+        "id": "pqr678",
+        "name": "db_password",
+        "data": "encrypted_data_here"
+      },
+      "relationships": [
+        {
+          "target": "object_container_1",
+          "label": "used_by",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_config_1",
+      "type": "config",
+      "name": "app_config",
+      "attributes": {
+        "id": "stu901",
+        "name": "app_config",
+        "data": "config_data_here"
+      },
+      "relationships": [
+        {
+          "target": "object_container_1",
+          "label": "used_by",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_plugin_1",
+      "type": "plugin",
+      "name": "network_plugin",
+      "attributes": {
+        "id": "vwx234",
+        "name": "network_plugin",
+        "type": "network",
+        "enabled": "true"
+      },
+      "relationships": [
+        {
+          "target": "object_network_1",
+          "label": "extends",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_stack_1",
+      "type": "stack",
+      "name": "web_app_stack",
+      "attributes": {
+        "id": "yz0123",
+        "name": "web_app_stack",
+        "services": "web_app_service"
+      },
+      "relationships": [
+        {
+          "target": "object_service_1",
+          "label": "includes",
+          "attributes": {}
+        },
+        {
+          "target": "object_network_1",
+          "label": "uses",
+          "attributes": {}
+        },
+        {
+          "target": "object_volume_1",
+          "label": "uses",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_task_1",
+      "type": "task",
+      "name": "web_app_task",
+      "attributes": {
+        "id": "456abc",
+        "status": "running",
+        "container_id": "abc123"
+      },
+      "relationships": [
+        {
+          "target": "object_service_1",
+          "label": "part_of",
+          "attributes": {}
+        },
+        {
+          "target": "object_node_1",
+          "label": "runs_on",
+          "attributes": {}
+        }
+      ]
+    }
+  ]
+}

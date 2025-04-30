@@ -1,0 +1,376 @@
+{
+  "types": [
+    {
+      "name": "sensor",
+      "attributes": {
+        "id": "",
+        "type": "",
+        "status": "",
+        "value": "",
+        "describe": "Датчик для мониторинга состояния аппаратных компонентов, таких как температура, напряжение и скорость вращения вентиляторов."
+      },
+      "relationships": [
+        {
+          "target": "chassis",
+          "label": "located_in",
+          "attributes": {}
+        }
+      ],
+      "instances": []
+    },
+    {
+      "name": "power_supply",
+      "attributes": {
+        "id": "",
+        "status": "",
+        "power": "",
+        "describe": "Источник питания для сервера, обеспечивающий стабильную работу всех компонентов."
+      },
+      "relationships": [
+        {
+          "target": "system",
+          "label": "powers",
+          "attributes": {}
+        }
+      ],
+      "instances": []
+    },
+    {
+      "name": "fan",
+      "attributes": {
+        "id": "",
+        "status": "",
+        "speed": "",
+        "describe": "Вентилятор для обеспечения охлаждения компонентов сервера."
+      },
+      "relationships": [
+        {
+          "target": "chassis",
+          "label": "located_in",
+          "attributes": {}
+        },
+        {
+          "target": "system",
+          "label": "monitors_temperature",
+          "attributes": {}
+        }
+      ],
+      "instances": []
+    },
+    {
+      "name": "system_event_log",
+      "attributes": {
+        "id": "",
+        "event_type": "",
+        "severity": "",
+        "timestamp": "",
+        "description": "",
+        "describe": "Журнал событий системы для мониторинга ошибок и важных изменений в состоянии сервера."
+      },
+      "relationships": [
+        {
+          "target": "system",
+          "label": "logs",
+          "attributes": {}
+        }
+      ],
+      "instances": []
+    },
+    {
+      "name": "system_power_control",
+      "attributes": {
+        "id": "",
+        "status": "",
+        "action": "",
+        "describe": "Команды управления питанием, такие как включение, выключение или перезагрузка сервера."
+      },
+      "relationships": [
+        {
+          "target": "system",
+          "label": "controls_power",
+          "attributes": {}
+        }
+      ],
+      "instances": []
+    },
+    {
+      "name": "firmware",
+      "attributes": {
+        "id": "",
+        "version": "",
+        "status": "",
+        "release_date": "",
+        "describe": "Прошивка для базовой настройки сервера и мониторинга состояния."
+      },
+      "relationships": [
+        {
+          "target": "system",
+          "label": "runs_on",
+          "attributes": {}
+        }
+      ],
+      "instances": []
+    },
+    {
+      "name": "user",
+      "attributes": {
+        "id": "",
+        "username": "",
+        "privileges": "",
+        "status": "",
+        "describe": "Пользователь для управления доступом и действиями через интерфейс IPMI."
+      },
+      "relationships": [
+        {
+          "target": "system",
+          "label": "authenticates",
+          "attributes": {}
+        }
+      ],
+      "instances": []
+    },
+    {
+      "name": "bridge",
+      "attributes": {
+        "id": "",
+        "type": "",
+        "status": "",
+        "describe": "Мост для объединения нескольких сетевых интерфейсов и обеспечения стабильного подключения."
+      },
+      "relationships": [],
+      "instances": []
+    },
+    {
+      "name": "event",
+      "attributes": {
+        "id": "",
+        "event_type": "",
+        "severity": "",
+        "description": "",
+        "timestamp": "",
+        "describe": "События, фиксирующие важные изменения или ошибки в системе, такие как сбой питания или проблемы с охлаждением."
+      },
+      "relationships": [
+        {
+          "target": "system_event_log",
+          "label": "generated_by",
+          "attributes": {}
+        }
+      ],
+      "instances": []
+    },
+    {
+      "name": "chassis",
+      "attributes": {
+        "id": "",
+        "status": "",
+        "lock_state": "",
+        "describe": "Корпус сервера, включающий физические компоненты, такие как открытие корпуса."
+      },
+      "relationships": [
+        {
+          "target": "system",
+          "label": "houses",
+          "attributes": {}
+        }
+      ],
+      "instances": []
+    }
+  ],
+  "objects": [
+    {
+      "id": "object_sensor_1",
+      "type": "sensor",
+      "name": "temp_sensor_1",
+      "attributes": {
+        "id": "temp_sensor_1",
+        "type": "temperature",
+        "status": "normal",
+        "value": "32°C",
+        "describe": "Датчик температуры для мониторинга температуры процессора."
+      },
+      "relationships": [
+        {
+          "target": "object_chassis_1",
+          "label": "located_in",
+          "attributes": {}
+        }
+      ],
+      "instances": []
+    },
+    {
+      "id": "object_power_supply_1",
+      "type": "power_supply",
+      "name": "psu_1",
+      "attributes": {
+        "id": "psu_1",
+        "status": "active",
+        "power": "750W",
+        "describe": "Источник питания для сервера, обеспечивающий питание для всех компонентов."
+      },
+      "relationships": [
+        {
+          "target": "object_system_1",
+          "label": "powers",
+          "attributes": {}
+        }
+      ],
+      "instances": []
+    },
+    {
+      "id": "object_fan_1",
+      "type": "fan",
+      "name": "fan_1",
+      "attributes": {
+        "id": "fan_1",
+        "status": "active",
+        "speed": "3000 RPM",
+        "describe": "Вентилятор для охлаждения процессора."
+      },
+      "relationships": [
+        {
+          "target": "object_chassis_1",
+          "label": "located_in",
+          "attributes": {}
+        },
+        {
+          "target": "object_system_1",
+          "label": "monitors_temperature",
+          "attributes": {}
+        }
+      ],
+      "instances": []
+    },
+    {
+      "id": "object_system_event_log_1",
+      "type": "system_event_log",
+      "name": "sel_log_1",
+      "attributes": {
+        "id": "sel_log_1",
+        "event_type": "Power Failure",
+        "severity": "Critical",
+        "timestamp": "2025-02-20T14:30:00Z",
+        "description": "Неожиданный сбой питания, необходимо проверить источник питания."
+      },
+      "relationships": [
+        {
+          "target": "object_system_1",
+          "label": "logs",
+          "attributes": {}
+        }
+      ],
+      "instances": []
+    },
+    {
+      "id": "object_system_power_control_1",
+      "type": "system_power_control",
+      "name": "power_control_1",
+      "attributes": {
+        "id": "power_control_1",
+        "status": "off",
+        "action": "power_on",
+        "describe": "Команда для включения системы."
+      },
+      "relationships": [
+        {
+          "target": "object_system_1",
+          "label": "controls_power",
+          "attributes": {}
+        }
+      ],
+      "instances": []
+    },
+    {
+      "id": "object_firmware_1",
+      "type": "firmware",
+      "name": "firmware_1",
+      "attributes": {
+        "id": "firmware_1",
+        "version": "1.0.3",
+        "status": "up-to-date",
+        "release_date": "2025-02-01",
+        "describe": "Прошивка для базовой настройки сервера и мониторинга состояния."
+      },
+      "relationships": [
+        {
+          "target": "object_system_1",
+          "label": "runs_on",
+          "attributes": {}
+        }
+      ],
+      "instances": []
+    },
+    {
+      "id": "object_user_1",
+      "type": "user",
+      "name": "admin_user",
+      "attributes": {
+        "id": "admin_user",
+        "username": "admin",
+        "privileges": "administrator",
+        "status": "active",
+        "describe": "Пользователь с правами администратора для управления сервером через IPMI."
+      },
+      "relationships": [
+        {
+          "target": "object_system_1",
+          "label": "authenticates",
+          "attributes": {}
+        }
+      ],
+      "instances": []
+    },
+    {
+      "id": "object_bridge_1",
+      "type": "bridge",
+      "name": "network_bridge_1",
+      "attributes": {
+        "id": "network_bridge_1",
+        "type": "Ethernet",
+        "status": "active",
+        "describe": "Мост для объединения нескольких сетевых интерфейсов для обеспечения стабильного соединения."
+      },
+      "relationships": [],
+      "instances": []
+    },
+    {
+      "id": "object_event_1",
+      "type": "event",
+      "name": "overheat_event",
+      "attributes": {
+        "id": "overheat_event",
+        "event_type": "Overheating",
+        "severity": "Critical",
+        "description": "Температура процессора превышена. Пожалуйста, проверьте систему охлаждения.",
+        "timestamp": "2025-02-20T15:00:00Z"
+      },
+      "relationships": [
+        {
+          "target": "object_system_event_log_1",
+          "label": "generated_by",
+          "attributes": {}
+        }
+      ],
+      "instances": []
+    },
+    {
+      "id": "object_chassis_1",
+      "type": "chassis",
+      "name": "chassis_1",
+      "attributes": {
+        "id": "chassis_1",
+        "status": "Locked",
+        "lock_state": "locked",
+        "describe": "Физический корпус сервера, заперт для предотвращения несанкционированного доступа."
+      },
+      "relationships": [
+        {
+          "target": "object_system_1",
+          "label": "houses",
+          "attributes": {}
+        }
+      ],
+      "instances": []
+    }
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "types": [
+    {
+      "name": "cluster",
+      "attributes": {
+        "name": "",
+        "node_count": "",
+        "quorum": "",
+        "status": "",
+        "describe": "Кластер Corosync управляет состоянием группы узлов для обеспечения высокой доступности."
+      },
+      "relationships": [
+        {
+          "target": "node",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "resource",
+          "label": "manages",
+          "attributes": {}
+        }
+      ],
+      "instances": []
+    },
+    {
+      "name": "node",
+      "attributes": {
+        "id": "",
+        "ip_address": "",
+        "status": "",
+        "role": "",
+        "describe": "Узел — это сервер в кластере, который участвует в решениях по кворуму и управлению ресурсами."
+      },
+      "relationships": [
+        {
+          "target": "cluster",
+          "label": "belongs_to",
+          "attributes": {}
+        },
+        {
+          "target": "resource",
+          "label": "has_resource",
+          "attributes": {}
+        }
+      ],
+      "instances": []
+    },
+    {
+      "name": "quorum",
+      "attributes": {
+        "required_nodes": "",
+        "current_nodes": "",
+        "status": "",
+        "describe": "Механизм, гарантирующий, что решения могут быть приняты только при достаточном числе согласных узлов."
+      },
+      "relationships": [
+        {
+          "target": "cluster",
+          "label": "governs",
+          "attributes": {}
+        }
+      ],
+      "instances": []
+    },
+    {
+      "name": "ring",
+      "attributes": {
+        "name": "",
+        "ip_addresses": "",
+        "protocol": "",
+        "describe": "Кольцо — это структура сети, которая связывает узлы в кластере."
+      },
+      "relationships": [],
+      "instances": []
+    },
+    {
+      "name": "resource",
+      "attributes": {
+        "name": "",
+        "type": "",
+        "dependencies": "",
+        "describe": "Ресурсы, контролируемые в кластере для обеспечения их высокой доступности."
+      },
+      "relationships": [
+        {
+          "target": "node",
+          "label": "assigned_to",
+          "attributes": {}
+        }
+      ],
+      "instances": []
+    },
+    {
+      "name": "service",
+      "attributes": {
+        "name": "",
+        "type": "",
+        "priority": "",
+        "status": "",
+        "describe": "Сервисы, которые поддерживаются в кластере, должны обеспечивать отказоустойчивость."
+      },
+      "relationships": [
+        {
+          "target": "resource",
+          "label": "uses",
+          "attributes": {}
+        }
+      ],
+      "instances": []
+    },
+    {
+      "name": "membership",
+      "attributes": {
+        "node_count": "",
+        "members": "",
+        "status": "",
+        "describe": "Членство в кластере отражает статус узлов, которые участвуют в решениях кластера."
+      },
+      "relationships": [],
+      "instances": []
+    },
+    {
+      "name": "vote",
+      "attributes": {
+        "voter_id": "",
+        "status": "",
+        "value": "",
+        "describe": "Голосование — это механизм для принятия решений о действиях в кластере, например, для восстановления или выборов."
+      },
+      "relationships": [],
+      "instances": []
+    },
+    {
+      "name": "communication_protocol",
+      "attributes": {
+        "name": "",
+        "type": "",
+        "speed": "",
+        "describe": "Протоколы связи между узлами для поддержания синхронности и передачи сообщений."
+      },
+      "relationships": [],
+      "instances": []
+    },
+    {
+      "name": "log",
+      "attributes": {
+        "name": "",
+        "event_types": "",
+        "filters": "",
+        "describe": "Журнал событий в кластере, который отслеживает важные изменения состояния и активности."
+      },
+      "relationships": [],
+      "instances": []
+    }
+  ],
+  "objects": [
+    {
+      "id": "object_cluster_1",
+      "type": "cluster",
+      "name": "high-availability-cluster",
+      "attributes": {
+        "name": "high-availability-cluster",
+        "node_count": "3",
+        "quorum": "2",
+        "status": "active",
+        "describe": "Основной кластер с высокой доступностью, управляемый Corosync."
+      },
+      "relationships": [
+        {
+          "target": "object_node_1",
+          "label": "contains",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_node_1",
+      "type": "node",
+      "name": "node-1",
+      "attributes": {
+        "id": "node-1",
+        "ip_address": "192.168.1.1",
+        "status": "online",
+        "role": "active",
+        "describe": "Первый узел в кластере, который активно участвует в процессе выборов и управлении ресурсами."
+      },
+      "relationships": [
+        {
+          "target": "object_resource_1",
+          "label": "has_resource",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_resource_1",
+      "type": "resource",
+      "name": "virtual_ip",
+      "attributes": {
+        "name": "virtual_ip",
+        "type": "IP",
+        "dependencies": "node-1, node-2",
+        "describe": "Виртуальный IP-адрес, доступный через кластер для обеспечения доступности."
+      },
+      "relationships": [
+        {
+          "target": "object_node_1",
+          "label": "assigned_to",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_ring_1",
+      "type": "ring",
+      "name": "cluster_ring",
+      "attributes": {
+        "name": "cluster_ring",
+        "ip_addresses": "192.168.1.1, 192.168.1.2",
+        "protocol": "UDP",
+        "describe": "Кольцо связи между узлами кластера для передачи данных и сообщений."
+      },
+      "relationships": [],
+      "instances": []
+    }
+  ]
+}

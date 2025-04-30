@@ -1,0 +1,373 @@
+{
+  "types": [
+    {
+      "name": "storage_system",
+      "attributes": {
+        "id": "",
+        "name": "",
+        "status": "",
+        "capacity": "",
+        "type": "",
+        "describe": "Система хранения данных, которая включает в себя тома, массивы и другие элементы хранения."
+      },
+      "relationships": [
+        {
+          "target": "volume",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "disk",
+          "label": "manages",
+          "attributes": {}
+        },
+        {
+          "target": "controller",
+          "label": "has_controller",
+          "attributes": {}
+        }
+      ],
+      "instances": []
+    },
+    {
+      "name": "volume",
+      "attributes": {
+        "id": "",
+        "size": "",
+        "status": "",
+        "filesystem": "",
+        "type": "",
+        "describe": "Том — логическая единица хранения данных, которая используется для хранения информации."
+      },
+      "relationships": [
+        {
+          "target": "storage_system",
+          "label": "belongs_to",
+          "attributes": {}
+        }
+      ],
+      "instances": []
+    },
+    {
+      "name": "disk",
+      "attributes": {
+        "id": "",
+        "size": "",
+        "type": "",
+        "status": "",
+        "health": "",
+        "describe": "Физический диск в системе хранения, который может быть HDD или SSD."
+      },
+      "relationships": [
+        {
+          "target": "storage_system",
+          "label": "part_of",
+          "attributes": {}
+        }
+      ],
+      "instances": []
+    },
+    {
+      "name": "storage_pool",
+      "attributes": {
+        "id": "",
+        "size": "",
+        "status": "",
+        "describe": "Пул хранения объединяет несколько физических дисков в единый логический объем."
+      },
+      "relationships": [
+        {
+          "target": "storage_system",
+          "label": "managed_by",
+          "attributes": {}
+        },
+        {
+          "target": "disk",
+          "label": "contains",
+          "attributes": {}
+        }
+      ],
+      "instances": []
+    },
+    {
+      "name": "raid_array",
+      "attributes": {
+        "id": "",
+        "raid_level": "",
+        "disks": "",
+        "status": "",
+        "describe": "RAID-массив, состоящий из нескольких дисков для повышения отказоустойчивости."
+      },
+      "relationships": [
+        {
+          "target": "storage_pool",
+          "label": "contained_in",
+          "attributes": {}
+        }
+      ],
+      "instances": []
+    },
+    {
+      "name": "controller",
+      "attributes": {
+        "id": "",
+        "status": "",
+        "firmware": "",
+        "describe": "Контроллер управления хранилищем, который управляет массивами и доступом к данным."
+      },
+      "relationships": [
+        {
+          "target": "storage_system",
+          "label": "manages",
+          "attributes": {}
+        }
+      ],
+      "instances": []
+    },
+    {
+      "name": "port",
+      "attributes": {
+        "id": "",
+        "type": "",
+        "speed": "",
+        "status": "",
+        "describe": "Порт, через который осуществляется подключение к хранилищной системе (например, FC или SAS)."
+      },
+      "relationships": [
+        {
+          "target": "storage_system",
+          "label": "connects_to",
+          "attributes": {}
+        }
+      ],
+      "instances": []
+    },
+    {
+      "name": "snapshot",
+      "attributes": {
+        "id": "",
+        "type": "",
+        "status": "",
+        "created_at": "",
+        "describe": "Снимок тома или системы хранения в определенный момент времени."
+      },
+      "relationships": [
+        {
+          "target": "volume",
+          "label": "represents",
+          "attributes": {}
+        }
+      ],
+      "instances": []
+    },
+    {
+      "name": "performance_metrics",
+      "attributes": {
+        "id": "",
+        "read_speed": "",
+        "write_speed": "",
+        "iops": "",
+        "latency": "",
+        "describe": "Метрики производительности для мониторинга скорости чтения/записи и производительности системы хранения."
+      },
+      "relationships": [
+        {
+          "target": "storage_system",
+          "label": "monitors",
+          "attributes": {}
+        }
+      ],
+      "instances": []
+    }
+  ],
+  "objects": [
+    {
+      "id": "object_storage_system_1",
+      "type": "storage_system",
+      "name": "StorageSystem-1",
+      "attributes": {
+        "id": "StorageSystem-1",
+        "name": "SAN1",
+        "status": "Active",
+        "capacity": "50TB",
+        "type": "SAN",
+        "describe": "Система хранения SAN для корпоративного использования."
+      },
+      "relationships": [
+        {
+          "target": "object_volume_1",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "object_disk_1",
+          "label": "manages",
+          "attributes": {}
+        },
+        {
+          "target": "object_controller_1",
+          "label": "has_controller",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_volume_1",
+      "type": "volume",
+      "name": "Volume-1",
+      "attributes": {
+        "id": "Volume-1",
+        "size": "10TB",
+        "status": "Healthy",
+        "filesystem": "ext4",
+        "type": "Data",
+        "describe": "Том для хранения данных."
+      },
+      "relationships": [
+        {
+          "target": "object_storage_system_1",
+          "label": "belongs_to",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_disk_1",
+      "type": "disk",
+      "name": "Disk-1",
+      "attributes": {
+        "id": "Disk-1",
+        "size": "2TB",
+        "type": "SSD",
+        "status": "Good",
+        "health": "Healthy",
+        "describe": "SSD-диск для системы хранения данных."
+      },
+      "relationships": [
+        {
+          "target": "object_storage_system_1",
+          "label": "part_of",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_storage_pool_1",
+      "type": "storage_pool",
+      "name": "Pool-1",
+      "attributes": {
+        "id": "Pool-1",
+        "size": "20TB",
+        "status": "Active",
+        "describe": "Пул хранения для объединения нескольких дисков."
+      },
+      "relationships": [
+        {
+          "target": "object_storage_system_1",
+          "label": "managed_by",
+          "attributes": {}
+        },
+        {
+          "target": "object_disk_1",
+          "label": "contains",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_raid_array_1",
+      "type": "raid_array",
+      "name": "RAID-1",
+      "attributes": {
+        "id": "RAID-1",
+        "raid_level": "1",
+        "disks": "Disk-1, Disk-2",
+        "status": "Degraded",
+        "describe": "RAID 1 массив с зеркалированием данных для надежности."
+      },
+      "relationships": [
+        {
+          "target": "object_storage_pool_1",
+          "label": "contained_in",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_controller_1",
+      "type": "controller",
+      "name": "Controller-1",
+      "attributes": {
+        "id": "Controller-1",
+        "status": "Active",
+        "firmware": "v1.0.3",
+        "describe": "Контроллер хранения данных для управления массивами и доступом к данным."
+      },
+      "relationships": [
+        {
+          "target": "object_storage_system_1",
+          "label": "manages",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_port_1",
+      "type": "port",
+      "name": "Port-1",
+      "attributes": {
+        "id": "Port-1",
+        "type": "FC",
+        "speed": "16Gbps",
+        "status": "Active",
+        "describe": "Порт Fibre Channel для подключения к SAN."
+      },
+      "relationships": [
+        {
+          "target": "object_storage_system_1",
+          "label": "connects_to",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_snapshot_1",
+      "type": "snapshot",
+      "name": "Snapshot-1",
+      "attributes": {
+        "id": "Snapshot-1",
+        "type": "Incremental",
+        "status": "Completed",
+        "created_at": "2025-02-20T16:00:00Z",
+        "describe": "Снимок тома для создания резервной копии данных."
+      },
+      "relationships": [
+        {
+          "target": "object_volume_1",
+          "label": "represents",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_performance_metrics_1",
+      "type": "performance_metrics",
+      "name": "PerformanceMetrics-1",
+      "attributes": {
+        "id": "PerformanceMetrics-1",
+        "read_speed": "500MB/s",
+        "write_speed": "400MB/s",
+        "iops": "1500",
+        "latency": "10ms",
+        "describe": "Метрики производительности для мониторинга скорости чтения и записи на томах."
+      },
+      "relationships": [
+        {
+          "target": "object_storage_system_1",
+          "label": "monitors",
+          "attributes": {}
+        }
+      ]
+    }
+  ]
+}

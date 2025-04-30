@@ -1,0 +1,600 @@
+{
+  "types": [
+    {
+      "name": "database",
+      "describe": "База данных — это контейнер для всех остальных объектов, таких как таблицы, индексы, схемы и т.д.",
+      "attributes": {
+        "name": "",
+        "owner": "",
+        "encoding": "",
+        "collation": "",
+        "tablespace": ""
+      },
+      "relationships": [
+        {
+          "target": "schema",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "role",
+          "label": "owned_by",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_database_1"
+      ]
+    },
+    {
+      "name": "schema",
+      "describe": "Схема — это пространство имён, которое содержит такие объекты, как таблицы, индексы, функции и т.д.",
+      "attributes": {
+        "name": "",
+        "owner": "",
+        "tablespace": ""
+      },
+      "relationships": [
+        {
+          "target": "table",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "function",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "role",
+          "label": "owned_by",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_schema_1"
+      ]
+    },
+    {
+      "name": "table",
+      "describe": "Таблица — это основной объект для хранения данных в реляционной базе данных. Состоит из строк и столбцов.",
+      "attributes": {
+        "name": "",
+        "owner": "",
+        "tablespace": "",
+        "row_count": "",
+        "columns": ""
+      },
+      "relationships": [
+        {
+          "target": "column",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "index",
+          "label": "has_index",
+          "attributes": {}
+        },
+        {
+          "target": "constraint",
+          "label": "has_constraint",
+          "attributes": {}
+        },
+        {
+          "target": "trigger",
+          "label": "has_trigger",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_table_1"
+      ]
+    },
+    {
+      "name": "column",
+      "describe": "Столбец таблицы, который определяет тип данных и другие атрибуты для хранения значений.",
+      "attributes": {
+        "name": "",
+        "data_type": "",
+        "is_nullable": "",
+        "default_value": "",
+        "is_primary_key": "",
+        "is_unique": ""
+      },
+      "relationships": [
+        {
+          "target": "table",
+          "label": "part_of",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_column_1"
+      ]
+    },
+    {
+      "name": "index",
+      "describe": "Индекс — это объект, который ускоряет поиск данных в таблице.",
+      "attributes": {
+        "name": "",
+        "type": "",
+        "is_unique": "",
+        "columns": ""
+      },
+      "relationships": [
+        {
+          "target": "table",
+          "label": "belongs_to",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_index_1"
+      ]
+    },
+    {
+      "name": "constraint",
+      "describe": "Ограничение — это правило, которое применяется к данным в таблице (например, PRIMARY KEY, FOREIGN KEY, UNIQUE, CHECK).",
+      "attributes": {
+        "name": "",
+        "type": "",
+        "columns": "",
+        "references": ""
+      },
+      "relationships": [
+        {
+          "target": "table",
+          "label": "belongs_to",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_constraint_1"
+      ]
+    },
+    {
+      "name": "trigger",
+      "describe": "Триггер — это функция, которая автоматически выполняется при определённых событиях в таблице (например, INSERT, UPDATE, DELETE).",
+      "attributes": {
+        "name": "",
+        "event": "",
+        "timing": "",
+        "function": ""
+      },
+      "relationships": [
+        {
+          "target": "table",
+          "label": "belongs_to",
+          "attributes": {}
+        },
+        {
+          "target": "function",
+          "label": "calls",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_trigger_1"
+      ]
+    },
+    {
+      "name": "function",
+      "describe": "Функция — это блок кода, который может быть вызван для выполнения определённых операций.",
+      "attributes": {
+        "name": "",
+        "language": "",
+        "return_type": "",
+        "definition": ""
+      },
+      "relationships": [
+        {
+          "target": "schema",
+          "label": "belongs_to",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_function_1"
+      ]
+    },
+    {
+      "name": "role",
+      "describe": "Роль — это объект, который представляет пользователя или группу пользователей. Роли могут иметь права доступа к объектам базы данных.",
+      "attributes": {
+        "name": "",
+        "is_superuser": "",
+        "can_login": "",
+        "permissions": ""
+      },
+      "relationships": [
+        {
+          "target": "database",
+          "label": "owns",
+          "attributes": {}
+        },
+        {
+          "target": "schema",
+          "label": "owns",
+          "attributes": {}
+        },
+        {
+          "target": "table",
+          "label": "has_access_to",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_role_1"
+      ]
+    },
+    {
+      "name": "tablespace",
+      "describe": "Табличное пространство — это место на диске, где хранятся данные базы данных.",
+      "attributes": {
+        "name": "",
+        "location": "",
+        "owner": ""
+      },
+      "relationships": [
+        {
+          "target": "database",
+          "label": "used_by",
+          "attributes": {}
+        },
+        {
+          "target": "table",
+          "label": "used_by",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_tablespace_1"
+      ]
+    },
+    {
+      "name": "sequence",
+      "describe": "Последовательность — это объект, который генерирует уникальные числовые значения, часто используемые для первичных ключей.",
+      "attributes": {
+        "name": "",
+        "current_value": "",
+        "increment": "",
+        "max_value": ""
+      },
+      "relationships": [
+        {
+          "target": "column",
+          "label": "used_by",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_sequence_1"
+      ]
+    },
+    {
+      "name": "view",
+      "describe": "Представление — это виртуальная таблица, которая представляет данные из одной или нескольких таблиц.",
+      "attributes": {
+        "name": "",
+        "definition": "",
+        "is_updatable": ""
+      },
+      "relationships": [
+        {
+          "target": "table",
+          "label": "depends_on",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_view_1"
+      ]
+    },
+    {
+      "name": "extension",
+      "describe": "Расширение — это дополнительный модуль, который добавляет новые функции или возможности в PostgreSQL.",
+      "attributes": {
+        "name": "",
+        "version": "",
+        "schema": ""
+      },
+      "relationships": [
+        {
+          "target": "database",
+          "label": "installed_in",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_extension_1"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "object_database_1",
+      "type": "database",
+      "name": "my_database",
+      "attributes": {
+        "name": "my_database",
+        "owner": "admin",
+        "encoding": "UTF8",
+        "collation": "en_US.UTF-8",
+        "tablespace": "pg_default"
+      },
+      "relationships": [
+        {
+          "target": "object_schema_1",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "object_role_1",
+          "label": "owned_by",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_schema_1",
+      "type": "schema",
+      "name": "public",
+      "attributes": {
+        "name": "public",
+        "owner": "admin",
+        "tablespace": "pg_default"
+      },
+      "relationships": [
+        {
+          "target": "object_table_1",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "object_function_1",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "object_role_1",
+          "label": "owned_by",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_table_1",
+      "type": "table",
+      "name": "users",
+      "attributes": {
+        "name": "users",
+        "owner": "admin",
+        "tablespace": "pg_default",
+        "row_count": "1000",
+        "columns": "id, name, email"
+      },
+      "relationships": [
+        {
+          "target": "object_column_1",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "object_index_1",
+          "label": "has_index",
+          "attributes": {}
+        },
+        {
+          "target": "object_constraint_1",
+          "label": "has_constraint",
+          "attributes": {}
+        },
+        {
+          "target": "object_trigger_1",
+          "label": "has_trigger",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_column_1",
+      "type": "column",
+      "name": "id",
+      "attributes": {
+        "name": "id",
+        "data_type": "integer",
+        "is_nullable": "false",
+        "default_value": "",
+        "is_primary_key": "true",
+        "is_unique": "true"
+      },
+      "relationships": [
+        {
+          "target": "object_table_1",
+          "label": "part_of",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_index_1",
+      "type": "index",
+      "name": "idx_users_email",
+      "attributes": {
+        "name": "idx_users_email",
+        "type": "btree",
+        "is_unique": "true",
+        "columns": "email"
+      },
+      "relationships": [
+        {
+          "target": "object_table_1",
+          "label": "belongs_to",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_constraint_1",
+      "type": "constraint",
+      "name": "pk_users",
+      "attributes": {
+        "name": "pk_users",
+        "type": "PRIMARY KEY",
+        "columns": "id",
+        "references": ""
+      },
+      "relationships": [
+        {
+          "target": "object_table_1",
+          "label": "belongs_to",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_trigger_1",
+      "type": "trigger",
+      "name": "trg_users_audit",
+      "attributes": {
+        "name": "trg_users_audit",
+        "event": "INSERT, UPDATE",
+        "timing": "BEFORE",
+        "function": "audit_users_changes"
+      },
+      "relationships": [
+        {
+          "target": "object_table_1",
+          "label": "belongs_to",
+          "attributes": {}
+        },
+        {
+          "target": "object_function_1",
+          "label": "calls",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_function_1",
+      "type": "function",
+      "name": "audit_users_changes",
+      "attributes": {
+        "name": "audit_users_changes",
+        "language": "plpgsql",
+        "return_type": "trigger",
+        "definition": "BEGIN ... END;"
+      },
+      "relationships": [
+        {
+          "target": "object_schema_1",
+          "label": "belongs_to",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_role_1",
+      "type": "role",
+      "name": "admin",
+      "attributes": {
+        "name": "admin",
+        "is_superuser": "true",
+        "can_login": "true",
+        "permissions": "ALL"
+      },
+      "relationships": [
+        {
+          "target": "object_database_1",
+          "label": "owns",
+          "attributes": {}
+        },
+        {
+          "target": "object_schema_1",
+          "label": "owns",
+          "attributes": {}
+        },
+        {
+          "target": "object_table_1",
+          "label": "has_access_to",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_tablespace_1",
+      "type": "tablespace",
+      "name": "pg_default",
+      "attributes": {
+        "name": "pg_default",
+        "location": "/var/lib/postgresql/data",
+        "owner": "admin"
+      },
+      "relationships": [
+        {
+          "target": "object_database_1",
+          "label": "used_by",
+          "attributes": {}
+        },
+        {
+          "target": "object_table_1",
+          "label": "used_by",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_sequence_1",
+      "type": "sequence",
+      "name": "seq_user_id",
+      "attributes": {
+        "name": "seq_user_id",
+        "current_value": "1001",
+        "increment": "1",
+        "max_value": "999999"
+      },
+      "relationships": [
+        {
+          "target": "object_column_1",
+          "label": "used_by",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_view_1",
+      "type": "view",
+      "name": "v_users",
+      "attributes": {
+        "name": "v_users",
+        "definition": "SELECT id, name FROM users",
+        "is_updatable": "false"
+      },
+      "relationships": [
+        {
+          "target": "object_table_1",
+          "label": "depends_on",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_extension_1",
+      "type": "extension",
+      "name": "pgcrypto",
+      "attributes": {
+        "name": "pgcrypto",
+        "version": "1.3",
+        "schema": "public"
+      },
+      "relationships": [
+        {
+          "target": "object_database_1",
+          "label": "installed_in",
+          "attributes": {}
+        }
+      ]
+    }
+  ]
+}

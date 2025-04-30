@@ -1,0 +1,750 @@
+{
+  "types": [
+    {
+      "name": "pod",
+      "describe": "Наименьшая и самая простая единица в модели развёртывания Kubernetes. Pod представляет собой группу из одного или нескольких контейнеров, которые разделяют хранилище и сеть.",
+      "attributes": {
+        "name": "",
+        "namespace": "",
+        "node_name": "",
+        "status": "",
+        "ip": "",
+        "start_time": "",
+        "labels": "",
+        "annotations": ""
+      },
+      "relationships": [
+        {
+          "target": "container",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "node",
+          "label": "runs_on",
+          "attributes": {}
+        },
+        {
+          "target": "service",
+          "label": "exposed_by",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_pod_1"
+      ]
+    },
+    {
+      "name": "container",
+      "describe": "Контейнер, который запускается внутри Pod. Это экземпляр Docker- или других контейнеров, управляемых Kubernetes.",
+      "attributes": {
+        "name": "",
+        "image": "",
+        "ports": "",
+        "env": "",
+        "resources": ""
+      },
+      "relationships": [
+        {
+          "target": "pod",
+          "label": "part_of",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_container_1"
+      ]
+    },
+    {
+      "name": "node",
+      "describe": "Физическая или виртуальная машина, на которой запускаются Pod. Узлы являются рабочими единицами в кластере Kubernetes.",
+      "attributes": {
+        "name": "",
+        "status": "",
+        "ip": "",
+        "capacity": "",
+        "allocatable": "",
+        "labels": ""
+      },
+      "relationships": [
+        {
+          "target": "pod",
+          "label": "runs",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_node_1"
+      ]
+    },
+    {
+      "name": "namespace",
+      "describe": "Логическое разделение ресурсов в кластере Kubernetes. Используется для изоляции ресурсов между командами или проектами.",
+      "attributes": {
+        "name": "",
+        "status": "",
+        "labels": "",
+        "annotations": ""
+      },
+      "relationships": [
+        {
+          "target": "pod",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "service",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "deployment",
+          "label": "contains",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_namespace_1"
+      ]
+    },
+    {
+      "name": "service",
+      "describe": "Абстракция, которая определяет логический набор Pod и политику доступа к ним. Service обеспечивает стабильный IP-адрес и DNS-имя для Pod.",
+      "attributes": {
+        "name": "",
+        "namespace": "",
+        "type": "",
+        "cluster_ip": "",
+        "ports": "",
+        "selector": ""
+      },
+      "relationships": [
+        {
+          "target": "pod",
+          "label": "exposes",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_service_1"
+      ]
+    },
+    {
+      "name": "deployment",
+      "describe": "Ресурс, который управляет созданием и обновлением Pod. Deployment обеспечивает декларативное обновление для Pod и ReplicaSet.",
+      "attributes": {
+        "name": "",
+        "namespace": "",
+        "replicas": "",
+        "strategy": "",
+        "labels": "",
+        "annotations": ""
+      },
+      "relationships": [
+        {
+          "target": "pod",
+          "label": "manages",
+          "attributes": {}
+        },
+        {
+          "target": "replicaset",
+          "label": "creates",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_deployment_1"
+      ]
+    },
+    {
+      "name": "replicaset",
+      "describe": "Ресурс, который гарантирует, что определённое количество реплик Pod всегда запущено. Управляется Deployment.",
+      "attributes": {
+        "name": "",
+        "namespace": "",
+        "replicas": "",
+        "selector": "",
+        "labels": ""
+      },
+      "relationships": [
+        {
+          "target": "pod",
+          "label": "manages",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_replicaset_1"
+      ]
+    },
+    {
+      "name": "configmap",
+      "describe": "Ресурс, который хранит конфигурационные данные в виде пар ключ-значение. Может быть подключен к Pod.",
+      "attributes": {
+        "name": "",
+        "namespace": "",
+        "data": ""
+      },
+      "relationships": [
+        {
+          "target": "pod",
+          "label": "used_by",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_configmap_1"
+      ]
+    },
+    {
+      "name": "secret",
+      "describe": "Ресурс, который хранит конфиденциальные данные, такие как пароли, токены или ключи. Может быть подключен к Pod.",
+      "attributes": {
+        "name": "",
+        "namespace": "",
+        "type": "",
+        "data": ""
+      },
+      "relationships": [
+        {
+          "target": "pod",
+          "label": "used_by",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_secret_1"
+      ]
+    },
+    {
+      "name": "persistentvolume",
+      "describe": "Ресурс, представляющий собой хранилище в кластере. PersistentVolume (PV) — это абстракция физического хранилища.",
+      "attributes": {
+        "name": "",
+        "capacity": "",
+        "access_modes": "",
+        "storage_class": "",
+        "status": ""
+      },
+      "relationships": [
+        {
+          "target": "persistentvolumeclaim",
+          "label": "claimed_by",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_persistentvolume_1"
+      ]
+    },
+    {
+      "name": "persistentvolumeclaim",
+      "describe": "Запрос на выделение хранилища из PersistentVolume. PersistentVolumeClaim (PVC) используется Pod для доступа к хранилищу.",
+      "attributes": {
+        "name": "",
+        "namespace": "",
+        "storage_class": "",
+        "access_modes": "",
+        "status": ""
+      },
+      "relationships": [
+        {
+          "target": "persistentvolume",
+          "label": "claims",
+          "attributes": {}
+        },
+        {
+          "target": "pod",
+          "label": "used_by",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_persistentvolumeclaim_1"
+      ]
+    },
+    {
+      "name": "ingress",
+      "describe": "Ресурс, который управляет внешним доступом к Service в кластере. Ingress предоставляет HTTP/HTTPS-маршруты.",
+      "attributes": {
+        "name": "",
+        "namespace": "",
+        "host": "",
+        "paths": "",
+        "tls": ""
+      },
+      "relationships": [
+        {
+          "target": "service",
+          "label": "routes_to",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_ingress_1"
+      ]
+    },
+    {
+      "name": "serviceaccount",
+      "describe": "Ресурс, который предоставляет идентификацию для Pod. ServiceAccount используется для управления правами доступа.",
+      "attributes": {
+        "name": "",
+        "namespace": "",
+        "secrets": ""
+      },
+      "relationships": [
+        {
+          "target": "pod",
+          "label": "used_by",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_serviceaccount_1"
+      ]
+    },
+    {
+      "name": "role",
+      "describe": "Ресурс, который определяет набор прав доступа в пределах Namespace.",
+      "attributes": {
+        "name": "",
+        "namespace": "",
+        "rules": ""
+      },
+      "relationships": [
+        {
+          "target": "serviceaccount",
+          "label": "assigned_to",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_role_1"
+      ]
+    },
+    {
+      "name": "clusterrole",
+      "describe": "Ресурс, который определяет набор прав доступа на уровне всего кластера.",
+      "attributes": {
+        "name": "",
+        "rules": ""
+      },
+      "relationships": [
+        {
+          "target": "serviceaccount",
+          "label": "assigned_to",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_clusterrole_1"
+      ]
+    },
+    {
+      "name": "rolebinding",
+      "describe": "Ресурс, который связывает Role или ClusterRole с субъектом (например, ServiceAccount).",
+      "attributes": {
+        "name": "",
+        "namespace": "",
+        "role_ref": "",
+        "subjects": ""
+      },
+      "relationships": [
+        {
+          "target": "role",
+          "label": "binds",
+          "attributes": {}
+        },
+        {
+          "target": "serviceaccount",
+          "label": "binds_to",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_rolebinding_1"
+      ]
+    },
+    {
+      "name": "clusterrolebinding",
+      "describe": "Ресурс, который связывает ClusterRole с субъектом на уровне всего кластера.",
+      "attributes": {
+        "name": "",
+        "role_ref": "",
+        "subjects": ""
+      },
+      "relationships": [
+        {
+          "target": "clusterrole",
+          "label": "binds",
+          "attributes": {}
+        },
+        {
+          "target": "serviceaccount",
+          "label": "binds_to",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_clusterrolebinding_1"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "object_pod_1",
+      "type": "pod",
+      "name": "web-app-pod",
+      "attributes": {
+        "name": "web-app-pod",
+        "namespace": "default",
+        "node_name": "node-1",
+        "status": "Running",
+        "ip": "10.244.0.2",
+        "start_time": "2023-10-01T12:00:00Z",
+        "labels": "app=web",
+        "annotations": "author=dev-team"
+      },
+      "relationships": [
+        {
+          "target": "object_container_1",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "object_node_1",
+          "label": "runs_on",
+          "attributes": {}
+        },
+        {
+          "target": "object_service_1",
+          "label": "exposed_by",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_container_1",
+      "type": "container",
+      "name": "web-container",
+      "attributes": {
+        "name": "web-container",
+        "image": "nginx:latest",
+        "ports": "80",
+        "env": "ENV=production",
+        "resources": "cpu=500m,memory=512Mi"
+      },
+      "relationships": [
+        {
+          "target": "object_pod_1",
+          "label": "part_of",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_node_1",
+      "type": "node",
+      "name": "node-1",
+      "attributes": {
+        "name": "node-1",
+        "status": "Ready",
+        "ip": "192.168.1.10",
+        "capacity": "cpu=4,memory=16Gi",
+        "allocatable": "cpu=3.8,memory=15.5Gi",
+        "labels": "env=prod"
+      },
+      "relationships": [
+        {
+          "target": "object_pod_1",
+          "label": "runs",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_namespace_1",
+      "type": "namespace",
+      "name": "default",
+      "attributes": {
+        "name": "default",
+        "status": "Active",
+        "labels": "env=prod",
+        "annotations": "owner=admin"
+      },
+      "relationships": [
+        {
+          "target": "object_pod_1",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "object_service_1",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "object_deployment_1",
+          "label": "contains",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_service_1",
+      "type": "service",
+      "name": "web-service",
+      "attributes": {
+        "name": "web-service",
+        "namespace": "default",
+        "type": "ClusterIP",
+        "cluster_ip": "10.96.0.1",
+        "ports": "80:80",
+        "selector": "app=web"
+      },
+      "relationships": [
+        {
+          "target": "object_pod_1",
+          "label": "exposes",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_deployment_1",
+      "type": "deployment",
+      "name": "web-deployment",
+      "attributes": {
+        "name": "web-deployment",
+        "namespace": "default",
+        "replicas": "3",
+        "strategy": "RollingUpdate",
+        "labels": "app=web",
+        "annotations": "author=dev-team"
+      },
+      "relationships": [
+        {
+          "target": "object_pod_1",
+          "label": "manages",
+          "attributes": {}
+        },
+        {
+          "target": "object_replicaset_1",
+          "label": "creates",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_replicaset_1",
+      "type": "replicaset",
+      "name": "web-replicaset",
+      "attributes": {
+        "name": "web-replicaset",
+        "namespace": "default",
+        "replicas": "3",
+        "selector": "app=web",
+        "labels": "app=web"
+      },
+      "relationships": [
+        {
+          "target": "object_pod_1",
+          "label": "manages",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_configmap_1",
+      "type": "configmap",
+      "name": "web-config",
+      "attributes": {
+        "name": "web-config",
+        "namespace": "default",
+        "data": "{\"key\": \"value\"}"
+      },
+      "relationships": [
+        {
+          "target": "object_pod_1",
+          "label": "used_by",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_secret_1",
+      "type": "secret",
+      "name": "db-secret",
+      "attributes": {
+        "name": "db-secret",
+        "namespace": "default",
+        "type": "Opaque",
+        "data": "encrypted_data_here"
+      },
+      "relationships": [
+        {
+          "target": "object_pod_1",
+          "label": "used_by",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_persistentvolume_1",
+      "type": "persistentvolume",
+      "name": "pv-1",
+      "attributes": {
+        "name": "pv-1",
+        "capacity": "10Gi",
+        "access_modes": "ReadWriteOnce",
+        "storage_class": "standard",
+        "status": "Bound"
+      },
+      "relationships": [
+        {
+          "target": "object_persistentvolumeclaim_1",
+          "label": "claimed_by",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_persistentvolumeclaim_1",
+      "type": "persistentvolumeclaim",
+      "name": "pvc-1",
+      "attributes": {
+        "name": "pvc-1",
+        "namespace": "default",
+        "storage_class": "standard",
+        "access_modes": "ReadWriteOnce",
+        "status": "Bound"
+      },
+      "relationships": [
+        {
+          "target": "object_persistentvolume_1",
+          "label": "claims",
+          "attributes": {}
+        },
+        {
+          "target": "object_pod_1",
+          "label": "used_by",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_ingress_1",
+      "type": "ingress",
+      "name": "web-ingress",
+      "attributes": {
+        "name": "web-ingress",
+        "namespace": "default",
+        "host": "example.com",
+        "paths": "/",
+        "tls": "true"
+      },
+      "relationships": [
+        {
+          "target": "object_service_1",
+          "label": "routes_to",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_serviceaccount_1",
+      "type": "serviceaccount",
+      "name": "web-sa",
+      "attributes": {
+        "name": "web-sa",
+        "namespace": "default",
+        "secrets": "web-sa-token"
+      },
+      "relationships": [
+        {
+          "target": "object_pod_1",
+          "label": "used_by",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_role_1",
+      "type": "role",
+      "name": "web-role",
+      "attributes": {
+        "name": "web-role",
+        "namespace": "default",
+        "rules": "{\"verbs\": [\"get\", \"list\"]}"
+      },
+      "relationships": [
+        {
+          "target": "object_serviceaccount_1",
+          "label": "assigned_to",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_clusterrole_1",
+      "type": "clusterrole",
+      "name": "admin-role",
+      "attributes": {
+        "name": "admin-role",
+        "rules": "{\"verbs\": [\"*\"], \"resources\": [\"*\"]}"
+      },
+      "relationships": [
+        {
+          "target": "object_serviceaccount_1",
+          "label": "assigned_to",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_rolebinding_1",
+      "type": "rolebinding",
+      "name": "web-rolebinding",
+      "attributes": {
+        "name": "web-rolebinding",
+        "namespace": "default",
+        "role_ref": "web-role",
+        "subjects": "web-sa"
+      },
+      "relationships": [
+        {
+          "target": "object_role_1",
+          "label": "binds",
+          "attributes": {}
+        },
+        {
+          "target": "object_serviceaccount_1",
+          "label": "binds_to",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_clusterrolebinding_1",
+      "type": "clusterrolebinding",
+      "name": "admin-rolebinding",
+      "attributes": {
+        "name": "admin-rolebinding",
+        "role_ref": "admin-role",
+        "subjects": "web-sa"
+      },
+      "relationships": [
+        {
+          "target": "object_clusterrole_1",
+          "label": "binds",
+          "attributes": {}
+        },
+        {
+          "target": "object_serviceaccount_1",
+          "label": "binds_to",
+          "attributes": {}
+        }
+      ]
+    }
+  ]
+}

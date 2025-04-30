@@ -1,0 +1,408 @@
+{
+  "types": [
+    {
+      "name": "System",
+      "attributes": {
+        "id": "",
+        "name": "",
+        "status": "",
+        "power_state": "",
+        "manufacturer": "",
+        "model": "",
+        "serial_number": "",
+        "boot_order": "",
+        "describe": "Представляет компьютерную систему, такую как сервер, в Redfish API."
+      },
+      "relationships": [
+        {
+          "target": "Chassis",
+          "label": "contained_in",
+          "attributes": {}
+        },
+        {
+          "target": "Manager",
+          "label": "managed_by",
+          "attributes": {}
+        },
+        {
+          "target": "Processor",
+          "label": "has_processor",
+          "attributes": {}
+        },
+        {
+          "target": "Memory",
+          "label": "has_memory",
+          "attributes": {}
+        },
+        {
+          "target": "NetworkInterface",
+          "label": "has_network",
+          "attributes": {}
+        },
+        {
+          "target": "Storage",
+          "label": "has_storage",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_system_1a2b3c4d-5e6f-4g78-9h0i-1j2k3l4m5n6o"
+      ]
+    },
+    {
+      "name": "Chassis",
+      "attributes": {
+        "id": "",
+        "name": "",
+        "type": "Rack/Blade/Enclosure",
+        "location": "",
+        "power_watts": "",
+        "thermal_status": "",
+        "describe": "Физический контейнер для одной или нескольких систем."
+      },
+      "relationships": [
+        {
+          "target": "System",
+          "label": "contains",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_chassis_7p8q9r0s-1t2u-4v56-w7x8-9y0z1a2b3c4d"
+      ]
+    },
+    {
+      "name": "Manager",
+      "attributes": {
+        "id": "",
+        "name": "",
+        "firmware_version": "",
+        "ip_address": "",
+        "network_protocol": "HTTP/HTTPS",
+        "describe": "Контроллер управления, например BMC, управляющий системой."
+      },
+      "relationships": [
+        {
+          "target": "System",
+          "label": "manages",
+          "attributes": {}
+        },
+        {
+          "target": "EventService",
+          "label": "provides_events",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_manager_5e6f7g8h-9i0j-4k12-l3m4-5n6o7p8q9r0s"
+      ]
+    },
+    {
+      "name": "Processor",
+      "attributes": {
+        "id": "",
+        "name": "",
+        "model": "",
+        "manufacturer": "",
+        "socket": "",
+        "total_cores": "",
+        "total_threads": "",
+        "frequency_mhz": "",
+        "describe": "Процессор внутри компьютерной системы."
+      },
+      "relationships": [
+        {
+          "target": "System",
+          "label": "part_of",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_processor_1t2u3v4w-5x6y-4z78-a9b0-1c2d3e4f5g6h"
+      ]
+    },
+    {
+      "name": "Memory",
+      "attributes": {
+        "id": "",
+        "name": "",
+        "capacity_mb": "",
+        "type": "DDR4/DDR5",
+        "manufacturer": "",
+        "speed_mhz": "",
+        "describe": "Модуль памяти внутри компьютерной системы."
+      },
+      "relationships": [
+        {
+          "target": "System",
+          "label": "part_of",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_memory_9i0j1k2l-3m4n-4o56-p7q8-9r0s1t2u3v4w"
+      ]
+    },
+    {
+      "name": "NetworkInterface",
+      "attributes": {
+        "id": "",
+        "name": "",
+        "mac_address": "",
+        "speed_mbps": "",
+        "status": "",
+        "describe": "Сетевой интерфейс системы, обеспечивающий подключение."
+      },
+      "relationships": [
+        {
+          "target": "System",
+          "label": "part_of",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_network_5x6y7z8a-9b0c-4d12-e3f4-5g6h7i8j9k0l"
+      ]
+    },
+    {
+      "name": "Storage",
+      "attributes": {
+        "id": "",
+        "name": "",
+        "capacity_bytes": "",
+        "type": "HDD/SSD/NVMe",
+        "status": "",
+        "describe": "Устройство хранения данных, подключенное к системе."
+      },
+      "relationships": [
+        {
+          "target": "System",
+          "label": "part_of",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_storage_3m4n5o6p-7q8r-4s90-t1u2-3v4w5x6y7z8a"
+      ]
+    },
+    {
+      "name": "EventService",
+      "attributes": {
+        "id": "",
+        "name": "",
+        "delivery_enabled": "",
+        "subscription_count": "",
+        "describe": "Сервис событий Redfish для отправки уведомлений о состоянии."
+      },
+      "relationships": [
+        {
+          "target": "Manager",
+          "label": "managed_by",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_events_9b0c1d2e-3f4g-4h56-i7j8-9k0l1m2n3o4p"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "object_system_1a2b3c4d-5e6f-4g78-9h0i-1j2k3l4m5n6o",
+      "type": "System",
+      "name": "srv01",
+      "attributes": {
+        "id": "System-01",
+        "name": "srv01",
+        "status": "Enabled",
+        "power_state": "On",
+        "manufacturer": "Dell",
+        "model": "PowerEdge R740",
+        "serial_number": "DL123456789",
+        "boot_order": "HDD, Network",
+        "describe": "Представляет компьютерную систему, такую как сервер, в Redfish API."
+      },
+      "relationships": [
+        {
+          "target": "object_chassis_7p8q9r0s-1t2u-4v56-w7x8-9y0z1a2b3c4d",
+          "label": "contained_in",
+          "attributes": {}
+        },
+        {
+          "target": "object_manager_5e6f7g8h-9i0j-4k12-l3m4-5n6o7p8q9r0s",
+          "label": "managed_by",
+          "attributes": {}
+        },
+        {
+          "target": "object_processor_1t2u3v4w-5x6y-4z78-a9b0-1c2d3e4f5g6h",
+          "label": "has_processor",
+          "attributes": {}
+        },
+        {
+          "target": "object_memory_9i0j1k2l-3m4n-4o56-p7q8-9r0s1t2u3v4w",
+          "label": "has_memory",
+          "attributes": {}
+        },
+        {
+          "target": "object_network_5x6y7z8a-9b0c-4d12-e3f4-5g6h7i8j9k0l",
+          "label": "has_network",
+          "attributes": {}
+        },
+        {
+          "target": "object_storage_3m4n5o6p-7q8r-4s90-t1u2-3v4w5x6y7z8a",
+          "label": "has_storage",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_chassis_7p8q9r0s-1t2u-4v56-w7x8-9y0z1a2b3c4d",
+      "type": "Chassis",
+      "name": "rack01",
+      "attributes": {
+        "id": "Chassis-01",
+        "name": "rack01",
+        "type": "Rack",
+        "location": "DataCenter1, Rack 5",
+        "power_watts": "1200",
+        "thermal_status": "Normal",
+        "describe": "Физический контейнер для одной или нескольких систем."
+      },
+      "relationships": [
+        {
+          "target": "object_system_1a2b3c4d-5e6f-4g78-9h0i-1j2k3l4m5n6o",
+          "label": "contains",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_manager_5e6f7g8h-9i0j-4k12-l3m4-5n6o7p8q9r0s",
+      "type": "Manager",
+      "name": "idrac01",
+      "attributes": {
+        "id": "Manager-01",
+        "name": "idrac01",
+        "firmware_version": "2.75.75.75",
+        "ip_address": "192.168.1.10",
+        "network_protocol": "HTTPS",
+        "describe": "Контроллер управления, например BMC, управляющий системой."
+      },
+      "relationships": [
+        {
+          "target": "object_system_1a2b3c4d-5e6f-4g78-9h0i-1j2k3l4m5n6o",
+          "label": "manages",
+          "attributes": {}
+        },
+        {
+          "target": "object_events_9b0c1d2e-3f4g-4h56-i7j8-9k0l1m2n3o4p",
+          "label": "provides_events",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_processor_1t2u3v4w-5x6y-4z78-a9b0-1c2d3e4f5g6h",
+      "type": "Processor",
+      "name": "cpu01",
+      "attributes": {
+        "id": "Processor-01",
+        "name": "cpu01",
+        "model": "Intel Xeon Gold 6248",
+        "manufacturer": "Intel",
+        "socket": "Socket 1",
+        "total_cores": "20",
+        "total_threads": "40",
+        "frequency_mhz": "2500",
+        "describe": "Процессор внутри компьютерной системы."
+      },
+      "relationships": [
+        {
+          "target": "object_system_1a2b3c4d-5e6f-4g78-9h0i-1j2k3l4m5n6o",
+          "label": "part_of",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_memory_9i0j1k2l-3m4n-4o56-p7q8-9r0s1t2u3v4w",
+      "type": "Memory",
+      "name": "dimm01",
+      "attributes": {
+        "id": "Memory-01",
+        "name": "dimm01",
+        "capacity_mb": "32768",
+        "type": "DDR4",
+        "manufacturer": "Samsung",
+        "speed_mhz": "3200",
+        "describe": "Модуль памяти внутри компьютерной системы."
+      },
+      "relationships": [
+        {
+          "target": "object_system_1a2b3c4d-5e6f-4g78-9h0i-1j2k3l4m5n6o",
+          "label": "part_of",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_network_5x6y7z8a-9b0c-4d12-e3f4-5g6h7i8j9k0l",
+      "type": "NetworkInterface",
+      "name": "eth0",
+      "attributes": {
+        "id": "Network-01",
+        "name": "eth0",
+        "mac_address": "00:25:96:12:34:56",
+        "speed_mbps": "10000",
+        "status": "Up",
+        "describe": "Сетевой интерфейс системы, обеспечивающий подключение."
+      },
+      "relationships": [
+        {
+          "target": "object_system_1a2b3c4d-5e6f-4g78-9h0i-1j2k3l4m5n6o",
+          "label": "part_of",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_storage_3m4n5o6p-7q8r-4s90-t1u2-3v4w5x6y7z8a",
+      "type": "Storage",
+      "name": "nvme0",
+      "attributes": {
+        "id": "Storage-01",
+        "name": "nvme0",
+        "capacity_bytes": "1024000000000",
+        "type": "NVMe",
+        "status": "Healthy",
+        "describe": "Устройство хранения данных, подключенное к системе."
+      },
+      "relationships": [
+        {
+          "target": "object_system_1a2b3c4d-5e6f-4g78-9h0i-1j2k3l4m5n6o",
+          "label": "part_of",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_events_9b0c1d2e-3f4g-4h56-i7j8-9k0l1m2n3o4p",
+      "type": "EventService",
+      "name": "event_service",
+      "attributes": {
+        "id": "EventService-01",
+        "name": "event_service",
+        "delivery_enabled": "true",
+        "subscription_count": "3",
+        "describe": "Сервис событий Redfish для отправки уведомлений о состоянии."
+      },
+      "relationships": [
+        {
+          "target": "object_manager_5e6f7g8h-9i0j-4k12-l3m4-5n6o7p8q9r0s",
+          "label": "managed_by",
+          "attributes": {}
+        }
+      ]
+    }
+  ]
+}

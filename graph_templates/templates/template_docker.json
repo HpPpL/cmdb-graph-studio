@@ -1,0 +1,370 @@
+{
+  "types": [
+    {
+      "name": "container",
+      "attributes": {
+        "id": "",
+        "image": "",
+        "status": "",
+        "ports": "",
+        "env_variables": "",
+        "created": "",
+        "command": "",
+        "restart_policy": "",
+        "network_mode": ""
+      },
+      "relationships": [
+        {
+          "target": "volume",
+          "label": "mounted",
+          "attributes": {
+            "mount_path": "",
+            "access_mode": ""
+          }
+        },
+        {
+          "target": "network",
+          "label": "connected_to",
+          "attributes": {
+            "network_name": ""
+          }
+        },
+        {
+          "target": "image",
+          "label": "built_from",
+          "attributes": {
+            "dockerfile_path": ""
+          }
+        },
+        {
+          "target": "docker_host",
+          "label": "runs_on",
+          "attributes": {}
+        },
+        {
+          "target": "container",
+          "label": "linked_to",
+          "attributes": {
+            "alias": ""
+          }
+        }
+      ],
+      "instances": [
+        "object_container_1",
+        "object_container_2"
+      ]
+    },
+    {
+      "name": "image",
+      "attributes": {
+        "id": "",
+        "tag": "",
+        "created": "",
+        "size": "",
+        "parent_image": "",
+        "dockerfile": "",
+        "repository": ""
+      },
+      "relationships": [
+        {
+          "target": "repository",
+          "label": "stored_in",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_image_1"
+      ]
+    },
+    {
+      "name": "volume",
+      "attributes": {
+        "id": "",
+        "size": "",
+        "driver": "",
+        "mount_point": "",
+        "labels": "",
+        "encrypted": ""
+      },
+      "relationships": [
+        {
+          "target": "container",
+          "label": "mounted_in",
+          "attributes": {
+            "mount_path": "",
+            "access_mode": ""
+          }
+        }
+      ],
+      "instances": [
+        "object_volume_1"
+      ]
+    },
+    {
+      "name": "network",
+      "attributes": {
+        "id": "",
+        "name": "",
+        "driver": "",
+        "scope": "",
+        "ip_range": "",
+        "gateway": ""
+      },
+      "relationships": [
+        {
+          "target": "container",
+          "label": "connected_to",
+          "attributes": {
+            "network_name": ""
+          }
+        }
+      ],
+      "instances": [
+        "object_network_1"
+      ]
+    },
+    {
+      "name": "docker_host",
+      "attributes": {
+        "id": "",
+        "hostname": "",
+        "cpu": "",
+        "memory": "",
+        "os": "",
+        "docker_version": "",
+        "uptime": ""
+      },
+      "relationships": [
+        {
+          "target": "container",
+          "label": "hosts",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_docker_host_1"
+      ]
+    },
+    {
+      "name": "repository",
+      "attributes": {
+        "id": "",
+        "name": "",
+        "url": "",
+        "private": "",
+        "visibility": ""
+      },
+      "relationships": [
+        {
+          "target": "image",
+          "label": "contains",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_repository_1"
+      ]
+    },
+    {
+      "name": "docker_compose",
+      "attributes": {
+        "id": "",
+        "version": "",
+        "services": "",
+        "volumes": "",
+        "networks": "",
+        "environment": ""
+      },
+      "relationships": [
+        {
+          "target": "container",
+          "label": "deploys",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_docker_compose_1"
+      ]
+    },
+    {
+      "name": "volume_driver",
+      "attributes": {
+        "id": "",
+        "name": "",
+        "options": "",
+        "description": ""
+      },
+      "relationships": [],
+      "instances": [
+        "object_volume_driver_1"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "object_container_1",
+      "type": "container",
+      "name": "container_1",
+      "attributes": {
+        "id": "container_1",
+        "image": "nginx:latest",
+        "status": "running",
+        "ports": "80, 443",
+        "env_variables": "ENV=production",
+        "created": "2025-02-21T08:00:00Z",
+        "command": "nginx",
+        "restart_policy": "always",
+        "network_mode": "bridge"
+      },
+      "relationships": [
+        {
+          "target": "object_volume_1",
+          "label": "mounted",
+          "attributes": {
+            "mount_path": "/data",
+            "access_mode": "rw"
+          }
+        },
+        {
+          "target": "object_network_1",
+          "label": "connected_to",
+          "attributes": {
+            "network_name": "bridge"
+          }
+        },
+        {
+          "target": "object_image_1",
+          "label": "built_from",
+          "attributes": {
+            "dockerfile_path": "/Dockerfile"
+          }
+        },
+        {
+          "target": "object_docker_host_1",
+          "label": "runs_on",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_image_1",
+      "type": "image",
+      "name": "nginx_image",
+      "attributes": {
+        "id": "nginx:latest",
+        "tag": "latest",
+        "created": "2025-02-20",
+        "size": "150MB",
+        "parent_image": "alpine",
+        "dockerfile": "/Dockerfile",
+        "repository": "docker.io"
+      },
+      "relationships": [
+        {
+          "target": "object_repository_1",
+          "label": "stored_in",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_volume_1",
+      "type": "volume",
+      "name": "volume_1",
+      "attributes": {
+        "id": "volume_1",
+        "size": "10GB",
+        "driver": "local",
+        "mount_point": "/mnt/data",
+        "labels": "env=production",
+        "encrypted": "false"
+      },
+      "relationships": [
+        {
+          "target": "object_container_1",
+          "label": "mounted_in",
+          "attributes": {
+            "mount_path": "/data",
+            "access_mode": "rw"
+          }
+        }
+      ]
+    },
+    {
+      "id": "object_network_1",
+      "type": "network",
+      "name": "bridge",
+      "attributes": {
+        "id": "bridge",
+        "name": "bridge",
+        "driver": "bridge",
+        "scope": "local",
+        "ip_range": "192.168.1.0/24",
+        "gateway": "192.168.1.1"
+      },
+      "relationships": [
+        {
+          "target": "object_container_1",
+          "label": "connected_to",
+          "attributes": {
+            "network_name": "bridge"
+          }
+        }
+      ]
+    },
+    {
+      "id": "object_docker_host_1",
+      "type": "docker_host",
+      "name": "docker_host_1",
+      "attributes": {
+        "id": "host_1",
+        "hostname": "dockerhost1",
+        "cpu": "4 cores",
+        "memory": "16GB",
+        "os": "Linux",
+        "docker_version": "20.10",
+        "uptime": "48h"
+      },
+      "relationships": [
+        {
+          "target": "object_container_1",
+          "label": "hosts",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_repository_1",
+      "type": "repository",
+      "name": "docker_repo",
+      "attributes": {
+        "id": "docker_repo",
+        "name": "nginx_repo",
+        "url": "https://hub.docker.com/r/nginx",
+        "private": "false",
+        "visibility": "public"
+      },
+      "relationships": []
+    },
+    {
+      "id": "object_docker_compose_1",
+      "type": "docker_compose",
+      "name": "compose_1",
+      "attributes": {
+        "id": "compose_1",
+        "version": "3.8",
+        "services": "nginx, redis",
+        "volumes": "data, logs",
+        "networks": "default",
+        "environment": "prod"
+      },
+      "relationships": [
+        {
+          "target": "object_container_1",
+          "label": "deploys",
+          "attributes": {}
+        }
+      ]
+    }
+  ]
+}

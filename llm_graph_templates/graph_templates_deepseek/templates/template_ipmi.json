@@ -1,0 +1,324 @@
+{
+  "types": [
+    {
+      "name": "system",
+      "describe": "Система — это сервер или устройство, которое управляется через IPMI.",
+      "attributes": {
+        "id": "",
+        "name": "",
+        "manufacturer": "",
+        "model": "",
+        "serial_number": "",
+        "ipmi_version": "",
+        "status": ""
+      },
+      "relationships": [
+        {
+          "target": "sensor",
+          "label": "has_sensor",
+          "attributes": {}
+        },
+        {
+          "target": "user",
+          "label": "has_user",
+          "attributes": {}
+        },
+        {
+          "target": "session",
+          "label": "has_session",
+          "attributes": {}
+        },
+        {
+          "target": "log_entry",
+          "label": "has_log",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_system_1"
+      ]
+    },
+    {
+      "name": "sensor",
+      "describe": "Датчик — это компонент, который измеряет определённый параметр системы (например, температуру, напряжение, скорость вентилятора).",
+      "attributes": {
+        "id": "",
+        "name": "",
+        "type": "",
+        "value": "",
+        "units": "",
+        "status": ""
+      },
+      "relationships": [
+        {
+          "target": "system",
+          "label": "part_of",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_sensor_1"
+      ]
+    },
+    {
+      "name": "user",
+      "describe": "Пользователь — это учётная запись, которая имеет доступ к управлению системой через IPMI.",
+      "attributes": {
+        "id": "",
+        "name": "",
+        "role": "",
+        "enabled": ""
+      },
+      "relationships": [
+        {
+          "target": "system",
+          "label": "belongs_to",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_user_1"
+      ]
+    },
+    {
+      "name": "session",
+      "describe": "Сессия — это активное подключение пользователя к системе через IPMI.",
+      "attributes": {
+        "id": "",
+        "user": "",
+        "start_time": "",
+        "end_time": "",
+        "ip_address": ""
+      },
+      "relationships": [
+        {
+          "target": "system",
+          "label": "belongs_to",
+          "attributes": {}
+        },
+        {
+          "target": "user",
+          "label": "created_by",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_session_1"
+      ]
+    },
+    {
+      "name": "log_entry",
+      "describe": "Запись в журнале событий — это информация о событиях, которые произошли в системе (например, ошибки, предупреждения).",
+      "attributes": {
+        "id": "",
+        "timestamp": "",
+        "severity": "",
+        "message": ""
+      },
+      "relationships": [
+        {
+          "target": "system",
+          "label": "belongs_to",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_log_entry_1"
+      ]
+    },
+    {
+      "name": "power_control",
+      "describe": "Управление питанием — это возможность включать, выключать или перезагружать систему через IPMI.",
+      "attributes": {
+        "id": "",
+        "status": "",
+        "last_action": "",
+        "last_action_time": ""
+      },
+      "relationships": [
+        {
+          "target": "system",
+          "label": "controls",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_power_control_1"
+      ]
+    },
+    {
+      "name": "firmware",
+      "describe": "Прошивка — это программное обеспечение, которое управляет IPMI и базовыми функциями системы.",
+      "attributes": {
+        "id": "",
+        "version": "",
+        "release_date": "",
+        "status": ""
+      },
+      "relationships": [
+        {
+          "target": "system",
+          "label": "part_of",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_firmware_1"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "object_system_1",
+      "type": "system",
+      "name": "server1",
+      "attributes": {
+        "id": "system1",
+        "name": "server1",
+        "manufacturer": "Dell",
+        "model": "PowerEdge R740",
+        "serial_number": "ABC123",
+        "ipmi_version": "2.0",
+        "status": "active"
+      },
+      "relationships": [
+        {
+          "target": "object_sensor_1",
+          "label": "has_sensor",
+          "attributes": {}
+        },
+        {
+          "target": "object_user_1",
+          "label": "has_user",
+          "attributes": {}
+        },
+        {
+          "target": "object_session_1",
+          "label": "has_session",
+          "attributes": {}
+        },
+        {
+          "target": "object_log_entry_1",
+          "label": "has_log",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_sensor_1",
+      "type": "sensor",
+      "name": "cpu_temp",
+      "attributes": {
+        "id": "sensor1",
+        "name": "CPU Temperature",
+        "type": "temperature",
+        "value": "45",
+        "units": "Celsius",
+        "status": "ok"
+      },
+      "relationships": [
+        {
+          "target": "object_system_1",
+          "label": "part_of",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_user_1",
+      "type": "user",
+      "name": "admin",
+      "attributes": {
+        "id": "user1",
+        "name": "admin",
+        "role": "Administrator",
+        "enabled": "true"
+      },
+      "relationships": [
+        {
+          "target": "object_system_1",
+          "label": "belongs_to",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_session_1",
+      "type": "session",
+      "name": "session1",
+      "attributes": {
+        "id": "session1",
+        "user": "admin",
+        "start_time": "2023-10-01T12:00:00Z",
+        "end_time": "2023-10-01T13:00:00Z",
+        "ip_address": "192.168.1.100"
+      },
+      "relationships": [
+        {
+          "target": "object_system_1",
+          "label": "belongs_to",
+          "attributes": {}
+        },
+        {
+          "target": "object_user_1",
+          "label": "created_by",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_log_entry_1",
+      "type": "log_entry",
+      "name": "log1",
+      "attributes": {
+        "id": "log1",
+        "timestamp": "2023-10-01T12:30:00Z",
+        "severity": "Warning",
+        "message": "High CPU temperature detected"
+      },
+      "relationships": [
+        {
+          "target": "object_system_1",
+          "label": "belongs_to",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_power_control_1",
+      "type": "power_control",
+      "name": "power1",
+      "attributes": {
+        "id": "power1",
+        "status": "on",
+        "last_action": "power_on",
+        "last_action_time": "2023-10-01T12:00:00Z"
+      },
+      "relationships": [
+        {
+          "target": "object_system_1",
+          "label": "controls",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_firmware_1",
+      "type": "firmware",
+      "name": "firmware1",
+      "attributes": {
+        "id": "firmware1",
+        "version": "1.2.3",
+        "release_date": "2023-09-01",
+        "status": "up-to-date"
+      },
+      "relationships": [
+        {
+          "target": "object_system_1",
+          "label": "part_of",
+          "attributes": {}
+        }
+      ]
+    }
+  ]
+}

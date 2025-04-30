@@ -1,0 +1,451 @@
+{
+  "types": [
+    {
+      "name": "Container",
+      "attributes": {
+        "container_id": "",
+        "name": "",
+        "status": "",
+        "port": "",
+        "dockerfile_path": "",
+        "created_at": "",
+        "describe": "Запущенный экземпляр на основе образа, содержащий приложение и его зависимости."
+      },
+      "relationships": [
+        {
+          "target": "Image",
+          "label": "based_on",
+          "attributes": {
+            "tag": ""
+          }
+        },
+        {
+          "target": "Volume",
+          "label": "mounts",
+          "attributes": {
+            "mount_path": ""
+          }
+        },
+        {
+          "target": "Network",
+          "label": "connected_to",
+          "attributes": {
+            "ip_address": ""
+          }
+        },
+        {
+          "target": "Service",
+          "label": "part_of",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_c1a2b3c4-d5e6-4f78-9a0b-1c2d3e4f5a6b"
+      ]
+    },
+    {
+      "name": "Image",
+      "attributes": {
+        "image_id": "",
+        "name": "",
+        "tag": "",
+        "size": "",
+        "created_at": "",
+        "describe": "Шаблон для создания контейнеров, включающий приложение, библиотеки и конфигурацию."
+      },
+      "relationships": [
+        {
+          "target": "Registry",
+          "label": "stored_in",
+          "attributes": {
+            "repository": ""
+          }
+        }
+      ],
+      "instances": [
+        "object_i5j6k7l8-m9n0-4p12-q3r4-5s6t7u8v9w0x"
+      ]
+    },
+    {
+      "name": "Volume",
+      "attributes": {
+        "volume_id": "",
+        "name": "",
+        "driver": "",
+        "mount_point": "",
+        "describe": "Механизм хранения данных, используемых контейнерами, независимо от их жизненного цикла."
+      },
+      "relationships": [],
+      "instances": [
+        "object_v1w2x3y4-z5a6-4b78-c9d0-1e2f3g4h5i6j"
+      ]
+    },
+    {
+      "name": "Network",
+      "attributes": {
+        "network_id": "",
+        "name": "",
+        "driver": "",
+        "subnet": "",
+        "gateway": "",
+        "describe": "Средство для связи между контейнерами или с внешним миром, поддерживает разные драйверы."
+      },
+      "relationships": [],
+      "instances": [
+        "object_n7o8p9q0-r1s2-4t56-u7v8-9w0x1y2z3a4b"
+      ]
+    },
+    {
+      "name": "Service",
+      "attributes": {
+        "service_id": "",
+        "name": "",
+        "replicas": "",
+        "mode": "",
+        "describe": "Абстракция в Docker Swarm для масштабирования и управления набором контейнеров."
+      },
+      "relationships": [
+        {
+          "target": "Node",
+          "label": "runs_on",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_s9t0u1v2-w3x4-4y56-z7a8-9b0c1d2e3f4g"
+      ]
+    },
+    {
+      "name": "Node",
+      "attributes": {
+        "node_id": "",
+        "hostname": "",
+        "role": "",
+        "status": "",
+        "describe": "Физический или виртуальный хост в кластере Docker Swarm (менеджер или рабочий узел)."
+      },
+      "relationships": [],
+      "instances": [
+        "object_n3o4p5q6-r7s8-4t90-u1v2-3w4x5y6z7a8b"
+      ]
+    },
+    {
+      "name": "Task",
+      "attributes": {
+        "task_id": "",
+        "status": "",
+        "container_id": "",
+        "describe": "Единица работы в Docker Swarm, представляющая один запущенный контейнер."
+      },
+      "relationships": [
+        {
+          "target": "Service",
+          "label": "belongs_to",
+          "attributes": {}
+        },
+        {
+          "target": "Node",
+          "label": "executed_on",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_t1u2v3w4-x5y6-4z78-a9b0-1c2d3e4f5g6h"
+      ]
+    },
+    {
+      "name": "Registry",
+      "attributes": {
+        "url": "",
+        "name": "",
+        "authentication": "",
+        "describe": "Хранилище образов, откуда загружаются или куда публикуются образы."
+      },
+      "relationships": [],
+      "instances": [
+        "object_r7s8t9u0-v1w2-4x56-y7z8-9a0b1c2d3e4f"
+      ]
+    },
+    {
+      "name": "Compose",
+      "attributes": {
+        "file_path": "",
+        "project_name": "",
+        "services_count": "",
+        "describe": "Определение многоконтейнерного приложения через файл docker-compose.yml."
+      },
+      "relationships": [
+        {
+          "target": "Container",
+          "label": "defines",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_c9d0e1f2-g3h4-4i56-j7k8-9l0m1n2o3p4q"
+      ]
+    },
+    {
+      "name": "Secret",
+      "attributes": {
+        "secret_id": "",
+        "name": "",
+        "created_at": "",
+        "describe": "Защищенные данные (пароли, ключи) для передачи в контейнеры без явного указания."
+      },
+      "relationships": [
+        {
+          "target": "Container",
+          "label": "used_by",
+          "attributes": {
+            "mount_path": ""
+          }
+        }
+      ],
+      "instances": [
+        "object_s1t2u3v4-w5x6-4y78-z9a0-1b2c3d4e5f6g"
+      ]
+    },
+    {
+      "name": "Config",
+      "attributes": {
+        "config_id": "",
+        "name": "",
+        "file_path": "",
+        "created_at": "",
+        "describe": "Файлы конфигурации для монтирования в контейнеры в Docker Swarm."
+      },
+      "relationships": [
+        {
+          "target": "Container",
+          "label": "used_by",
+          "attributes": {
+            "mount_path": ""
+          }
+        }
+      ],
+      "instances": [
+        "object_c7d8e9f0-g1h2-4i56-j7k8-9l0m1n2o3p4q"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "object_c1a2b3c4-d5e6-4f78-9a0b-1c2d3e4f5a6b",
+      "type": "Container",
+      "name": "web_app",
+      "attributes": {
+        "container_id": "abc123xyz",
+        "name": "web_app",
+        "status": "running",
+        "port": "8080",
+        "dockerfile_path": "/app/Dockerfile",
+        "created_at": "2025-02-25T10:00:00Z",
+        "describe": "Запущенный экземпляр на основе образа, содержащий приложение и его зависимости."
+      },
+      "relationships": [
+        {
+          "target": "object_i5j6k7l8-m9n0-4p12-q3r4-5s6t7u8v9w0x",
+          "label": "based_on",
+          "attributes": {
+            "tag": "latest"
+          }
+        },
+        {
+          "target": "object_v1w2x3y4-z5a6-4b78-c9d0-1e2f3g4h5i6j",
+          "label": "mounts",
+          "attributes": {
+            "mount_path": "/data"
+          }
+        },
+        {
+          "target": "object_n7o8p9q0-r1s2-4t56-u7v8-9w0x1y2z3a4b",
+          "label": "connected_to",
+          "attributes": {
+            "ip_address": "172.17.0.2"
+          }
+        },
+        {
+          "target": "object_s9t0u1v2-w3x4-4y56-z7a8-9b0c1d2e3f4g",
+          "label": "part_of",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_i5j6k7l8-m9n0-4p12-q3r4-5s6t7u8v9w0x",
+      "type": "Image",
+      "name": "app_image",
+      "attributes": {
+        "image_id": "sha256:789abc",
+        "name": "app_image",
+        "tag": "latest",
+        "size": "250MB",
+        "created_at": "2025-02-24T15:00:00Z",
+        "describe": "Шаблон для создания контейнеров, включающий приложение, библиотеки и конфигурацию."
+      },
+      "relationships": [
+        {
+          "target": "object_r7s8t9u0-v1w2-4x56-y7z8-9a0b1c2d3e4f",
+          "label": "stored_in",
+          "attributes": {
+            "repository": "myrepo/app_image"
+          }
+        }
+      ]
+    },
+    {
+      "id": "object_v1w2x3y4-z5a6-4b78-c9d0-1e2f3g4h5i6j",
+      "type": "Volume",
+      "name": "data_volume",
+      "attributes": {
+        "volume_id": "vol123",
+        "name": "data_volume",
+        "driver": "local",
+        "mount_point": "/var/lib/docker/volumes/data_volume",
+        "describe": "Механизм хранения данных, используемых контейнерами, независимо от их жизненного цикла."
+      },
+      "relationships": []
+    },
+    {
+      "id": "object_n7o8p9q0-r1s2-4t56-u7v8-9w0x1y2z3a4b",
+      "type": "Network",
+      "name": "app_network",
+      "attributes": {
+        "network_id": "net456",
+        "name": "app_network",
+        "driver": "bridge",
+        "subnet": "172.17.0.0/16",
+        "gateway": "172.17.0.1",
+        "describe": "Средство для связи между контейнерами или с внешним миром, поддерживает разные драйверы."
+      },
+      "relationships": []
+    },
+    {
+      "id": "object_s9t0u1v2-w3x4-4y56-z7a8-9b0c1d2e3f4g",
+      "type": "Service",
+      "name": "web_service",
+      "attributes": {
+        "service_id": "svc789",
+        "name": "web_service",
+        "replicas": "3",
+        "mode": "replicated",
+        "describe": "Абстракция в Docker Swarm для масштабирования и управления набором контейнеров."
+      },
+      "relationships": [
+        {
+          "target": "object_n3o4p5q6-r7s8-4t90-u1v2-3w4x5y6z7a8b",
+          "label": "runs_on",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_n3o4p5q6-r7s8-4t90-u1v2-3w4x5y6z7a8b",
+      "type": "Node",
+      "name": "worker_node_1",
+      "attributes": {
+        "node_id": "node123",
+        "hostname": "worker1.local",
+        "role": "worker",
+        "status": "ready",
+        "describe": "Физический или виртуальный хост в кластере Docker Swarm (менеджер или рабочий узел)."
+      },
+      "relationships": []
+    },
+    {
+      "id": "object_t1u2v3w4-x5y6-4z78-a9b0-1c2d3e4f5g6h",
+      "type": "Task",
+      "name": "web_task_1",
+      "attributes": {
+        "task_id": "task456",
+        "status": "running",
+        "container_id": "abc123xyz",
+        "describe": "Единица работы в Docker Swarm, представляющая один запущенный контейнер."
+      },
+      "relationships": [
+        {
+          "target": "object_s9t0u1v2-w3x4-4y56-z7a8-9b0c1d2e3f4g",
+          "label": "belongs_to",
+          "attributes": {}
+        },
+        {
+          "target": "object_n3o4p5q6-r7s8-4t90-u1v2-3w4x5y6z7a8b",
+          "label": "executed_on",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_r7s8t9u0-v1w2-4x56-y7z8-9a0b1c2d3e4f",
+      "type": "Registry",
+      "name": "docker_hub",
+      "attributes": {
+        "url": "https://hub.docker.com",
+        "name": "docker_hub",
+        "authentication": "basic",
+        "describe": "Хранилище образов, откуда загружаются или куда публикуются образы."
+      },
+      "relationships": []
+    },
+    {
+      "id": "object_c9d0e1f2-g3h4-4i56-j7k8-9l0m1n2o3p4q",
+      "type": "Compose",
+      "name": "app_compose",
+      "attributes": {
+        "file_path": "/app/docker-compose.yml",
+        "project_name": "my_app",
+        "services_count": "2",
+        "describe": "Определение многоконтейнерного приложения через файл docker-compose.yml."
+      },
+      "relationships": [
+        {
+          "target": "object_c1a2b3c4-d5e6-4f78-9a0b-1c2d3e4f5a6b",
+          "label": "defines",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_s1t2u3v4-w5x6-4y78-z9a0-1b2c3d4e5f6g",
+      "type": "Secret",
+      "name": "db_password",
+      "attributes": {
+        "secret_id": "sec123",
+        "name": "db_password",
+        "created_at": "2025-02-25T09:00:00Z",
+        "describe": "Защищенные данные (пароли, ключи) для передачи в контейнеры без явного указания."
+      },
+      "relationships": [
+        {
+          "target": "object_c1a2b3c4-d5e6-4f78-9a0b-1c2d3e4f5a6b",
+          "label": "used_by",
+          "attributes": {
+            "mount_path": "/run/secrets/db_password"
+          }
+        }
+      ]
+    },
+    {
+      "id": "object_c7d8e9f0-g1h2-4i56-j7k8-9l0m1n2o3p4q",
+      "type": "Config",
+      "name": "app_config",
+      "attributes": {
+        "config_id": "cfg456",
+        "name": "app_config",
+        "file_path": "/configs/app.conf",
+        "created_at": "2025-02-25T09:00:00Z",
+        "describe": "Файлы конфигурации для монтирования в контейнеры в Docker Swarm."
+      },
+      "relationships": [
+        {
+          "target": "object_c1a2b3c4-d5e6-4f78-9a0b-1c2d3e4f5a6b",
+          "label": "used_by",
+          "attributes": {
+            "mount_path": "/etc/app.conf"
+          }
+        }
+      ]
+    }
+  ]
+}

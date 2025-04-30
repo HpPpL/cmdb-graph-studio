@@ -1,0 +1,540 @@
+{
+  "types": [
+    {
+      "name": "Instance",
+      "attributes": {
+        "name": "",
+        "host": "",
+        "port": "",
+        "version": "",
+        "data_directory": "",
+        "status": "",
+        "describe": "Экземпляр PostgreSQL, представляющий запущенную СУБД на сервере."
+      },
+      "relationships": [
+        {
+          "target": "Database",
+          "label": "hosts",
+          "attributes": {}
+        },
+        {
+          "target": "ConfigFile",
+          "label": "configured_by",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_inst_1a2b3c4d-5e6f-4g78-9h0i-1j2k3l4m5n6o"
+      ]
+    },
+    {
+      "name": "Database",
+      "attributes": {
+        "name": "",
+        "owner": "",
+        "encoding": "",
+        "collation": "",
+        "created_at": "",
+        "describe": "База данных в PostgreSQL, содержащая схемы, таблицы и другие объекты."
+      },
+      "relationships": [
+        {
+          "target": "Instance",
+          "label": "runs_on",
+          "attributes": {}
+        },
+        {
+          "target": "Schema",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "User",
+          "label": "owned_by",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_db_7p8q9r0s-1t2u-4v56-w7x8-9y0z1a2b3c4d"
+      ]
+    },
+    {
+      "name": "Schema",
+      "attributes": {
+        "name": "",
+        "owner": "",
+        "describe": "Схема в базе данных PostgreSQL, логически группирующая объекты, такие как таблицы и функции."
+      },
+      "relationships": [
+        {
+          "target": "Database",
+          "label": "contained_in",
+          "attributes": {}
+        },
+        {
+          "target": "Table",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "User",
+          "label": "owned_by",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_schema_5e6f7g8h-9i0j-4k12-l3m4-5n6o7p8q9r0s"
+      ]
+    },
+    {
+      "name": "Table",
+      "attributes": {
+        "name": "",
+        "columns": "",
+        "primary_key": "",
+        "row_count": "",
+        "describe": "Таблица в PostgreSQL, содержащая данные в виде строк и столбцов."
+      },
+      "relationships": [
+        {
+          "target": "Schema",
+          "label": "contained_in",
+          "attributes": {}
+        },
+        {
+          "target": "Index",
+          "label": "indexed_by",
+          "attributes": {}
+        },
+        {
+          "target": "ForeignKey",
+          "label": "references",
+          "attributes": {
+            "target_table": "",
+            "target_column": ""
+          }
+        },
+        {
+          "target": "Trigger",
+          "label": "triggered_by",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_table_1t2u3v4w-5x6y-4z78-a9b0-1c2d3e4f5g6h"
+      ]
+    },
+    {
+      "name": "Index",
+      "attributes": {
+        "name": "",
+        "type": "B-tree/GIN/GiST/BRIN",
+        "columns": "",
+        "unique": "",
+        "describe": "Индекс в PostgreSQL, ускоряющий поиск данных в таблице."
+      },
+      "relationships": [
+        {
+          "target": "Table",
+          "label": "indexes",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_idx_9i0j1k2l-3m4n-4o56-p7q8-9r0s1t2u3v4w"
+      ]
+    },
+    {
+      "name": "ForeignKey",
+      "attributes": {
+        "name": "",
+        "source_table": "",
+        "source_column": "",
+        "target_table": "",
+        "target_column": "",
+        "describe": "Внешний ключ, устанавливающий связь между таблицами в PostgreSQL."
+      },
+      "relationships": [
+        {
+          "target": "Table",
+          "label": "constrains",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_fk_5x6y7z8a-9b0c-4d12-e3f4-5g6h7i8j9k0l"
+      ]
+    },
+    {
+      "name": "Trigger",
+      "attributes": {
+        "name": "",
+        "event": "INSERT/UPDATE/DELETE",
+        "function": "",
+        "describe": "Триггер в PostgreSQL, выполняющий действия при определенных событиях на таблице."
+      },
+      "relationships": [
+        {
+          "target": "Table",
+          "label": "triggers",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_trig_3m4n5o6p-7q8r-4s90-t1u2-3v4w5x6y7z8a"
+      ]
+    },
+    {
+      "name": "User",
+      "attributes": {
+        "name": "",
+        "roles": "",
+        "login": "",
+        "encrypted_password": "",
+        "describe": "Пользователь в PostgreSQL, имеющий права доступа к базам данных и объектам."
+      },
+      "relationships": [
+        {
+          "target": "Database",
+          "label": "owns",
+          "attributes": {}
+        },
+        {
+          "target": "Schema",
+          "label": "owns",
+          "attributes": {}
+        },
+        {
+          "target": "Role",
+          "label": "member_of",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_user_9b0c1d2e-3f4g-4h56-i7j8-9k0l1m2n3o4p"
+      ]
+    },
+    {
+      "name": "Role",
+      "attributes": {
+        "name": "",
+        "privileges": "",
+        "describe": "Роль в PostgreSQL, определяющая набор прав доступа."
+      },
+      "relationships": [
+        {
+          "target": "User",
+          "label": "assigned_to",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_role_7q8r9s0t-1u2v-4w56-x7y8-9z0a1b2c3d4e"
+      ]
+    },
+    {
+      "name": "ConfigFile",
+      "attributes": {
+        "name": "",
+        "path": "",
+        "parameters": "",
+        "describe": "Конфигурационный файл PostgreSQL (например, postgresql.conf), определяющий настройки инстанса."
+      },
+      "relationships": [
+        {
+          "target": "Instance",
+          "label": "configures",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_conf_5t6u7v8w-9x0y-4z12-a3b4-5c6d7e8f9g0h"
+      ]
+    },
+    {
+      "name": "Tablespace",
+      "attributes": {
+        "name": "",
+        "location": "",
+        "owner": "",
+        "describe": "Таблицевое пространство в PostgreSQL, определяющее физическое расположение данных."
+      },
+      "relationships": [
+        {
+          "target": "Table",
+          "label": "stores",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_ts_1w2x3y4z-5a6b-4c78-d9e0-1f2g3h4i5j6k"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "object_inst_1a2b3c4d-5e6f-4g78-9h0i-1j2k3l4m5n6o",
+      "type": "Instance",
+      "name": "pg_instance_1",
+      "attributes": {
+        "name": "pg_instance_1",
+        "host": "localhost",
+        "port": "5432",
+        "version": "15.2",
+        "data_directory": "/var/lib/postgresql/15/main",
+        "status": "running",
+        "describe": "Экземпляр PostgreSQL, представляющий запущенную СУБД на сервере."
+      },
+      "relationships": [
+        {
+          "target": "object_db_7p8q9r0s-1t2u-4v56-w7x8-9y0z1a2b3c4d",
+          "label": "hosts",
+          "attributes": {}
+        },
+        {
+          "target": "object_conf_5t6u7v8w-9x0y-4z12-a3b4-5c6d7e8f9g0h",
+          "label": "configured_by",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_db_7p8q9r0s-1t2u-4v56-w7x8-9y0z1a2b3c4d",
+      "type": "Database",
+      "name": "app_db",
+      "attributes": {
+        "name": "app_db",
+        "owner": "app_user",
+        "encoding": "UTF8",
+        "collation": "en_US.UTF-8",
+        "created_at": "2025-02-25T09:00:00Z",
+        "describe": "База данных в PostgreSQL, содержащая схемы, таблицы и другие объекты."
+      },
+      "relationships": [
+        {
+          "target": "object_inst_1a2b3c4d-5e6f-4g78-9h0i-1j2k3l4m5n6o",
+          "label": "runs_on",
+          "attributes": {}
+        },
+        {
+          "target": "object_schema_5e6f7g8h-9i0j-4k12-l3m4-5n6o7p8q9r0s",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "object_user_9b0c1d2e-3f4g-4h56-i7j8-9k0l1m2n3o4p",
+          "label": "owned_by",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_schema_5e6f7g8h-9i0j-4k12-l3m4-5n6o7p8q9r0s",
+      "type": "Schema",
+      "name": "public",
+      "attributes": {
+        "name": "public",
+        "owner": "app_user",
+        "describe": "Схема в базе данных PostgreSQL, логически группирующая объекты, такие как таблицы и функции."
+      },
+      "relationships": [
+        {
+          "target": "object_db_7p8q9r0s-1t2u-4v56-w7x8-9y0z1a2b3c4d",
+          "label": "contained_in",
+          "attributes": {}
+        },
+        {
+          "target": "object_table_1t2u3v4w-5x6y-4z78-a9b0-1c2d3e4f5g6h",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "object_user_9b0c1d2e-3f4g-4h56-i7j8-9k0l1m2n3o4p",
+          "label": "owned_by",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_table_1t2u3v4w-5x6y-4z78-a9b0-1c2d3e4f5g6h",
+      "type": "Table",
+      "name": "users",
+      "attributes": {
+        "name": "users",
+        "columns": "id SERIAL, name TEXT, email TEXT",
+        "primary_key": "id",
+        "row_count": "1000",
+        "describe": "Таблица в PostgreSQL, содержащая данные в виде строк и столбцов."
+      },
+      "relationships": [
+        {
+          "target": "object_schema_5e6f7g8h-9i0j-4k12-l3m4-5n6o7p8q9r0s",
+          "label": "contained_in",
+          "attributes": {}
+        },
+        {
+          "target": "object_idx_9i0j1k2l-3m4n-4o56-p7q8-9r0s1t2u3v4w",
+          "label": "indexed_by",
+          "attributes": {}
+        },
+        {
+          "target": "object_fk_5x6y7z8a-9b0c-4d12-e3f4-5g6h7i8j9k0l",
+          "label": "references",
+          "attributes": {
+            "target_table": "orders",
+            "target_column": "user_id"
+          }
+        },
+        {
+          "target": "object_trig_3m4n5o6p-7q8r-4s90-t1u2-3v4w5x6y7z8a",
+          "label": "triggered_by",
+          "attributes": {}
+        },
+        {
+          "target": "object_ts_1w2x3y4z-5a6b-4c78-d9e0-1f2g3h4i5j6k",
+          "label": "stored_in",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_idx_9i0j1k2l-3m4n-4o56-p7q8-9r0s1t2u3v4w",
+      "type": "Index",
+      "name": "idx_users_email",
+      "attributes": {
+        "name": "idx_users_email",
+        "type": "B-tree",
+        "columns": "email",
+        "unique": "true",
+        "describe": "Индекс в PostgreSQL, ускоряющий поиск данных в таблице."
+      },
+      "relationships": [
+        {
+          "target": "object_table_1t2u3v4w-5x6y-4z78-a9b0-1c2d3e4f5g6h",
+          "label": "indexes",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_fk_5x6y7z8a-9b0c-4d12-e3f4-5g6h7i8j9k0l",
+      "type": "ForeignKey",
+      "name": "fk_orders_user",
+      "attributes": {
+        "name": "fk_orders_user",
+        "source_table": "orders",
+        "source_column": "user_id",
+        "target_table": "users",
+        "target_column": "id",
+        "describe": "Внешний ключ, устанавливающий связь между таблицами в PostgreSQL."
+      },
+      "relationships": [
+        {
+          "target": "object_table_1t2u3v4w-5x6y-4z78-a9b0-1c2d3e4f5g6h",
+          "label": "constrains",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_trig_3m4n5o6p-7q8r-4s90-t1u2-3v4w5x6y7z8a",
+      "type": "Trigger",
+      "name": "trig_update_users",
+      "attributes": {
+        "name": "trig_update_users",
+        "event": "UPDATE",
+        "function": "log_user_update()",
+        "describe": "Триггер в PostgreSQL, выполняющий действия при определенных событиях на таблице."
+      },
+      "relationships": [
+        {
+          "target": "object_table_1t2u3v4w-5x6y-4z78-a9b0-1c2d3e4f5g6h",
+          "label": "triggers",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_user_9b0c1d2e-3f4g-4h56-i7j8-9k0l1m2n3o4p",
+      "type": "User",
+      "name": "app_user",
+      "attributes": {
+        "name": "app_user",
+        "roles": "app_role",
+        "login": "true",
+        "encrypted_password": "SCRAM-SHA-256 encrypted",
+        "describe": "Пользователь в PostgreSQL, имеющий права доступа к базам данных и объектам."
+      },
+      "relationships": [
+        {
+          "target": "object_db_7p8q9r0s-1t2u-4v56-w7x8-9y0z1a2b3c4d",
+          "label": "owns",
+          "attributes": {}
+        },
+        {
+          "target": "object_schema_5e6f7g8h-9i0j-4k12-l3m4-5n6o7p8q9r0s",
+          "label": "owns",
+          "attributes": {}
+        },
+        {
+          "target": "object_role_7q8r9s0t-1u2v-4w56-x7y8-9z0a1b2c3d4e",
+          "label": "member_of",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_role_7q8r9s0t-1u2v-4w56-x7y8-9z0a1b2c3d4e",
+      "type": "Role",
+      "name": "app_role",
+      "attributes": {
+        "name": "app_role",
+        "privileges": "CREATE, CONNECT",
+        "describe": "Роль в PostgreSQL, определяющая набор прав доступа."
+      },
+      "relationships": [
+        {
+          "target": "object_user_9b0c1d2e-3f4g-4h56-i7j8-9k0l1m2n3o4p",
+          "label": "assigned_to",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_conf_5t6u7v8w-9x0y-4z12-a3b4-5c6d7e8f9g0h",
+      "type": "ConfigFile",
+      "name": "postgresql.conf",
+      "attributes": {
+        "name": "postgresql.conf",
+        "path": "/etc/postgresql/15/main/postgresql.conf",
+        "parameters": "max_connections=100, shared_buffers=256MB",
+        "describe": "Конфигурационный файл PostgreSQL (например, postgresql.conf), определяющий настройки инстанса."
+      },
+      "relationships": [
+        {
+          "target": "object_inst_1a2b3c4d-5e6f-4g78-9h0i-1j2k3l4m5n6o",
+          "label": "configures",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_ts_1w2x3y4z-5a6b-4c78-d9e0-1f2g3h4i5j6k",
+      "type": "Tablespace",
+      "name": "app_tablespace",
+      "attributes": {
+        "name": "app_tablespace",
+        "location": "/mnt/data/pg_tablespace",
+        "owner": "app_user",
+        "describe": "Таблицевое пространство в PostgreSQL, определяющее физическое расположение данных."
+      },
+      "relationships": [
+        {
+          "target": "object_table_1t2u3v4w-5x6y-4z78-a9b0-1c2d3e4f5g6h",
+          "label": "stores",
+          "attributes": {}
+        }
+      ]
+    }
+  ]
+}

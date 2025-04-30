@@ -1,0 +1,327 @@
+{
+  "types": [
+    {
+      "name": "BMC",
+      "attributes": {
+        "id": "",
+        "name": "",
+        "ip_address": "",
+        "firmware_version": "",
+        "status": "",
+        "describe": "Контроллер управления (Baseboard Management Controller), обеспечивающий интерфейс IPMI."
+      },
+      "relationships": [
+        {
+          "target": "System",
+          "label": "manages",
+          "attributes": {}
+        },
+        {
+          "target": "Sensor",
+          "label": "monitors",
+          "attributes": {}
+        },
+        {
+          "target": "EventLog",
+          "label": "logs",
+          "attributes": {}
+        },
+        {
+          "target": "User",
+          "label": "authenticated_by",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_bmc_1a2b3c4d-5e6f-4g78-9h0i-1j2k3l4m5n6o"
+      ]
+    },
+    {
+      "name": "System",
+      "attributes": {
+        "id": "",
+        "name": "",
+        "power_state": "On/Off",
+        "manufacturer": "",
+        "model": "",
+        "serial_number": "",
+        "describe": "Система (сервер), управляемая через IPMI."
+      },
+      "relationships": [
+        {
+          "target": "BMC",
+          "label": "managed_by",
+          "attributes": {}
+        },
+        {
+          "target": "SOL",
+          "label": "accessed_by",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_system_7p8q9r0s-1t2u-4v56-w7x8-9y0z1a2b3c4d"
+      ]
+    },
+    {
+      "name": "Sensor",
+      "attributes": {
+        "id": "",
+        "name": "",
+        "type": "Temperature/Voltage/Fan",
+        "value": "",
+        "unit": "",
+        "status": "",
+        "describe": "Датчик, отслеживающий состояние системы (температура, напряжение, скорость вентилятора)."
+      },
+      "relationships": [
+        {
+          "target": "BMC",
+          "label": "monitored_by",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_sensor_temp_5e6f7g8h-9i0j-4k12-l3m4-5n6o7p8q9r0s",
+        "object_sensor_fan_1t2u3v4w-5x6y-4z78-a9b0-1c2d3e4f5g6h"
+      ]
+    },
+    {
+      "name": "EventLog",
+      "attributes": {
+        "id": "",
+        "name": "",
+        "entries": "",
+        "last_updated": "",
+        "describe": "Журнал событий системы (SEL), содержащий записи о состоянии и сбоях."
+      },
+      "relationships": [
+        {
+          "target": "BMC",
+          "label": "logged_by",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_eventlog_9i0j1k2l-3m4n-4o56-p7q8-9r0s1t2u3v4w"
+      ]
+    },
+    {
+      "name": "SOL",
+      "attributes": {
+        "id": "",
+        "name": "",
+        "baud_rate": "",
+        "status": "",
+        "describe": "Serial-over-LAN (SOL) для удалённого доступа к консоли системы."
+      },
+      "relationships": [
+        {
+          "target": "System",
+          "label": "accesses",
+          "attributes": {}
+        },
+        {
+          "target": "BMC",
+          "label": "provided_by",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_sol_5x6y7z8a-9b0c-4d12-e3f4-5g6h7i8j9k0l"
+      ]
+    },
+    {
+      "name": "User",
+      "attributes": {
+        "id": "",
+        "name": "",
+        "privilege": "Operator/Admin",
+        "password_hash": "",
+        "describe": "Пользователь, имеющий доступ к управлению через IPMI."
+      },
+      "relationships": [
+        {
+          "target": "BMC",
+          "label": "authenticates",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_user_3m4n5o6p-7q8r-4s90-t1u2-3v4w5x6y7z8a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "object_bmc_1a2b3c4d-5e6f-4g78-9h0i-1j2k3l4m5n6o",
+      "type": "BMC",
+      "name": "bmc01",
+      "attributes": {
+        "id": "BMC-01",
+        "name": "bmc01",
+        "ip_address": "192.168.1.100",
+        "firmware_version": "1.2.3",
+        "status": "Online",
+        "describe": "Контроллер управления (Baseboard Management Controller), обеспечивающий интерфейс IPMI."
+      },
+      "relationships": [
+        {
+          "target": "object_system_7p8q9r0s-1t2u-4v56-w7x8-9y0z1a2b3c4d",
+          "label": "manages",
+          "attributes": {}
+        },
+        {
+          "target": "object_sensor_temp_5e6f7g8h-9i0j-4k12-l3m4-5n6o7p8q9r0s",
+          "label": "monitors",
+          "attributes": {}
+        },
+        {
+          "target": "object_sensor_fan_1t2u3v4w-5x6y-4z78-a9b0-1c2d3e4f5g6h",
+          "label": "monitors",
+          "attributes": {}
+        },
+        {
+          "target": "object_eventlog_9i0j1k2l-3m4n-4o56-p7q8-9r0s1t2u3v4w",
+          "label": "logs",
+          "attributes": {}
+        },
+        {
+          "target": "object_user_3m4n5o6p-7q8r-4s90-t1u2-3v4w5x6y7z8a",
+          "label": "authenticated_by",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_system_7p8q9r0s-1t2u-4v56-w7x8-9y0z1a2b3c4d",
+      "type": "System",
+      "name": "srv01",
+      "attributes": {
+        "id": "System-01",
+        "name": "srv01",
+        "power_state": "On",
+        "manufacturer": "Supermicro",
+        "model": "SYS-6019P",
+        "serial_number": "SM123456",
+        "describe": "Система (сервер), управляемая через IPMI."
+      },
+      "relationships": [
+        {
+          "target": "object_bmc_1a2b3c4d-5e6f-4g78-9h0i-1j2k3l4m5n6o",
+          "label": "managed_by",
+          "attributes": {}
+        },
+        {
+          "target": "object_sol_5x6y7z8a-9b0c-4d12-e3f4-5g6h7i8j9k0l",
+          "label": "accessed_by",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_sensor_temp_5e6f7g8h-9i0j-4k12-l3m4-5n6o7p8q9r0s",
+      "type": "Sensor",
+      "name": "cpu_temp",
+      "attributes": {
+        "id": "Sensor-01",
+        "name": "cpu_temp",
+        "type": "Temperature",
+        "value": "45",
+        "unit": "Celsius",
+        "status": "Normal",
+        "describe": "Датчик, отслеживающий состояние системы (температура, напряжение, скорость вентилятора)."
+      },
+      "relationships": [
+        {
+          "target": "object_bmc_1a2b3c4d-5e6f-4g78-9h0i-1j2k3l4m5n6o",
+          "label": "monitored_by",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_sensor_fan_1t2u3v4w-5x6y-4z78-a9b0-1c2d3e4f5g6h",
+      "type": "Sensor",
+      "name": "fan1",
+      "attributes": {
+        "id": "Sensor-02",
+        "name": "fan1",
+        "type": "Fan",
+        "value": "3000",
+        "unit": "RPM",
+        "status": "Normal",
+        "describe": "Датчик, отслеживающий состояние системы (температура, напряжение, скорость вентилятора)."
+      },
+      "relationships": [
+        {
+          "target": "object_bmc_1a2b3c4d-5e6f-4g78-9h0i-1j2k3l4m5n6o",
+          "label": "monitored_by",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_eventlog_9i0j1k2l-3m4n-4o56-p7q8-9r0s1t2u3v4w",
+      "type": "EventLog",
+      "name": "sel_log",
+      "attributes": {
+        "id": "EventLog-01",
+        "name": "sel_log",
+        "entries": "Fan Failure at 2025-02-25T10:00:00Z; Power On at 2025-02-25T09:00:00Z",
+        "last_updated": "2025-02-25T10:05:00Z",
+        "describe": "Журнал событий системы (SEL), содержащий записи о состоянии и сбоях."
+      },
+      "relationships": [
+        {
+          "target": "object_bmc_1a2b3c4d-5e6f-4g78-9h0i-1j2k3l4m5n6o",
+          "label": "logged_by",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_sol_5x6y7z8a-9b0c-4d12-e3f4-5g6h7i8j9k0l",
+      "type": "SOL",
+      "name": "sol_console",
+      "attributes": {
+        "id": "SOL-01",
+        "name": "sol_console",
+        "baud_rate": "115200",
+        "status": "Active",
+        "describe": "Serial-over-LAN (SOL) для удалённого доступа к консоли системы."
+      },
+      "relationships": [
+        {
+          "target": "object_system_7p8q9r0s-1t2u-4v56-w7x8-9y0z1a2b3c4d",
+          "label": "accesses",
+          "attributes": {}
+        },
+        {
+          "target": "object_bmc_1a2b3c4d-5e6f-4g78-9h0i-1j2k3l4m5n6o",
+          "label": "provided_by",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_user_3m4n5o6p-7q8r-4s90-t1u2-3v4w5x6y7z8a",
+      "type": "User",
+      "name": "admin",
+      "attributes": {
+        "id": "User-01",
+        "name": "admin",
+        "privilege": "Admin",
+        "password_hash": "encrypted_hash",
+        "describe": "Пользователь, имеющий доступ к управлению через IPMI."
+      },
+      "relationships": [
+        {
+          "target": "object_bmc_1a2b3c4d-5e6f-4g78-9h0i-1j2k3l4m5n6o",
+          "label": "authenticates",
+          "attributes": {}
+        }
+      ]
+    }
+  ]
+}

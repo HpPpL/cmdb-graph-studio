@@ -1,0 +1,368 @@
+{
+  "types": [
+    {
+      "name": "database",
+      "attributes": {
+        "name": "",
+        "owner": "",
+        "encoding": "",
+        "collation": "",
+        "describe": "База данных является контейнером для всех объектов и данных в PostgreSQL."
+      },
+      "relationships": [
+        {
+          "target": "schema",
+          "label": "contains",
+          "attributes": {}
+        }
+      ],
+      "instances": []
+    },
+    {
+      "name": "schema",
+      "attributes": {
+        "name": "",
+        "owner": "",
+        "describe": "Схема используется для логической организации объектов в базе данных."
+      },
+      "relationships": [
+        {
+          "target": "table",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "view",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "function",
+          "label": "contains",
+          "attributes": {}
+        }
+      ],
+      "instances": []
+    },
+    {
+      "name": "table",
+      "attributes": {
+        "name": "",
+        "schema": "",
+        "columns": "",
+        "describe": "Таблица содержит строки и столбцы данных."
+      },
+      "relationships": [
+        {
+          "target": "column",
+          "label": "has_column",
+          "attributes": {}
+        },
+        {
+          "target": "index",
+          "label": "has_index",
+          "attributes": {}
+        }
+      ],
+      "instances": []
+    },
+    {
+      "name": "column",
+      "attributes": {
+        "name": "",
+        "type": "",
+        "describe": "Столбец представляет собой поле в таблице с определенным типом данных."
+      },
+      "relationships": [],
+      "instances": []
+    },
+    {
+      "name": "index",
+      "attributes": {
+        "name": "",
+        "table": "",
+        "columns": "",
+        "describe": "Индекс ускоряет поиск данных в таблицах."
+      },
+      "relationships": [],
+      "instances": []
+    },
+    {
+      "name": "view",
+      "attributes": {
+        "name": "",
+        "definition": "",
+        "describe": "Представление — это виртуальная таблица, которая представляет собой результат SQL-запроса."
+      },
+      "relationships": [],
+      "instances": []
+    },
+    {
+      "name": "function",
+      "attributes": {
+        "name": "",
+        "arguments": "",
+        "return_type": "",
+        "describe": "Функции выполняют операции на данных и возвращают результат."
+      },
+      "relationships": [],
+      "instances": []
+    },
+    {
+      "name": "trigger",
+      "attributes": {
+        "name": "",
+        "event": "",
+        "table": "",
+        "function": "",
+        "describe": "Триггер выполняется автоматически перед или после определенных операций на таблице."
+      },
+      "relationships": [],
+      "instances": []
+    },
+    {
+      "name": "role",
+      "attributes": {
+        "name": "",
+        "permissions": "",
+        "describe": "Роль представляет собой пользователя или группу пользователей с определенными правами."
+      },
+      "relationships": [],
+      "instances": []
+    },
+    {
+      "name": "sequence",
+      "attributes": {
+        "name": "",
+        "start_value": "",
+        "increment": "",
+        "describe": "Последовательность используется для генерации уникальных числовых значений."
+      },
+      "relationships": [],
+      "instances": []
+    },
+    {
+      "name": "foreign_key",
+      "attributes": {
+        "name": "",
+        "table": "",
+        "columns": "",
+        "referenced_table": "",
+        "referenced_columns": "",
+        "describe": "Внешний ключ гарантирует целостность данных между таблицами."
+      },
+      "relationships": [],
+      "instances": []
+    },
+    {
+      "name": "constraint",
+      "attributes": {
+        "name": "",
+        "type": "",
+        "columns": "",
+        "describe": "Ограничения используются для проверки целостности данных в таблицах."
+      },
+      "relationships": [],
+      "instances": []
+    },
+    {
+      "name": "extension",
+      "attributes": {
+        "name": "",
+        "version": "",
+        "dependencies": "",
+        "describe": "Расширения добавляют дополнительные функциональные возможности в PostgreSQL."
+      },
+      "relationships": [],
+      "instances": []
+    },
+    {
+      "name": "type",
+      "attributes": {
+        "name": "",
+        "fields": "",
+        "describe": "Пользовательские типы данных могут быть использованы для хранения сложных структур данных."
+      },
+      "relationships": [],
+      "instances": []
+    }
+  ],
+  "objects": [
+    {
+      "id": "object_database_1",
+      "type": "database",
+      "name": "company_db",
+      "attributes": {
+        "name": "company_db",
+        "owner": "admin",
+        "encoding": "UTF-8",
+        "collation": "en_US.UTF-8",
+        "describe": "Основная база данных для хранения информации о компании."
+      },
+      "relationships": [
+        {
+          "target": "object_schema_1",
+          "label": "contains",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_schema_1",
+      "type": "schema",
+      "name": "public",
+      "attributes": {
+        "name": "public",
+        "owner": "admin",
+        "describe": "Схема для хранения таблиц, индексов и других объектов."
+      },
+      "relationships": [
+        {
+          "target": "object_table_1",
+          "label": "contains",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_table_1",
+      "type": "table",
+      "name": "employees",
+      "attributes": {
+        "name": "employees",
+        "schema": "public",
+        "columns": "id, name, position, salary",
+        "describe": "Таблица для хранения информации о сотрудниках компании."
+      },
+      "relationships": [
+        {
+          "target": "object_column_1",
+          "label": "has_column",
+          "attributes": {}
+        },
+        {
+          "target": "object_index_1",
+          "label": "has_index",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_column_1",
+      "type": "column",
+      "name": "id",
+      "attributes": {
+        "name": "id",
+        "type": "SERIAL",
+        "describe": "Идентификатор сотрудника, уникальный для каждого сотрудника."
+      },
+      "relationships": [],
+      "instances": []
+    },
+    {
+      "id": "object_index_1",
+      "type": "index",
+      "name": "employees_name_index",
+      "attributes": {
+        "name": "employees_name_index",
+        "table": "employees",
+        "columns": "name",
+        "describe": "Индекс для быстрого поиска сотрудников по имени."
+      },
+      "relationships": [],
+      "instances": []
+    },
+    {
+      "id": "object_view_1",
+      "type": "view",
+      "name": "employee_salary_view",
+      "attributes": {
+        "name": "employee_salary_view",
+        "definition": "SELECT name, salary FROM employees",
+        "describe": "Представление для отображения зарплаты сотрудников."
+      },
+      "relationships": [],
+      "instances": []
+    },
+    {
+      "id": "object_function_1",
+      "type": "function",
+      "name": "calculate_bonus",
+      "attributes": {
+        "name": "calculate_bonus",
+        "arguments": "salary INT",
+        "return_type": "INT",
+        "describe": "Функция для вычисления бонуса на основе зарплаты."
+      },
+      "relationships": [],
+      "instances": []
+    },
+    {
+      "id": "object_trigger_1",
+      "type": "trigger",
+      "name": "salary_update_trigger",
+      "attributes": {
+        "name": "salary_update_trigger",
+        "event": "UPDATE",
+        "table": "employees",
+        "function": "log_salary_change",
+        "describe": "Триггер для логирования изменений зарплаты сотрудников."
+      },
+      "relationships": [],
+      "instances": []
+    },
+    {
+      "id": "object_role_1",
+      "type": "role",
+      "name": "employee_role",
+      "attributes": {
+        "name": "employee_role",
+        "permissions": "SELECT, UPDATE",
+        "describe": "Роль для доступа сотрудников к данным в базе данных."
+      },
+      "relationships": [],
+      "instances": []
+    },
+    {
+      "id": "object_sequence_1",
+      "type": "sequence",
+      "name": "employee_id_seq",
+      "attributes": {
+        "name": "employee_id_seq",
+        "start_value": "1000",
+        "increment": "1",
+        "describe": "Последовательность для генерации уникальных ID для сотрудников."
+      },
+      "relationships": [],
+      "instances": []
+    },
+    {
+      "id": "object_foreign_key_1",
+      "type": "foreign_key",
+      "name": "employee_department_fk",
+      "attributes": {
+        "name": "employee_department_fk",
+        "table": "employees",
+        "columns": "department_id",
+        "referenced_table": "departments",
+        "referenced_columns": "id",
+        "describe": "Внешний ключ для связи сотрудников с департаментами."
+      },
+      "relationships": [],
+      "instances": []
+    },
+    {
+      "id": "object_constraint_1",
+      "type": "constraint",
+      "name": "employees_salary_check",
+      "attributes": {
+        "name": "employees_salary_check",
+        "type": "CHECK",
+        "columns": "salary",
+        "describe": "Ограничение для проверки, что зарплата больше 0."
+      },
+      "relationships": [],
+      "instances": []
+    }
+  ]
+}

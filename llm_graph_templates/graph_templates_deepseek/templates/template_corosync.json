@@ -1,0 +1,386 @@
+{
+  "types": [
+    {
+      "name": "cluster",
+      "describe": "Кластер — это группа узлов, которые работают вместе для обеспечения высокой доступности и отказоустойчивости.",
+      "attributes": {
+        "name": "",
+        "status": "",
+        "quorum": "",
+        "nodes": ""
+      },
+      "relationships": [
+        {
+          "target": "node",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "quorum",
+          "label": "has_quorum",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_cluster_1"
+      ]
+    },
+    {
+      "name": "node",
+      "describe": "Узел — это физическая или виртуальная машина, которая является частью кластера.",
+      "attributes": {
+        "name": "",
+        "ip": "",
+        "status": "",
+        "role": ""
+      },
+      "relationships": [
+        {
+          "target": "interface",
+          "label": "has_interface",
+          "attributes": {}
+        },
+        {
+          "target": "resource",
+          "label": "runs",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_node_1"
+      ]
+    },
+    {
+      "name": "interface",
+      "describe": "Сетевой интерфейс, используемый узлом для коммуникации в кластере.",
+      "attributes": {
+        "name": "",
+        "ip": "",
+        "network": "",
+        "status": ""
+      },
+      "relationships": [
+        {
+          "target": "node",
+          "label": "belongs_to",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_interface_1"
+      ]
+    },
+    {
+      "name": "quorum",
+      "describe": "Кворум — это механизм, который определяет, достаточно ли узлов в кластере для принятия решений.",
+      "attributes": {
+        "quorum_type": "",
+        "quorum_status": "",
+        "quorum_nodes": ""
+      },
+      "relationships": [
+        {
+          "target": "cluster",
+          "label": "part_of",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_quorum_1"
+      ]
+    },
+    {
+      "name": "resource",
+      "describe": "Ресурс — это служба или приложение, которое управляется кластером (например, веб-сервер или база данных).",
+      "attributes": {
+        "name": "",
+        "type": "",
+        "status": "",
+        "node": ""
+      },
+      "relationships": [
+        {
+          "target": "node",
+          "label": "runs_on",
+          "attributes": {}
+        },
+        {
+          "target": "constraint",
+          "label": "has_constraint",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_resource_1"
+      ]
+    },
+    {
+      "name": "constraint",
+      "describe": "Ограничение — это правило, которое определяет, как ресурсы должны распределяться между узлами (например, colocation, order).",
+      "attributes": {
+        "name": "",
+        "type": "",
+        "resource_1": "",
+        "resource_2": "",
+        "condition": ""
+      },
+      "relationships": [
+        {
+          "target": "resource",
+          "label": "applies_to",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_constraint_1"
+      ]
+    },
+    {
+      "name": "fencing",
+      "describe": "Фенсинг — это механизм изоляции сбойного узла для предотвращения повреждения данных.",
+      "attributes": {
+        "name": "",
+        "type": "",
+        "target_node": "",
+        "status": ""
+      },
+      "relationships": [
+        {
+          "target": "node",
+          "label": "isolates",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_fencing_1"
+      ]
+    },
+    {
+      "name": "configuration",
+      "describe": "Конфигурация кластера, которая включает настройки Corosync и Pacemaker.",
+      "attributes": {
+        "version": "",
+        "last_updated": "",
+        "nodes": "",
+        "resources": ""
+      },
+      "relationships": [
+        {
+          "target": "cluster",
+          "label": "defines",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_configuration_1"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "object_cluster_1",
+      "type": "cluster",
+      "name": "ha_cluster",
+      "attributes": {
+        "name": "ha_cluster",
+        "status": "active",
+        "quorum": "yes",
+        "nodes": "node1, node2"
+      },
+      "relationships": [
+        {
+          "target": "object_node_1",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "object_node_2",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "object_quorum_1",
+          "label": "has_quorum",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_node_1",
+      "type": "node",
+      "name": "node1",
+      "attributes": {
+        "name": "node1",
+        "ip": "192.168.1.101",
+        "status": "online",
+        "role": "primary"
+      },
+      "relationships": [
+        {
+          "target": "object_interface_1",
+          "label": "has_interface",
+          "attributes": {}
+        },
+        {
+          "target": "object_resource_1",
+          "label": "runs",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_node_2",
+      "type": "node",
+      "name": "node2",
+      "attributes": {
+        "name": "node2",
+        "ip": "192.168.1.102",
+        "status": "online",
+        "role": "secondary"
+      },
+      "relationships": [
+        {
+          "target": "object_interface_2",
+          "label": "has_interface",
+          "attributes": {}
+        },
+        {
+          "target": "object_resource_1",
+          "label": "runs",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_interface_1",
+      "type": "interface",
+      "name": "eth0",
+      "attributes": {
+        "name": "eth0",
+        "ip": "192.168.1.101",
+        "network": "192.168.1.0/24",
+        "status": "up"
+      },
+      "relationships": [
+        {
+          "target": "object_node_1",
+          "label": "belongs_to",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_interface_2",
+      "type": "interface",
+      "name": "eth0",
+      "attributes": {
+        "name": "eth0",
+        "ip": "192.168.1.102",
+        "network": "192.168.1.0/24",
+        "status": "up"
+      },
+      "relationships": [
+        {
+          "target": "object_node_2",
+          "label": "belongs_to",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_quorum_1",
+      "type": "quorum",
+      "name": "quorum",
+      "attributes": {
+        "quorum_type": "majority",
+        "quorum_status": "yes",
+        "quorum_nodes": "node1, node2"
+      },
+      "relationships": [
+        {
+          "target": "object_cluster_1",
+          "label": "part_of",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_resource_1",
+      "type": "resource",
+      "name": "web_server",
+      "attributes": {
+        "name": "web_server",
+        "type": "service",
+        "status": "running",
+        "node": "node1"
+      },
+      "relationships": [
+        {
+          "target": "object_node_1",
+          "label": "runs_on",
+          "attributes": {}
+        },
+        {
+          "target": "object_constraint_1",
+          "label": "has_constraint",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_constraint_1",
+      "type": "constraint",
+      "name": "colocation_web_db",
+      "attributes": {
+        "name": "colocation_web_db",
+        "type": "colocation",
+        "resource_1": "web_server",
+        "resource_2": "db_server",
+        "condition": "together"
+      },
+      "relationships": [
+        {
+          "target": "object_resource_1",
+          "label": "applies_to",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_fencing_1",
+      "type": "fencing",
+      "name": "fence_node1",
+      "attributes": {
+        "name": "fence_node1",
+        "type": "ipmi",
+        "target_node": "node1",
+        "status": "enabled"
+      },
+      "relationships": [
+        {
+          "target": "object_node_1",
+          "label": "isolates",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_configuration_1",
+      "type": "configuration",
+      "name": "cluster_config",
+      "attributes": {
+        "version": "2.4.5",
+        "last_updated": "2023-10-01T12:00:00Z",
+        "nodes": "node1, node2",
+        "resources": "web_server, db_server"
+      },
+      "relationships": [
+        {
+          "target": "object_cluster_1",
+          "label": "defines",
+          "attributes": {}
+        }
+      ]
+    }
+  ]
+}

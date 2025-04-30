@@ -1,0 +1,806 @@
+{
+  "types": [
+    {
+      "name": "Cluster",
+      "attributes": {
+        "name": "",
+        "version": "",
+        "platform": "",
+        "created_at": "",
+        "api_endpoint": "",
+        "control_plane_endpoint": "",
+        "network_plugin": "",
+        "service_cidr": "",
+        "pod_cidr": "",
+        "cluster_domain": ""
+      },
+      "relationships": [
+        {
+          "target": "Node",
+          "label": "contains",
+          "attributes": {
+            "join_date": ""
+          }
+        },
+        {
+          "target": "Namespace",
+          "label": "organizes",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_a1b2c3d4-e5f6-4a5b-9c8d-7e6f5d4c3b2a"
+      ]
+    },
+    {
+      "name": "Node",
+      "attributes": {
+        "name": "",
+        "internal_ip": "",
+        "external_ip": "",
+        "os": "",
+        "architecture": "",
+        "kernel_version": "",
+        "kubelet_version": "",
+        "container_runtime": "",
+        "container_runtime_version": "",
+        "capacity_cpu": "",
+        "capacity_memory": "",
+        "capacity_pods": "",
+        "allocatable_cpu": "",
+        "allocatable_memory": "",
+        "allocatable_pods": "",
+        "condition_ready": "",
+        "taints": "",
+        "labels": "",
+        "role": ""
+      },
+      "relationships": [
+        {
+          "target": "Pod",
+          "label": "hosts",
+          "attributes": {
+            "scheduled_at": ""
+          }
+        }
+      ],
+      "instances": [
+        "object_b2c3d4e5-f6a7-5b6c-0d1e-8f7g6h5i4j3k",
+        "object_c3d4e5f6-a7b8-6c7d-1e2f-9g0h1i2j3k4l"
+      ]
+    },
+    {
+      "name": "Namespace",
+      "attributes": {
+        "name": "",
+        "created_at": "",
+        "status": "",
+        "labels": "",
+        "annotations": "",
+        "resource_quota": "",
+        "limit_range": ""
+      },
+      "relationships": [
+        {
+          "target": "Pod",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "Deployment",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "Service",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "ConfigMap",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "Secret",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "PersistentVolumeClaim",
+          "label": "contains",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_d4e5f6g7-h8i9-7d8e-2f3g-0h1i2j3k4l5m",
+        "object_e5f6g7h8-i9j0-8e9f-3g4h-1i2j3k4l5m6n"
+      ]
+    },
+    {
+      "name": "Pod",
+      "attributes": {
+        "name": "",
+        "uid": "",
+        "created_at": "",
+        "phase": "",
+        "conditions": "",
+        "node_name": "",
+        "pod_ip": "",
+        "host_ip": "",
+        "qos_class": "",
+        "restart_policy": "",
+        "service_account": "",
+        "dns_policy": "",
+        "terminate_grace_period": "",
+        "labels": "",
+        "annotations": ""
+      },
+      "relationships": [
+        {
+          "target": "Container",
+          "label": "runs",
+          "attributes": {
+            "init_container": ""
+          }
+        },
+        {
+          "target": "PersistentVolumeClaim",
+          "label": "uses",
+          "attributes": {
+            "mount_path": "",
+            "read_only": ""
+          }
+        },
+        {
+          "target": "ConfigMap",
+          "label": "mounts",
+          "attributes": {
+            "mount_path": "",
+            "mount_type": ""
+          }
+        },
+        {
+          "target": "Secret",
+          "label": "mounts",
+          "attributes": {
+            "mount_path": "",
+            "mount_type": ""
+          }
+        }
+      ],
+      "instances": [
+        "object_f6g7h8i9-j0k1-9f0g-4h5i-2j3k4l5m6n7o",
+        "object_g7h8i9j0-k1l2-0g1h-5i6j-3k4l5m6n7o8p"
+      ]
+    },
+    {
+      "name": "Container",
+      "attributes": {
+        "name": "",
+        "image": "",
+        "image_pull_policy": "",
+        "command": "",
+        "args": "",
+        "working_dir": "",
+        "ports": "",
+        "env_variables": "",
+        "resource_requests_cpu": "",
+        "resource_requests_memory": "",
+        "resource_limits_cpu": "",
+        "resource_limits_memory": "",
+        "liveness_probe": "",
+        "readiness_probe": "",
+        "startup_probe": "",
+        "security_context": ""
+      },
+      "relationships": [
+        {
+          "target": "ContainerImage",
+          "label": "uses",
+          "attributes": {
+            "pull_time": ""
+          }
+        }
+      ],
+      "instances": [
+        "object_h8i9j0k1-l2m3-1h2i-6j7k-4l5m6n7o8p9q",
+        "object_i9j0k1l2-m3n4-2i3j-7k8l-5m6n7o8p9q0r"
+      ]
+    },
+    {
+      "name": "ContainerImage",
+      "attributes": {
+        "name": "",
+        "repository": "",
+        "tag": "",
+        "digest": "",
+        "size": "",
+        "created_at": "",
+        "architecture": "",
+        "os": "",
+        "labels": ""
+      },
+      "relationships": [
+        {
+          "target": "ImageRegistry",
+          "label": "stored_in",
+          "attributes": {
+            "pull_secret": ""
+          }
+        }
+      ],
+      "instances": [
+        "object_j0k1l2m3-n4o5-3j4k-8l9m-6n7o8p9q0r1s",
+        "object_k1l2m3n4-o5p6-4k5l-9m0n-7o8p9q0r1s2t"
+      ]
+    },
+    {
+      "name": "Deployment",
+      "attributes": {
+        "name": "",
+        "created_at": "",
+        "replicas": "",
+        "available_replicas": "",
+        "strategy": "",
+        "min_ready_seconds": "",
+        "revision_history_limit": "",
+        "selector": "",
+        "labels": "",
+        "annotations": ""
+      },
+      "relationships": [
+        {
+          "target": "ReplicaSet",
+          "label": "manages",
+          "attributes": {
+            "current_revision": ""
+          }
+        }
+      ],
+      "instances": [
+        "object_l2m3n4o5-p6q7-5l6m-0n1o-8p9q0r1s2t3u"
+      ]
+    },
+    {
+      "name": "ReplicaSet",
+      "attributes": {
+        "name": "",
+        "created_at": "",
+        "replicas": "",
+        "fully_labeled_replicas": "",
+        "ready_replicas": "",
+        "available_replicas": "",
+        "observed_generation": "",
+        "selector": "",
+        "labels": "",
+        "annotations": ""
+      },
+      "relationships": [
+        {
+          "target": "Pod",
+          "label": "controls",
+          "attributes": {
+            "owner_reference": ""
+          }
+        }
+      ],
+      "instances": [
+        "object_m3n4o5p6-q7r8-6m7n-1o2p-9q0r1s2t3u4v"
+      ]
+    },
+    {
+      "name": "Service",
+      "attributes": {
+        "name": "",
+        "type": "",
+        "cluster_ip": "",
+        "external_ips": "",
+        "load_balancer_ip": "",
+        "ports": "",
+        "selector": "",
+        "session_affinity": "",
+        "external_name": "",
+        "created_at": "",
+        "labels": "",
+        "annotations": ""
+      },
+      "relationships": [
+        {
+          "target": "Pod",
+          "label": "routes_to",
+          "attributes": {
+            "endpoint_ips": ""
+          }
+        },
+        {
+          "target": "Ingress",
+          "label": "exposed_by",
+          "attributes": {
+            "host": "",
+            "path": ""
+          }
+        }
+      ],
+      "instances": [
+        "object_n4o5p6q7-r8s9-7n8o-2p3q-0r1s2t3u4v5w"
+      ]
+    },
+    {
+      "name": "Ingress",
+      "attributes": {
+        "name": "",
+        "created_at": "",
+        "ingress_class": "",
+        "tls": "",
+        "rules": "",
+        "backend": "",
+        "labels": "",
+        "annotations": ""
+      },
+      "relationships": [],
+      "instances": [
+        "object_o5p6q7r8-s9t0-8o9p-3q4r-1s2t3u4v5w6x"
+      ]
+    },
+    {
+      "name": "ConfigMap",
+      "attributes": {
+        "name": "",
+        "created_at": "",
+        "data": "",
+        "immutable": "",
+        "labels": "",
+        "annotations": ""
+      },
+      "relationships": [],
+      "instances": [
+        "object_p6q7r8s9-t0u1-9p0q-4r5s-2t3u4v5w6x7y"
+      ]
+    },
+    {
+      "name": "Secret",
+      "attributes": {
+        "name": "",
+        "created_at": "",
+        "type": "",
+        "data": "",
+        "immutable": "",
+        "labels": "",
+        "annotations": ""
+      },
+      "relationships": [],
+      "instances": [
+        "object_q7r8s9t0-u1v2-0q1r-5s6t-3u4v5w6x7y8z"
+      ]
+    },
+    {
+      "name": "PersistentVolumeClaim",
+      "attributes": {
+        "name": "",
+        "created_at": "",
+        "access_modes": "",
+        "storage_class": "",
+        "volume_name": "",
+        "capacity": "",
+        "phase": "",
+        "labels": "",
+        "annotations": ""
+      },
+      "relationships": [
+        {
+          "target": "PersistentVolume",
+          "label": "bound_to",
+          "attributes": {
+            "bound_at": ""
+          }
+        }
+      ],
+      "instances": [
+        "object_r8s9t0u1-v2w3-1r2s-6t7u-4v5w6x7y8z9a"
+      ]
+    },
+    {
+      "name": "PersistentVolume",
+      "attributes": {
+        "name": "",
+        "created_at": "",
+        "capacity": "",
+        "access_modes": "",
+        "reclaim_policy": "",
+        "storage_class": "",
+        "status": "",
+        "claim_ref": "",
+        "volume_mode": "",
+        "persistent_volume_source": "",
+        "node_affinity": "",
+        "labels": "",
+        "annotations": ""
+      },
+      "relationships": [
+        {
+          "target": "StorageClass",
+          "label": "uses",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_s9t0u1v2-w3x4-2s3t-7u8v-5w6x7y8z9a0b"
+      ]
+    },
+    {
+      "name": "StorageClass",
+      "attributes": {
+        "name": "",
+        "provisioner": "",
+        "reclaim_policy": "",
+        "volume_binding_mode": "",
+        "allow_volume_expansion": "",
+        "mount_options": "",
+        "parameters": "",
+        "labels": "",
+        "annotations": ""
+      },
+      "relationships": [],
+      "instances": [
+        "object_t0u1v2w3-x4y5-3t4u-8v9w-6x7y8z9a0b1c"
+      ]
+    },
+    {
+      "name": "ImageRegistry",
+      "attributes": {
+        "url": "",
+        "name": "",
+        "is_secure": "",
+        "is_private": ""
+      },
+      "relationships": [],
+      "instances": [
+        "object_u1v2w3x4-y5z6-4u5v-9w0x-7y8z9a0b1c2d"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "object_a1b2c3d4-e5f6-4a5b-9c8d-7e6f5d4c3b2a",
+      "type": "Cluster",
+      "name": "production-cluster",
+      "attributes": {
+        "name": "production-cluster",
+        "version": "1.29.2",
+        "platform": "eks",
+        "created_at": "2024-12-10T09:15:30Z",
+        "api_endpoint": "https://kubernetes.production.example.com",
+        "control_plane_endpoint": "https://control-plane.production.example.com",
+        "network_plugin": "calico",
+        "service_cidr": "10.100.0.0/16",
+        "pod_cidr": "10.200.0.0/16",
+        "cluster_domain": "cluster.local"
+      },
+      "relationships": [
+        {
+          "target": "object_b2c3d4e5-f6a7-5b6c-0d1e-8f7g6h5i4j3k",
+          "label": "contains",
+          "attributes": {
+            "join_date": "2024-12-10T09:20:15Z"
+          }
+        },
+        {
+          "target": "object_c3d4e5f6-a7b8-6c7d-1e2f-9g0h1i2j3k4l",
+          "label": "contains",
+          "attributes": {
+            "join_date": "2024-12-10T09:21:45Z"
+          }
+        },
+        {
+          "target": "object_d4e5f6g7-h8i9-7d8e-2f3g-0h1i2j3k4l5m",
+          "label": "organizes",
+          "attributes": {}
+        },
+        {
+          "target": "object_e5f6g7h8-i9j0-8e9f-3g4h-1i2j3k4l5m6n",
+          "label": "organizes",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_b2c3d4e5-f6a7-5b6c-0d1e-8f7g6h5i4j3k",
+      "type": "Node",
+      "name": "worker-node-1",
+      "attributes": {
+        "name": "worker-node-1",
+        "internal_ip": "10.0.1.10",
+        "external_ip": "54.93.82.31",
+        "os": "Ubuntu 22.04.3 LTS",
+        "architecture": "amd64",
+        "kernel_version": "5.15.0-1047-aws",
+        "kubelet_version": "v1.29.2",
+        "container_runtime": "containerd",
+        "container_runtime_version": "1.7.11",
+        "capacity_cpu": "8",
+        "capacity_memory": "32Gi",
+        "capacity_pods": "110",
+        "allocatable_cpu": "7800m",
+        "allocatable_memory": "29Gi",
+        "allocatable_pods": "110",
+        "condition_ready": "True",
+        "taints": "",
+        "labels": "node-role.kubernetes.io/worker=true,failure-domain.beta.kubernetes.io/zone=eu-central-1a",
+        "role": "worker"
+      },
+      "relationships": [
+        {
+          "target": "object_f6g7h8i9-j0k1-9f0g-4h5i-2j3k4l5m6n7o",
+          "label": "hosts",
+          "attributes": {
+            "scheduled_at": "2025-01-15T08:25:10Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "object_c3d4e5f6-a7b8-6c7d-1e2f-9g0h1i2j3k4l",
+      "type": "Node",
+      "name": "worker-node-2",
+      "attributes": {
+        "name": "worker-node-2",
+        "internal_ip": "10.0.1.11",
+        "external_ip": "54.93.82.32",
+        "os": "Ubuntu 22.04.3 LTS",
+        "architecture": "amd64",
+        "kernel_version": "5.15.0-1047-aws",
+        "kubelet_version": "v1.29.2",
+        "container_runtime": "containerd",
+        "container_runtime_version": "1.7.11",
+        "capacity_cpu": "8",
+        "capacity_memory": "32Gi",
+        "capacity_pods": "110",
+        "allocatable_cpu": "7800m",
+        "allocatable_memory": "29Gi",
+        "allocatable_pods": "110",
+        "condition_ready": "True",
+        "taints": "",
+        "labels": "node-role.kubernetes.io/worker=true,failure-domain.beta.kubernetes.io/zone=eu-central-1b",
+        "role": "worker"
+      },
+      "relationships": [
+        {
+          "target": "object_g7h8i9j0-k1l2-0g1h-5i6j-3k4l5m6n7o8p",
+          "label": "hosts",
+          "attributes": {
+            "scheduled_at": "2025-01-15T08:24:45Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "object_d4e5f6g7-h8i9-7d8e-2f3g-0h1i2j3k4l5m",
+      "type": "Namespace",
+      "name": "default",
+      "attributes": {
+        "name": "default",
+        "created_at": "2024-12-10T09:15:30Z",
+        "status": "Active",
+        "labels": "kubernetes.io/metadata.name=default",
+        "annotations": "",
+        "resource_quota": "",
+        "limit_range": ""
+      },
+      "relationships": []
+    },
+    {
+      "id": "object_e5f6g7h8-i9j0-8e9f-3g4h-1i2j3k4l5m6n",
+      "type": "Namespace",
+      "name": "application",
+      "attributes": {
+        "name": "application",
+        "created_at": "2025-01-15T08:10:15Z",
+        "status": "Active",
+        "labels": "kubernetes.io/metadata.name=application,environment=production",
+        "annotations": "kubectl.kubernetes.io/last-applied-configuration={...}",
+        "resource_quota": "cpu=16,memory=64Gi,pods=20",
+        "limit_range": "default-cpu-limit=1,default-memory-limit=1Gi"
+      },
+      "relationships": [
+        {
+          "target": "object_f6g7h8i9-j0k1-9f0g-4h5i-2j3k4l5m6n7o",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "object_g7h8i9j0-k1l2-0g1h-5i6j-3k4l5m6n7o8p",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "object_l2m3n4o5-p6q7-5l6m-0n1o-8p9q0r1s2t3u",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "object_n4o5p6q7-r8s9-7n8o-2p3q-0r1s2t3u4v5w",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "object_p6q7r8s9-t0u1-9p0q-4r5s-2t3u4v5w6x7y",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "object_q7r8s9t0-u1v2-0q1r-5s6t-3u4v5w6x7y8z",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "object_r8s9t0u1-v2w3-1r2s-6t7u-4v5w6x7y8z9a",
+          "label": "contains",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_f6g7h8i9-j0k1-9f0g-4h5i-2j3k4l5m6n7o",
+      "type": "Pod",
+      "name": "frontend-6d5f7b8c9d-abcde",
+      "attributes": {
+        "name": "frontend-6d5f7b8c9d-abcde",
+        "uid": "f6g7h8i9-j0k1-9f0g-4h5i-2j3k4l5m6n7o",
+        "created_at": "2025-01-15T08:25:00Z",
+        "phase": "Running",
+        "conditions": "Ready=True,PodScheduled=True,ContainersReady=True,Initialized=True",
+        "node_name": "worker-node-1",
+        "pod_ip": "10.200.15.25",
+        "host_ip": "10.0.1.10",
+        "qos_class": "Burstable",
+        "restart_policy": "Always",
+        "service_account": "default",
+        "dns_policy": "ClusterFirst",
+        "terminate_grace_period": "30",
+        "labels": "app=frontend,pod-template-hash=6d5f7b8c9d",
+        "annotations": "kubernetes.io/psp=eks.privileged"
+      },
+      "relationships": [
+        {
+          "target": "object_h8i9j0k1-l2m3-1h2i-6j7k-4l5m6n7o8p9q",
+          "label": "runs",
+          "attributes": {
+            "init_container": "false"
+          }
+        },
+        {
+          "target": "object_p6q7r8s9-t0u1-9p0q-4r5s-2t3u4v5w6x7y",
+          "label": "mounts",
+          "attributes": {
+            "mount_path": "/etc/config",
+            "mount_type": "volume"
+          }
+        },
+        {
+          "target": "object_q7r8s9t0-u1v2-0q1r-5s6t-3u4v5w6x7y8z",
+          "label": "mounts",
+          "attributes": {
+            "mount_path": "/etc/secrets",
+            "mount_type": "volume"
+          }
+        }
+      ]
+    },
+    {
+      "id": "object_g7h8i9j0-k1l2-0g1h-5i6j-3k4l5m6n7o8p",
+      "type": "Pod",
+      "name": "backend-7e8f9g0h1i-fghij",
+      "attributes": {
+        "name": "backend-7e8f9g0h1i-fghij",
+        "uid": "g7h8i9j0-k1l2-0g1h-5i6j-3k4l5m6n7o8p",
+        "created_at": "2025-01-15T08:24:30Z",
+        "phase": "Running",
+        "conditions": "Ready=True,PodScheduled=True,ContainersReady=True,Initialized=True",
+        "node_name": "worker-node-2",
+        "pod_ip": "10.200.25.30",
+        "host_ip": "10.0.1.11",
+        "qos_class": "Burstable",
+        "restart_policy": "Always",
+        "service_account": "default",
+        "dns_policy": "ClusterFirst",
+        "terminate_grace_period": "30",
+        "labels": "app=backend,pod-template-hash=7e8f9g0h1i",
+        "annotations": "kubernetes.io/psp=eks.privileged"
+      },
+      "relationships": [
+        {
+          "target": "object_i9j0k1l2-m3n4-2i3j-7k8l-5m6n7o8p9q0r",
+          "label": "runs",
+          "attributes": {
+            "init_container": "false"
+          }
+        },
+        {
+          "target": "object_r8s9t0u1-v2w3-1r2s-6t7u-4v5w6x7y8z9a",
+          "label": "uses",
+          "attributes": {
+            "mount_path": "/data",
+            "read_only": "false"
+          }
+        },
+        {
+          "target": "object_p6q7r8s9-t0u1-9p0q-4r5s-2t3u4v5w6x7y",
+          "label": "mounts",
+          "attributes": {
+            "mount_path": "/etc/config",
+            "mount_type": "volume"
+          }
+        },
+        {
+          "target": "object_q7r8s9t0-u1v2-0q1r-5s6t-3u4v5w6x7y8z",
+          "label": "mounts",
+          "attributes": {
+            "mount_path": "/etc/secrets",
+            "mount_type": "volume"
+          }
+        }
+      ]
+    },
+    {
+      "id": "object_h8i9j0k1-l2m3-1h2i-6j7k-4l5m6n7o8p9q",
+      "type": "Container",
+      "name": "frontend",
+      "attributes": {
+        "name": "frontend",
+        "image": "example.com/frontend:v1.2.3",
+        "image_pull_policy": "IfNotPresent",
+        "command": "",
+        "args": "--config=/etc/config/config.yaml",
+        "working_dir": "/app",
+        "ports": "8080/TCP",
+        "env_variables": "NODE_ENV=production,LOG_LEVEL=info",
+        "resource_requests_cpu": "500m",
+        "resource_requests_memory": "512Mi",
+        "resource_limits_cpu": "1000m",
+        "resource_limits_memory": "1Gi",
+        "liveness_probe": "http:8080/health,initialDelaySeconds=30,periodSeconds=10",
+        "readiness_probe": "http:8080/ready,initialDelaySeconds=5,periodSeconds=5",
+        "startup_probe": "http:8080/startup,failureThreshold=30,periodSeconds=10",
+        "security_context": "runAsNonRoot=true,allowPrivilegeEscalation=false"
+      },
+      "relationships": [
+        {
+          "target": "object_j0k1l2m3-n4o5-3j4k-8l9m-6n7o8p9q0r1s",
+          "label": "uses",
+          "attributes": {
+            "pull_time": "2025-01-15T08:25:05Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "object_i9j0k1l2-m3n4-2i3j-7k8l-5m6n7o8p9q0r",
+      "type": "Container",
+      "name": "backend",
+      "attributes": {
+        "name": "backend",
+        "image": "example.com/backend:v2.1.0",
+        "image_pull_policy": "IfNotPresent",
+        "command": "java",
+        "args": "-jar /app/service.jar --spring.config.location=/etc/config/application.properties",
+        "working_dir": "/app",
+        "ports": "8080/TCP,8081/TCP",
+        "env_variables": "JAVA_OPTS=-Xms512m -Xmx1024m,SPRING_PROFILES_ACTIVE=prod",
+        "resource_requests_cpu": "1000m",
+        "resource_requests_memory": "1Gi",
+        "resource_limits_cpu": "2000m",
+        "resource_limits_memory": "2Gi",
+        "liveness_probe": "http:8081/actuator/health/liveness,initialDelaySeconds=60,periodSeconds=15",
+        "readiness_probe": "http:8081/actuator/health/readiness,initialDelaySeconds=30,periodSeconds=10",
+        "startup_probe": "",
+        "security_context": "runAsNonRoot=true,allowPrivilegeEscalation=false"
+      },
+      "relationships": [
+        {
+                        "target": "object_k1l2m3n4-o5p6-4k5l-9m0n-7o8p9q0r1s2t"
+        }
+      ]
+    }
+    ]
+}

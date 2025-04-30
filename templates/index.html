@@ -1,0 +1,104 @@
+<!-- templates/index.html -->
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>CMDB Graph Designer</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+        integrity="sha512-Fo3rlrZj/k7ujTnHq6TZz2T1q6St4QnlWl1VZC5lQeoZv1w8nZ9OlfNx4+clTxFYwv28CX8jKN/hX+J8yWkC5g=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
+</head>
+<body>
+
+<header>
+  <div id="header-left">
+    <img src="static/images/logo-pro.png" alt="Logo">
+  </div>
+  <div id="header-right">
+    <h1>CMDB Graph Designer</h1>
+    <nav>
+      <ul>
+        <li><button id="templates-toggle-btn">Шаблоны графов типов</button></li>
+        <li><button id="chat-toggle-btn">Чат</button></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- шаблоны -->
+<div id="templates-tab" class="dropdown-content" style="display:none">
+  <div id="template-buttons" class="template-buttons-container"></div>
+</div>
+
+<div class="container">
+  <div class="main-grid">
+
+    <!-- Граф типов -->
+    <div class="panel">
+      <h3>Граф типов</h3>
+      <div id="types-network" class="network"></div>
+    </div>
+
+    <!-- Граф объектов -->
+    <div class="panel">
+      <h3>Граф объектов</h3>
+      <div id="objects-network" class="network"></div>
+    </div>
+
+    <!-- Редактирование -->
+    <div class="panel">
+      <h3>Редактирование</h3>
+      <div id="prop-title"></div>
+      <div class="form-group">
+        <label for="prop-name" id="prop-name-label">Имя:</label>
+        <input type="text" id="prop-name" class="form-input">
+      </div>
+      <div id="type-group" style="display:none">
+        <label for="prop-type">Тип:</label>
+        <input type="text" id="prop-type" class="form-input" readonly>
+      </div>
+      <h4>Атрибуты:</h4>
+      <div id="attributes-list" class="attributes-list"></div>
+      <button onclick="addAttribute()" class="btn small-btn">+ Add Attribute</button>
+    </div>
+
+  </div>
+</div>
+
+<input type="file" id="importFile" style="display:none">
+
+<!-- Модалка для чата -->
+<div id="chat-modal" class="modal-overlay" style="display:none">
+  <div class="modal-content">
+    <button id="chat-close-btn" class="modal-close-btn"><i class="fas fa-times"></i></button>
+    <!-- окно сообщений + welcome -->
+    <div id="chat-window" class="chat-window">
+      <div id="welcome-message" class="welcome-message">
+        <h2>Добро пожаловать в CMDB Graph Designer Assistant!</h2>
+        <p>Задайте вопрос о системе, и я сгенерирую JSON-структуру графа.</p>
+        <div id="welcome-buttons">
+          <a href="https://www.foliage.dev/" target="_blank" class="welcome-button">Официальный сайт</a>
+          <a href="https://github.com/foliagecp/sdk" target="_blank" class="welcome-button">GitHub</a>
+          <a href="https://github.com/foliagecp/sdk/blob/main/README.md"
+             target="_blank" class="welcome-button">Документация</a>
+        </div>
+      </div>
+      <!-- сюда будут добавляться реальные сообщения -->
+    </div>
+    <!-- ввод -->
+    <div id="input-area" class="input-area">
+      <input type="text" id="chat-input" class="message-input" placeholder="Напишите сообщение…">
+      <button id="chat-send-btn" class="send-button"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+</div>
+
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>

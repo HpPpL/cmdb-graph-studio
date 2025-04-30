@@ -1,0 +1,520 @@
+{
+  "types": [
+    {
+      "name": "system",
+      "describe": "Система — это физический или виртуальный сервер, который управляется через Redfish.",
+      "attributes": {
+        "id": "",
+        "name": "",
+        "status": "",
+        "manufacturer": "",
+        "model": "",
+        "serial_number": "",
+        "power_state": "",
+        "bios_version": ""
+      },
+      "relationships": [
+        {
+          "target": "processor",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "memory",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "storage",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "network_interface",
+          "label": "contains",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_system_1"
+      ]
+    },
+    {
+      "name": "processor",
+      "describe": "Процессор — это компонент системы, который выполняет вычисления.",
+      "attributes": {
+        "id": "",
+        "name": "",
+        "manufacturer": "",
+        "model": "",
+        "cores": "",
+        "threads": "",
+        "speed": "",
+        "status": ""
+      },
+      "relationships": [
+        {
+          "target": "system",
+          "label": "part_of",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_processor_1"
+      ]
+    },
+    {
+      "name": "memory",
+      "describe": "Память — это компонент системы, который используется для хранения данных.",
+      "attributes": {
+        "id": "",
+        "name": "",
+        "size": "",
+        "speed": "",
+        "type": "",
+        "status": ""
+      },
+      "relationships": [
+        {
+          "target": "system",
+          "label": "part_of",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_memory_1"
+      ]
+    },
+    {
+      "name": "storage",
+      "describe": "Хранилище — это компонент системы, который используется для хранения данных на дисках.",
+      "attributes": {
+        "id": "",
+        "name": "",
+        "capacity": "",
+        "type": "",
+        "status": ""
+      },
+      "relationships": [
+        {
+          "target": "system",
+          "label": "part_of",
+          "attributes": {}
+        },
+        {
+          "target": "drive",
+          "label": "contains",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_storage_1"
+      ]
+    },
+    {
+      "name": "drive",
+      "describe": "Диск — это физическое устройство хранения данных, которое является частью хранилища.",
+      "attributes": {
+        "id": "",
+        "name": "",
+        "capacity": "",
+        "type": "",
+        "status": "",
+        "serial_number": ""
+      },
+      "relationships": [
+        {
+          "target": "storage",
+          "label": "part_of",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_drive_1"
+      ]
+    },
+    {
+      "name": "network_interface",
+      "describe": "Сетевой интерфейс — это компонент системы, который обеспечивает сетевое подключение.",
+      "attributes": {
+        "id": "",
+        "name": "",
+        "mac_address": "",
+        "speed": "",
+        "status": ""
+      },
+      "relationships": [
+        {
+          "target": "system",
+          "label": "part_of",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_network_interface_1"
+      ]
+    },
+    {
+      "name": "chassis",
+      "describe": "Шасси — это физическая конструкция, которая содержит системы, блоки питания, вентиляторы и другие компоненты.",
+      "attributes": {
+        "id": "",
+        "name": "",
+        "manufacturer": "",
+        "model": "",
+        "serial_number": "",
+        "status": ""
+      },
+      "relationships": [
+        {
+          "target": "system",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "power_supply",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "fan",
+          "label": "contains",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_chassis_1"
+      ]
+    },
+    {
+      "name": "power_supply",
+      "describe": "Блок питания — это компонент шасси, который обеспечивает питание системы.",
+      "attributes": {
+        "id": "",
+        "name": "",
+        "power_capacity": "",
+        "status": "",
+        "input_voltage": ""
+      },
+      "relationships": [
+        {
+          "target": "chassis",
+          "label": "part_of",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_power_supply_1"
+      ]
+    },
+    {
+      "name": "fan",
+      "describe": "Вентилятор — это компонент шасси, который обеспечивает охлаждение системы.",
+      "attributes": {
+        "id": "",
+        "name": "",
+        "speed": "",
+        "status": ""
+      },
+      "relationships": [
+        {
+          "target": "chassis",
+          "label": "part_of",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_fan_1"
+      ]
+    },
+    {
+      "name": "log",
+      "describe": "Лог — это запись событий, которые происходят в системе или её компонентах.",
+      "attributes": {
+        "id": "",
+        "name": "",
+        "severity": "",
+        "message": "",
+        "timestamp": ""
+      },
+      "relationships": [
+        {
+          "target": "system",
+          "label": "belongs_to",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_log_1"
+      ]
+    },
+    {
+      "name": "manager",
+      "describe": "Менеджер — это компонент, который управляет системой (например, BMC или контроллер).",
+      "attributes": {
+        "id": "",
+        "name": "",
+        "firmware_version": "",
+        "status": ""
+      },
+      "relationships": [
+        {
+          "target": "system",
+          "label": "manages",
+          "attributes": {}
+        }
+      ],
+      "instances": [
+        "object_manager_1"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "object_system_1",
+      "type": "system",
+      "name": "server1",
+      "attributes": {
+        "id": "system1",
+        "name": "server1",
+        "status": "enabled",
+        "manufacturer": "Dell",
+        "model": "PowerEdge R740",
+        "serial_number": "ABC123",
+        "power_state": "on",
+        "bios_version": "2.5.0"
+      },
+      "relationships": [
+        {
+          "target": "object_processor_1",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "object_memory_1",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "object_storage_1",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "object_network_interface_1",
+          "label": "contains",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_processor_1",
+      "type": "processor",
+      "name": "cpu1",
+      "attributes": {
+        "id": "cpu1",
+        "name": "Intel Xeon",
+        "manufacturer": "Intel",
+        "model": "Gold 5218",
+        "cores": "16",
+        "threads": "32",
+        "speed": "2.3 GHz",
+        "status": "enabled"
+      },
+      "relationships": [
+        {
+          "target": "object_system_1",
+          "label": "part_of",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_memory_1",
+      "type": "memory",
+      "name": "ram1",
+      "attributes": {
+        "id": "ram1",
+        "name": "DDR4",
+        "size": "32 GB",
+        "speed": "2666 MHz",
+        "type": "DIMM",
+        "status": "enabled"
+      },
+      "relationships": [
+        {
+          "target": "object_system_1",
+          "label": "part_of",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_storage_1",
+      "type": "storage",
+      "name": "storage1",
+      "attributes": {
+        "id": "storage1",
+        "name": "RAID Controller",
+        "capacity": "1 TB",
+        "type": "SSD",
+        "status": "enabled"
+      },
+      "relationships": [
+        {
+          "target": "object_system_1",
+          "label": "part_of",
+          "attributes": {}
+        },
+        {
+          "target": "object_drive_1",
+          "label": "contains",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_drive_1",
+      "type": "drive",
+      "name": "drive1",
+      "attributes": {
+        "id": "drive1",
+        "name": "SSD1",
+        "capacity": "500 GB",
+        "type": "SSD",
+        "status": "enabled",
+        "serial_number": "XYZ123"
+      },
+      "relationships": [
+        {
+          "target": "object_storage_1",
+          "label": "part_of",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_network_interface_1",
+      "type": "network_interface",
+      "name": "nic1",
+      "attributes": {
+        "id": "nic1",
+        "name": "Ethernet",
+        "mac_address": "00:1A:2B:3C:4D:5E",
+        "speed": "10 Gbps",
+        "status": "enabled"
+      },
+      "relationships": [
+        {
+          "target": "object_system_1",
+          "label": "part_of",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_chassis_1",
+      "type": "chassis",
+      "name": "chassis1",
+      "attributes": {
+        "id": "chassis1",
+        "name": "Rack Chassis",
+        "manufacturer": "Dell",
+        "model": "R740",
+        "serial_number": "CH123",
+        "status": "enabled"
+      },
+      "relationships": [
+        {
+          "target": "object_system_1",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "object_power_supply_1",
+          "label": "contains",
+          "attributes": {}
+        },
+        {
+          "target": "object_fan_1",
+          "label": "contains",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_power_supply_1",
+      "type": "power_supply",
+      "name": "psu1",
+      "attributes": {
+        "id": "psu1",
+        "name": "PSU1",
+        "power_capacity": "750W",
+        "status": "enabled",
+        "input_voltage": "220V"
+      },
+      "relationships": [
+        {
+          "target": "object_chassis_1",
+          "label": "part_of",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_fan_1",
+      "type": "fan",
+      "name": "fan1",
+      "attributes": {
+        "id": "fan1",
+        "name": "Fan1",
+        "speed": "5000 RPM",
+        "status": "enabled"
+      },
+      "relationships": [
+        {
+          "target": "object_chassis_1",
+          "label": "part_of",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_log_1",
+      "type": "log",
+      "name": "log1",
+      "attributes": {
+        "id": "log1",
+        "name": "System Log",
+        "severity": "Warning",
+        "message": "High CPU usage detected",
+        "timestamp": "2023-10-01T12:00:00Z"
+      },
+      "relationships": [
+        {
+          "target": "object_system_1",
+          "label": "belongs_to",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "object_manager_1",
+      "type": "manager",
+      "name": "bmc1",
+      "attributes": {
+        "id": "bmc1",
+        "name": "BMC",
+        "firmware_version": "1.2.3",
+        "status": "enabled"
+      },
+      "relationships": [
+        {
+          "target": "object_system_1",
+          "label": "manages",
+          "attributes": {}
+        }
+      ]
+    }
+  ]
+}
