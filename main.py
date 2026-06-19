@@ -58,7 +58,7 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="FGraphStudio", lifespan=lifespan)
+app = FastAPI(title="GraphStudio", lifespan=lifespan)
 
 
 @app.post("/api/chat")
