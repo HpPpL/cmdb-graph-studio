@@ -8,13 +8,22 @@
   <title>FGraphStudio — CMDB Graph Designer</title>
   <link rel="icon" type="image/svg+xml" href="/static/images/logo.svg">
   <link rel="stylesheet" href="/static/css/style.css">
-  <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
-        integrity="sha512-Fo3rlrZj/k7ujTnHq6TZz2T1q6St4QnlWl1VZC5lQeoZv1w8nZ9OlfNx4+clTxFYwv28CX8jKN/hX+J8yWkC5g=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
   <script src="https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
 </head>
 <body>
+
+<!-- Inline SVG icon sprite (no external icon font) -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><defs>
+  <symbol id="ic-templates" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></symbol>
+  <symbol id="ic-import" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+  <symbol id="ic-export" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></symbol>
+  <symbol id="ic-ai" viewBox="0 0 24 24"><path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6L12 3Z"/><path d="M19 13l.7 1.9 1.8.6-1.8.7L19 19l-.7-1.8-1.8-.7 1.8-.6L19 13Z"/></symbol>
+  <symbol id="ic-plus" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></symbol>
+  <symbol id="ic-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+  <symbol id="ic-close" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="ic-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+  <symbol id="ic-graph" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></symbol>
+</defs></svg>
 
 <header class="app-header">
   <div class="brand">
@@ -27,16 +36,16 @@
 
   <nav class="app-nav">
     <button id="templates-toggle-btn" class="btn btn-ghost">
-      <i class="fas fa-layer-group"></i><span>Шаблоны</span>
+      <svg class="ic"><use href="#ic-templates"/></svg><span>Шаблоны</span>
     </button>
     <button onclick="importFullGraph()" class="btn btn-ghost">
-      <i class="fas fa-file-import"></i><span>Импорт</span>
+      <svg class="ic"><use href="#ic-import"/></svg><span>Импорт</span>
     </button>
     <button onclick="exportFullGraph()" class="btn btn-ghost">
-      <i class="fas fa-file-export"></i><span>Экспорт</span>
+      <svg class="ic"><use href="#ic-export"/></svg><span>Экспорт</span>
     </button>
     <button id="chat-toggle-btn" class="btn btn-accent">
-      <i class="fas fa-wand-magic-sparkles"></i><span>AI-генерация</span>
+      <svg class="ic"><use href="#ic-ai"/></svg><span>AI-генерация</span>
     </button>
   </nav>
 </header>
@@ -55,11 +64,11 @@
       <div class="panel-head">
         <h3><span class="dot dot-types"></span>Граф типов</h3>
         <button onclick="addNewType()" class="btn btn-soft btn-sm">
-          <i class="fas fa-plus"></i><span>Тип</span>
+          <svg class="ic"><use href="#ic-plus"/></svg><span>Тип</span>
         </button>
       </div>
       <div id="types-network" class="network"></div>
-      <p class="panel-hint"><i class="fas fa-circle-info"></i> ПКМ — меню, потяните от узла к узлу, чтобы создать связь</p>
+      <p class="panel-hint"><svg class="ic"><use href="#ic-info"/></svg> ПКМ — меню, потяните от узла к узлу, чтобы создать связь</p>
     </div>
 
     <!-- Граф объектов -->
@@ -67,11 +76,11 @@
       <div class="panel-head">
         <h3><span class="dot dot-objects"></span>Граф объектов</h3>
         <button onclick="addNewObjectWithType()" class="btn btn-soft btn-sm">
-          <i class="fas fa-plus"></i><span>Объект</span>
+          <svg class="ic"><use href="#ic-plus"/></svg><span>Объект</span>
         </button>
       </div>
       <div id="objects-network" class="network"></div>
-      <p class="panel-hint"><i class="fas fa-circle-info"></i> Связи разрешены только там, где они есть в графе типов</p>
+      <p class="panel-hint"><svg class="ic"><use href="#ic-info"/></svg> Связи разрешены только там, где они есть в графе типов</p>
     </div>
 
     <!-- Редактирование -->
@@ -91,7 +100,7 @@
       <h4 class="attributes-title">Атрибуты</h4>
       <div id="attributes-list" class="attributes-list"></div>
       <button onclick="addAttribute()" class="btn btn-soft btn-sm">
-        <i class="fas fa-plus"></i><span>Добавить атрибут</span>
+        <svg class="ic"><use href="#ic-plus"/></svg><span>Добавить атрибут</span>
       </button>
     </div>
 
@@ -105,10 +114,10 @@
   <div class="modal-content">
     <div class="modal-header">
       <div class="modal-title">
-        <i class="fas fa-wand-magic-sparkles"></i>
+        <svg class="ic"><use href="#ic-ai"/></svg>
         <span>AI-генерация графа</span>
       </div>
-      <button id="chat-close-btn" class="modal-close-btn"><i class="fas fa-times"></i></button>
+      <button id="chat-close-btn" class="modal-close-btn"><svg class="ic"><use href="#ic-close"/></svg></button>
     </div>
     <!-- окно сообщений + welcome -->
     <div id="chat-window" class="chat-window">
@@ -116,18 +125,18 @@
         <h2>CMDB Graph Designer Assistant</h2>
         <p>Опишите систему словами — ассистент сгенерирует JSON-структуру графа типов и объектов, готовую к загрузке.</p>
         <div id="welcome-buttons">
-          <a href="https://www.foliage.dev/" target="_blank" rel="noopener" class="welcome-button">Сайт Foliage</a>
-          <a href="https://github.com/foliagecp/sdk" target="_blank" rel="noopener" class="welcome-button">GitHub SDK</a>
-          <a href="https://github.com/foliagecp/sdk/blob/main/README.md"
-             target="_blank" rel="noopener" class="welcome-button">Документация</a>
+          <button type="button" class="welcome-chip" onclick="quickPrompt('Опиши кластер Kubernetes с подами, сервисами, деплойментами и их связями')">Кластер Kubernetes</button>
+          <button type="button" class="welcome-chip" onclick="quickPrompt('Опиши отказоустойчивый PostgreSQL: primary, реплики, репликация и подключения приложений')">PostgreSQL HA</button>
+          <button type="button" class="welcome-chip" onclick="quickPrompt('Опиши Docker-стек веб-приложения: контейнеры, образы, тома и сети')">Docker-стек</button>
         </div>
+        <a class="welcome-repo" href="https://github.com/HpPpL/FGraphStudio" target="_blank" rel="noopener">Проект на GitHub →</a>
       </div>
       <!-- сюда будут добавляться реальные сообщения -->
     </div>
     <!-- ввод -->
     <div id="input-area" class="input-area">
       <input type="text" id="chat-input" class="message-input" placeholder="Опишите систему, например: «кластер Kubernetes с подами и сервисами»…">
-      <button id="chat-send-btn" class="send-button"><i class="fas fa-paper-plane"></i></button>
+      <button id="chat-send-btn" class="send-button"><svg class="ic"><use href="#ic-send"/></svg></button>
     </div>
   </div>
 </div>

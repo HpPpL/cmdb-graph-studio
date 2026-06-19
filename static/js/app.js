@@ -646,8 +646,8 @@ function appendMessage(text, sender) {
   avatar.classList.add('avatar');
   const img = document.createElement('img');
   img.src = sender === 'user'
-    ? '/static/images/user-avatar.png'
-    : '/static/images/bot-avatar.png';
+    ? '/static/images/user-avatar.svg'
+    : '/static/images/bot-avatar.svg';
   avatar.appendChild(img);
 
   const body = document.createElement('div');
@@ -678,7 +678,7 @@ function showLoadingIndicator() {
   const avatar = document.createElement('div');
   avatar.classList.add('avatar');
   const img = document.createElement('img');
-  img.src = '/static/images/bot-avatar.png';
+  img.src = '/static/images/bot-avatar.svg';
   avatar.appendChild(img);
 
   const body = document.createElement('div');
@@ -709,6 +709,12 @@ sendBtn.addEventListener('click', sendMessage);
 chatInput.addEventListener('keypress', e => {
   if (e.key === 'Enter') sendMessage();
 });
+
+// Быстрые примеры на welcome-экране: подставляем текст и сразу отправляем.
+window.quickPrompt = (text) => {
+  chatInput.value = text;
+  sendMessage();
+};
 
 // Проверяем, что распарсенный объект действительно похож на граф,
 // прежде чем предлагать кнопку «Загрузить в граф».
@@ -770,8 +776,9 @@ async function sendMessage() {
   if (!lastBubble) return;
 
   const btn = document.createElement('button');
-  btn.textContent = 'Загрузить в граф';
   btn.className = 'load-graph-btn';
+  // Static markup (no user/LLM text) — safe to set as innerHTML for the icon.
+  btn.innerHTML = '<svg class="ic"><use href="#ic-graph"/></svg><span>Загрузить в граф</span>';
   btn.onclick = () => {
     convertJSONToVis(data);
     chatModal.style.display = 'none';

@@ -17,6 +17,9 @@ logger = logging.getLogger("fgraphstudio")
 # ——— Configuration (env-overridable) ————————————————————————————————
 load_dotenv()
 API_KEY = os.getenv("API_KEY")
+# Any OpenAI-compatible endpoint works (OpenAI, OpenRouter, Groq, Ollama, …).
+# Leave LLM_BASE_URL empty to use the default OpenAI endpoint.
+LLM_BASE_URL = os.getenv("LLM_BASE_URL") or None
 LLM_MODEL = os.getenv("LLM_MODEL", "gpt-4.1")
 LLM_MAX_TOKENS = int(os.getenv("LLM_MAX_TOKENS", "10000"))
 LLM_TEMPERATURE = float(os.getenv("LLM_TEMPERATURE", "0.7"))
@@ -28,7 +31,7 @@ GRAPH_ASSETS_DIR = "graph_templates/assets"
 # ——— ChatGPT API client ——————————————————————————————————————————
 class ChatgptAPI:
     def __init__(self, api_key: str):
-        self.llm = AsyncOpenAI(api_key=api_key)
+        self.llm = AsyncOpenAI(api_key=api_key, base_url=LLM_BASE_URL)
 
     async def make_request(self, system_prompt: str, user_message: str) -> str:
         messages = [
