@@ -71,12 +71,15 @@ const commonOptions = {
   nodes: {
     shape: 'box',
     borderWidth: 2,
-    font: { size: 14 },
-    margin: 10
+    shapeProperties: { borderRadius: 8 },
+    font: { size: 14, face: 'Manrope, system-ui, sans-serif', color: '#1e2430' },
+    margin: 12
   },
   edges: {
     arrows: 'to',
-    smooth: true
+    smooth: { type: 'dynamic' },
+    color: { color: '#c2c8d6', highlight: '#6366f1', hover: '#6366f1' },
+    font: { size: 12, color: '#6b7385', strokeWidth: 4, strokeColor: '#ffffff' }
   },
   physics: { stabilization: true }
 };
@@ -101,9 +104,9 @@ const typesOptions = {
   nodes: {
     ...commonOptions.nodes,
     color: {
-      border: '#2196F3',
-      background: '#E3F2FD',
-      highlight: { border: '#1976D2', background: '#BBDEFB' }
+      border: '#6366f1',
+      background: '#eef2ff',
+      highlight: { border: '#4f46e5', background: '#e0e7ff' }
     }
   }
 };
@@ -135,7 +138,7 @@ const objectsOptions = {
       // Копируем название и атрибуты из типовой связи
       data.label = typeEdge.label;
       data.attributes = typeEdge.attributes ? { ...typeEdge.attributes } : {};
-      data.color = { color: '#4CAF50' };
+      data.color = { color: '#10b981' };
       callback(data);
       saveData();
     }
@@ -143,9 +146,9 @@ const objectsOptions = {
   nodes: {
     ...commonOptions.nodes,
     color: {
-      border: '#4CAF50',
-      background: '#E8F5E9',
-      highlight: { border: '#388E3C', background: '#C8E6C9' }
+      border: '#10b981',
+      background: '#ecfdf5',
+      highlight: { border: '#059669', background: '#d1fae5' }
     }
   }
 };
@@ -296,14 +299,24 @@ function updateEditPanel() {
   Object.entries(selectedElement.attributes).forEach(([key, value]) => {
     const attrDiv = document.createElement('div');
     attrDiv.className = 'attribute-item';
-    attrDiv.innerHTML = `
-      <input type="text" value="${key}" class="attr-key">
-      <input type="text" value="${value}" class="attr-value">
-      <button class="remove-attr-btn">&times;</button>
-    `;
-    const keyInput = attrDiv.querySelector('.attr-key');
-    const valueInput = attrDiv.querySelector('.attr-value');
-    const removeBtn = attrDiv.querySelector('.remove-attr-btn');
+
+    // Build inputs via the DOM API so attribute keys/values (which may come
+    // from LLM output) can never break out into markup.
+    const keyInput = document.createElement('input');
+    keyInput.type = 'text';
+    keyInput.className = 'attr-key';
+    keyInput.value = key;
+
+    const valueInput = document.createElement('input');
+    valueInput.type = 'text';
+    valueInput.className = 'attr-value';
+    valueInput.value = value;
+
+    const removeBtn = document.createElement('button');
+    removeBtn.className = 'remove-attr-btn';
+    removeBtn.innerHTML = '&times;';
+
+    attrDiv.append(keyInput, valueInput, removeBtn);
 
     keyInput.dataset.originalKey = key;
     keyInput.onblur = (e) => {
@@ -616,57 +629,13 @@ function addAttribute() {
   updateNetwork();
   updateEditPanel();
 }
-// ——— Открытие/закрытие чата ——————————————————————————————
+// ——— Чат: элементы интерфейса ——————————————————————————————
 const chatToggle = document.getElementById('chat-toggle-btn');
 const chatModal  = document.getElementById('chat-modal');
 const chatClose  = document.getElementById('chat-close-btn');
 const chatWindow = document.getElementById('chat-window');
 const chatInput  = document.getElementById('chat-input');
 const sendBtn    = document.getElementById('chat-send-btn');
-
-chatToggle.addEventListener('click', () => {
-  chatModal.style.display = 'flex';
-  chatInput.focus();
-});
-chatClose.addEventListener('click', () => chatModal.style.display = 'none');
-chatModal.addEventListener('click', e => {
-  if (e.target === chatModal) chatModal.style.display = 'none';
-});
-
-// ——— Отправка сообщений ————————————————————————————————
-sendBtn.addEventListener('click', sendMessage);
-chatInput.addEventListener('keypress', e => {
-  if (e.key === 'Enter') sendMessage();
-});
-
-async function sendMessage() {
-  const text = chatInput.value.trim();
-  if (!text) return;
-
-  // Скрываем/удаляем welcome только при первом сообщении
-  const welcomeEl = document.getElementById('welcome-message');
-  if (welcomeEl) welcomeEl.remove();
-
-  appendMessage(text, 'user');
-  chatInput.value = '';
-
-  const loader = showLoadingIndicator();
-  try {
-    const res = await fetch('/api/chat', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message: text })
-    });
-    const { answer } = await res.json();
-    loader.remove();
-    appendMessage(answer, 'assistant');
-  } catch (err) {
-    loader.remove();
-    appendMessage('Ошибка при запросе к серверу', 'assistant');
-    console.error(err);
-  }
-}
-
 
 // ——— Отрисовка сообщений с аватарками и таймстампом ——————————————
 function appendMessage(text, sender) {
@@ -727,35 +696,32 @@ function showLoadingIndicator() {
   return wrapper;
 }
 
-// В самом низу вашего app.js
+// ——— Открытие/закрытие чата (единая инициализация) ————————————————
+chatToggle.addEventListener('click', () => {
+  chatModal.style.display = 'flex';
+  chatInput.focus();
+});
+chatClose.addEventListener('click', () => chatModal.style.display = 'none');
+chatModal.addEventListener('click', e => {
+  if (e.target === chatModal) chatModal.style.display = 'none';
+});
+sendBtn.addEventListener('click', sendMessage);
+chatInput.addEventListener('keypress', e => {
+  if (e.key === 'Enter') sendMessage();
+});
 
-document.addEventListener('DOMContentLoaded', () => {
-  // ——— Открытие/закрытие чата ——————————————————————————————
-  const chatToggle = document.getElementById('chat-toggle-btn');
-  const chatModal  = document.getElementById('chat-modal');
-  const chatClose  = document.getElementById('chat-close-btn');
-  const chatWindow = document.getElementById('chat-window');
-  const chatInput  = document.getElementById('chat-input');
-  const sendBtn    = document.getElementById('chat-send-btn');
+// Проверяем, что распарсенный объект действительно похож на граф,
+// прежде чем предлагать кнопку «Загрузить в граф».
+function isValidGraphPayload(data) {
+  return Boolean(
+    data &&
+    typeof data === 'object' &&
+    Array.isArray(data.types) &&
+    Array.isArray(data.objects)
+  );
+}
 
-  chatToggle.addEventListener('click', () => {
-    chatModal.style.display = 'flex';
-    chatInput.value = '';
-    chatInput.focus();
-  });
-  chatClose.addEventListener('click', () => chatModal.style.display = 'none');
-  chatModal.addEventListener('click', e => {
-    if (e.target === chatModal) chatModal.style.display = 'none';
-  });
-
-  // ——— Отправка сообщений ————————————————————————————————
-  sendBtn.addEventListener('click', sendMessage);
-  chatInput.addEventListener('keypress', e => {
-    if (e.key === 'Enter') sendMessage();
-  });
-}); // конец DOMContentLoaded
-
-// ——— Собственно функция отправки ——————————————————————————
+// ——— Отправка сообщения и обработка ответа ——————————————————————
 async function sendMessage() {
   const text = chatInput.value.trim();
   if (!text) return;
@@ -776,7 +742,8 @@ async function sendMessage() {
       body: JSON.stringify({ message: text })
     });
     const json = await res.json();
-    answer = json.answer;
+    // Сервер возвращает понятную ошибку, если LLM не настроен.
+    answer = json.answer ?? json.error ?? 'Не удалось получить ответ от сервера';
   } catch (err) {
     console.error(err);
     answer = 'Ошибка при запросе к серверу';
@@ -787,24 +754,27 @@ async function sendMessage() {
   // ——— Попытка выцепить JSON между первым '{' и последним '}' —————
   const start = answer.indexOf('{');
   const end   = answer.lastIndexOf('}');
-  if (start !== -1 && end > start) {
-    const jsonStr = answer.substring(start, end + 1);
-    try {
-      const data = JSON.parse(jsonStr);
-      // Вешаем кнопку под последний ответ
-      const lastBubble = document.querySelector(
-        '#chat-window .message.assistant:last-child .content'
-      );
-      const btn = document.createElement('button');
-      btn.textContent = 'Загрузить в граф';
-      btn.className = 'load-graph-btn';
-      btn.onclick = () => {
-        convertJSONToVis(data);
-        document.getElementById('chat-modal').style.display = 'none';
-      };
-      lastBubble.appendChild(btn);
-    } catch (e) {
-      // если JSON невалидный — просто молча выходим
-    }
+  if (start === -1 || end <= start) return;
+
+  let data;
+  try {
+    data = JSON.parse(answer.substring(start, end + 1));
+  } catch (e) {
+    return; // невалидный JSON — кнопку не показываем
   }
+  if (!isValidGraphPayload(data)) return; // структура не подходит — выходим
+
+  const lastBubble = document.querySelector(
+    '#chat-window .message.assistant:last-child .content'
+  );
+  if (!lastBubble) return;
+
+  const btn = document.createElement('button');
+  btn.textContent = 'Загрузить в граф';
+  btn.className = 'load-graph-btn';
+  btn.onclick = () => {
+    convertJSONToVis(data);
+    chatModal.style.display = 'none';
+  };
+  lastBubble.appendChild(btn);
 }

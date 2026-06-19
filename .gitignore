@@ -1,5 +1,20 @@
+# Secrets / environment
 .env
-*__pycache__*
-*DS_STORE*
-.idea
+.env.*
+!.env.example
 
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Local graph dumps / exports
+graph-export.json
+*.local.json
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

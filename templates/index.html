@@ -5,7 +5,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
-  <title>CMDB Graph Designer</title>
+  <title>FGraphStudio — CMDB Graph Designer</title>
+  <link rel="icon" type="image/svg+xml" href="/static/images/logo.svg">
   <link rel="stylesheet" href="/static/css/style.css">
   <link rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
@@ -15,23 +16,34 @@
 </head>
 <body>
 
-<header>
-  <div id="header-left">
-    <img src="static/images/logo-pro.png" alt="Logo">
+<header class="app-header">
+  <div class="brand">
+    <img src="/static/images/logo.svg" alt="FGraphStudio" class="brand-logo">
+    <div class="brand-text">
+      <span class="brand-name">FGraphStudio</span>
+      <span class="brand-sub">CMDB Graph Designer</span>
+    </div>
   </div>
-  <div id="header-right">
-    <h1>CMDB Graph Designer</h1>
-    <nav>
-      <ul>
-        <li><button id="templates-toggle-btn">Шаблоны графов типов</button></li>
-        <li><button id="chat-toggle-btn">Чат</button></li>
-      </ul>
-    </nav>
-  </div>
+
+  <nav class="app-nav">
+    <button id="templates-toggle-btn" class="btn btn-ghost">
+      <i class="fas fa-layer-group"></i><span>Шаблоны</span>
+    </button>
+    <button onclick="importFullGraph()" class="btn btn-ghost">
+      <i class="fas fa-file-import"></i><span>Импорт</span>
+    </button>
+    <button onclick="exportFullGraph()" class="btn btn-ghost">
+      <i class="fas fa-file-export"></i><span>Экспорт</span>
+    </button>
+    <button id="chat-toggle-btn" class="btn btn-accent">
+      <i class="fas fa-wand-magic-sparkles"></i><span>AI-генерация</span>
+    </button>
+  </nav>
 </header>
 
 <!-- шаблоны -->
 <div id="templates-tab" class="dropdown-content" style="display:none">
+  <div class="dropdown-title">Шаблоны графов типов</div>
   <div id="template-buttons" class="template-buttons-container"></div>
 </div>
 
@@ -40,31 +52,47 @@
 
     <!-- Граф типов -->
     <div class="panel">
-      <h3>Граф типов</h3>
+      <div class="panel-head">
+        <h3><span class="dot dot-types"></span>Граф типов</h3>
+        <button onclick="addNewType()" class="btn btn-soft btn-sm">
+          <i class="fas fa-plus"></i><span>Тип</span>
+        </button>
+      </div>
       <div id="types-network" class="network"></div>
+      <p class="panel-hint"><i class="fas fa-circle-info"></i> ПКМ — меню, потяните от узла к узлу, чтобы создать связь</p>
     </div>
 
     <!-- Граф объектов -->
     <div class="panel">
-      <h3>Граф объектов</h3>
+      <div class="panel-head">
+        <h3><span class="dot dot-objects"></span>Граф объектов</h3>
+        <button onclick="addNewObjectWithType()" class="btn btn-soft btn-sm">
+          <i class="fas fa-plus"></i><span>Объект</span>
+        </button>
+      </div>
       <div id="objects-network" class="network"></div>
+      <p class="panel-hint"><i class="fas fa-circle-info"></i> Связи разрешены только там, где они есть в графе типов</p>
     </div>
 
     <!-- Редактирование -->
     <div class="panel">
-      <h3>Редактирование</h3>
-      <div id="prop-title"></div>
+      <div class="panel-head">
+        <h3><span class="dot dot-edit"></span>Редактирование</h3>
+      </div>
+      <div id="prop-title" class="prop-title">Выберите узел или связь</div>
       <div class="form-group">
         <label for="prop-name" id="prop-name-label">Имя:</label>
         <input type="text" id="prop-name" class="form-input">
       </div>
-      <div id="type-group" style="display:none">
+      <div id="type-group" class="form-group" style="display:none">
         <label for="prop-type">Тип:</label>
         <input type="text" id="prop-type" class="form-input" readonly>
       </div>
-      <h4>Атрибуты:</h4>
+      <h4 class="attributes-title">Атрибуты</h4>
       <div id="attributes-list" class="attributes-list"></div>
-      <button onclick="addAttribute()" class="btn small-btn">+ Add Attribute</button>
+      <button onclick="addAttribute()" class="btn btn-soft btn-sm">
+        <i class="fas fa-plus"></i><span>Добавить атрибут</span>
+      </button>
     </div>
 
   </div>
@@ -75,24 +103,30 @@
 <!-- Модалка для чата -->
 <div id="chat-modal" class="modal-overlay" style="display:none">
   <div class="modal-content">
-    <button id="chat-close-btn" class="modal-close-btn"><i class="fas fa-times"></i></button>
+    <div class="modal-header">
+      <div class="modal-title">
+        <i class="fas fa-wand-magic-sparkles"></i>
+        <span>AI-генерация графа</span>
+      </div>
+      <button id="chat-close-btn" class="modal-close-btn"><i class="fas fa-times"></i></button>
+    </div>
     <!-- окно сообщений + welcome -->
     <div id="chat-window" class="chat-window">
       <div id="welcome-message" class="welcome-message">
-        <h2>Добро пожаловать в CMDB Graph Designer Assistant!</h2>
-        <p>Задайте вопрос о системе, и я сгенерирую JSON-структуру графа.</p>
+        <h2>CMDB Graph Designer Assistant</h2>
+        <p>Опишите систему словами — ассистент сгенерирует JSON-структуру графа типов и объектов, готовую к загрузке.</p>
         <div id="welcome-buttons">
-          <a href="https://www.foliage.dev/" target="_blank" class="welcome-button">Официальный сайт</a>
-          <a href="https://github.com/foliagecp/sdk" target="_blank" class="welcome-button">GitHub</a>
+          <a href="https://www.foliage.dev/" target="_blank" rel="noopener" class="welcome-button">Сайт Foliage</a>
+          <a href="https://github.com/foliagecp/sdk" target="_blank" rel="noopener" class="welcome-button">GitHub SDK</a>
           <a href="https://github.com/foliagecp/sdk/blob/main/README.md"
-             target="_blank" class="welcome-button">Документация</a>
+             target="_blank" rel="noopener" class="welcome-button">Документация</a>
         </div>
       </div>
       <!-- сюда будут добавляться реальные сообщения -->
     </div>
     <!-- ввод -->
     <div id="input-area" class="input-area">
-      <input type="text" id="chat-input" class="message-input" placeholder="Напишите сообщение…">
+      <input type="text" id="chat-input" class="message-input" placeholder="Опишите систему, например: «кластер Kubernetes с подами и сервисами»…">
       <button id="chat-send-btn" class="send-button"><i class="fas fa-paper-plane"></i></button>
     </div>
   </div>
