@@ -1,6 +1,6 @@
-fastapi
-uvicorn
-pydantic
-python-multipart
-openai
-dotenv
+fastapi>=0.110
+uvicorn>=0.29
+pydantic>=2.6
+python-multipart>=0.0.9
+openai>=1.30
+python-dotenv>=1.0
